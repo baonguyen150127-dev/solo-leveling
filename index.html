@@ -675,6 +675,35 @@
   .global-lb-note{font-size:13.5px;color:var(--muted);margin:0 0 14px}
   .lb-xp{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--gold);white-space:nowrap;text-align:right}
   .lb-xp small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+
+  /* ---------- Resume room / friends ---------- */
+  .resume-card{border:1.5px solid rgba(255,201,77,.65);background:rgba(255,201,77,.08);
+    border-radius:12px;padding:15px 16px;margin:0 0 18px;position:relative}
+  .resume-card h3{margin:0 0 5px;font-family:"Chakra Petch",sans-serif;font-size:17px;color:var(--gold)}
+  .resume-card p{margin:0 0 12px;color:var(--ink);font-size:14px}
+  .resume-card .t-code{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--cyan);word-break:break-all}
+  .resume-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .resume-actions .btn{flex:1 1 170px;min-height:50px}
+  #pauseBtn[aria-pressed="true"]{background:rgba(255,201,77,.16);border-color:rgba(255,201,77,.7);color:var(--gold)}
+  .friend-code-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+  .friend-code{font-family:"JetBrains Mono",monospace;font-weight:800;font-size:clamp(18px,5vw,24px);
+    letter-spacing:.08em;color:var(--cyan);text-shadow:0 0 16px rgba(56,225,255,.5)}
+  .friends-grid{display:grid;gap:18px}
+  @media (min-width:920px){.friends-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+  .friends-grid h3{margin:0 0 10px;font-family:"Chakra Petch",sans-serif;font-size:16px}
+  .friend-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:12px;
+    border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:rgba(234,241,255,.03)}
+  .friend-row .f-main{flex:1 1 170px;min-width:0}
+  .friend-row .f-name{font-weight:800}
+  .friend-row .f-detail{color:var(--muted);font-size:13px}
+  .friend-row .f-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .friend-row input[type="email"]{flex:1 1 180px;min-height:44px}
+  .friend-empty{color:var(--muted);font-size:14px;padding:10px 2px}
+  .friends-banner{border:1.5px solid rgba(255,201,77,.6);background:rgba(255,201,77,.08);
+    border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:14px}
+  .inline-form{display:flex;flex-wrap:wrap;gap:9px}
+  .inline-form input{flex:1 1 180px;min-height:48px}
+  .inline-form .btn{flex:none;min-height:48px}
 </style>
 </head>
 <body>
@@ -735,6 +764,15 @@
         </div>
 
         <p class="form-error" id="formError" role="alert"></p>
+
+        <div class="resume-card" id="resumeCard" hidden>
+          <h3 id="resumeTitle">Bạn đang có một phòng đang đấu</h3>
+          <p id="resumeDetail"></p>
+          <div class="resume-actions">
+            <button type="button" class="btn btn-primary" id="resumeRoomBtn">Vào lại phòng đang đấu</button>
+            <button type="button" class="btn btn-ghost" id="discardRoomBtn">Bỏ trận này</button>
+          </div>
+        </div>
 
         <!-- Create -->
         <form id="createForm" novalidate>
@@ -977,7 +1015,7 @@
           <p id="roomTicketNote"></p>
         </div>
 
-        <p class="arena-note">Giờ học tính theo đồng hồ thật: khóa màn hình hay chuyển app vẫn tính tiếp. Đừng tải lại trang giữa trận — giờ của bạn đang tính trên màn hình này.</p>
+        <p class="arena-note">Giờ học tính theo đồng hồ thật: khóa màn hình hay chuyển app vẫn tính tiếp. Lỡ out hay tải lại trang cũng không sao: mở lại trang, bấm “Vào lại phòng đang đấu” là quay về đúng phòng này, giờ học và trạng thái tạm dừng giữ nguyên.</p>
       </section>
     </div>
 
@@ -1096,6 +1134,15 @@
       </div>
     </div>
 
+    <div class="profile-code" style="margin-bottom:16px">
+      <div class="pc-label">Mã bạn bè của bạn — gửi cho bạn bè để kết bạn</div>
+      <div class="friend-code-row">
+        <span class="friend-code" id="myFriendCode">Đang tạo mã…</span>
+        <button type="button" class="btn btn-primary btn-sm" id="copyFriendCodeBtn" style="width:auto"><span>Sao chép mã bạn bè</span></button>
+      </div>
+      <p class="pc-hint" id="friendCodeHint">Bạn bè nhập mã này ở mục Bạn bè bên dưới là gửi được lời mời kết bạn cho bạn.</p>
+    </div>
+
     <div class="profile-code">
       <div class="pc-label">Mã hồ sơ — bản lưu của bạn</div>
       <p class="pc-hint">Hồ sơ <b>tự sao lưu lên máy chủ</b> (Supabase) mỗi lần chốt giờ, mở lại trang là tự tải về. Mã hồ sơ HS-… là bản dự phòng: sao chép giữ lại để khôi phục khi đổi máy/trình duyệt, vì đăng nhập ẩn danh gắn với trình duyệt này. Khôi phục sẽ thay hồ sơ đang hiện và đồng bộ lên máy chủ — dán mã cũ vào <b>trước khi học</b> để cộng tiếp.</p>
@@ -1112,6 +1159,44 @@
         </button>
       </div>
       <p class="msg" id="profileMsg" role="status"></p>
+    </div>
+  </section>
+
+
+  <!-- Friends -->
+  <section class="card" id="friendsCard" style="margin-top:16px" aria-label="Bạn bè">
+    <h2>Bạn bè</h2>
+    <p class="sub">Kết bạn bằng mã bạn bè hoặc tìm theo tên, rồi bấm Thách đấu là phòng mở ngay và lời mời bay tới bạn đó trong app. Chưa có tài khoản thì gửi lời mời qua Gmail.</p>
+    <div class="friends-banner" id="friendsBanner" hidden></div>
+    <p class="msg" id="friendsMsg" role="status"></p>
+    <div class="friends-grid">
+      <div>
+        <h3>Lời mời thách đấu tới bạn</h3>
+        <div id="challengeInvites"></div>
+        <h3 style="margin-top:18px">Lời mời kết bạn</h3>
+        <div id="friendRequests"></div>
+        <h3 style="margin-top:18px">Danh sách bạn bè</h3>
+        <div id="friendsList"></div>
+      </div>
+      <div>
+        <h3>Kết bạn mới</h3>
+        <div class="inline-form">
+          <input type="text" id="friendSearchInput" maxlength="40" autocomplete="off" placeholder="Nhập mã bạn bè (BAN-XXXXXX) hoặc tên hiển thị" aria-label="Mã bạn bè hoặc tên hiển thị" />
+          <button type="button" class="btn btn-primary btn-sm" id="friendSearchBtn" style="width:auto">Tìm</button>
+        </div>
+        <div id="friendSearchResults" style="margin-top:12px"></div>
+        <h3 style="margin-top:20px">Thách đấu qua Gmail</h3>
+        <p class="hint" style="margin-top:0">Cho bạn chưa có tài khoản: nhập tên + email, bấm thách là phòng mở và Gmail soạn sẵn thư mời — bạn chỉ bấm Gửi trong Gmail.</p>
+        <div class="inline-form">
+          <input type="text" id="contactName" maxlength="24" autocomplete="off" placeholder="Tên bạn bè" aria-label="Tên bạn bè" />
+          <input type="email" id="contactEmail" autocomplete="off" placeholder="email@gmail.com" aria-label="Email bạn bè" />
+          <button type="button" class="btn btn-primary btn-sm" id="gmailChallengeBtn" style="width:auto">Mở phòng + gửi Gmail</button>
+        </div>
+        <div id="contactsList" style="margin-top:12px"></div>
+        <div class="lb-actions" style="margin-top:14px">
+          <button type="button" class="btn btn-ghost btn-sm" id="refreshFriendsBtn">Tải lại bạn bè</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1389,6 +1474,129 @@
       if (segEnd > r.segmentStart) ms += segEnd - r.segmentStart;
     }
     return ms;
+  }
+
+
+  /* ================= Lưu / khôi phục phòng đang đấu =================
+     Trận chưa chốt giờ được lưu vào localStorage ngay khi tạo/vào phòng
+     và mỗi lần trạng thái đổi. Out trang, tải lại hay đóng tab rồi mở lại
+     vẫn vào lại đúng phòng: đồng hồ theo mốc gốc, giờ đã học và trạng
+     thái tạm dừng giữ nguyên, PeerJS nối lại (chủ phòng giành lại peer ID
+     từ mã phòng, khách nối lại tới chủ). Rời phòng chủ động hoặc chốt giờ
+     xong thì xóa bản lưu. */
+  var LS_ACTIVE_ROOM = "solo-leveling-active-room-v1";
+  var lastActiveSaveAt = 0, lastResumeRenderAt = 0;
+  function saveActiveRoom(force){
+    if (!room || room.finished || room.spectator) return;
+    var now = Date.now();
+    if (!force && now - lastActiveSaveAt < 2000) return;
+    lastActiveSaveAt = now;
+    try{
+      localStorage.setItem(LS_ACTIVE_ROOM, JSON.stringify({
+        v:1, code:room.code, isHost:!!room.isHost, isSolo:!!room.isSolo,
+        playerName:room.playerName, subject:room.subject, host:room.host,
+        startAt:room.startAt, durationMin:room.durationMin, antiIdle:!!room.antiIdle,
+        accumulatedMs:Math.round(room.accumulatedMs),
+        segmentStart:room.segmentStart, paused:!!room.paused,
+        joinedLate:!!room.joinedLate, nextCheckinMs:room.nextCheckinMs,
+        savedAt:now
+      }));
+    }catch(e){}
+  }
+  function clearActiveRoom(){
+    try{ localStorage.removeItem(LS_ACTIVE_ROOM); }catch(e){}
+    renderResumeCard();
+  }
+  function loadActiveRoom(){
+    try{
+      var raw = localStorage.getItem(LS_ACTIVE_ROOM);
+      if (!raw) return null;
+      var a = JSON.parse(raw);
+      if (!a || a.v !== 1) return null;
+      if (!isFinite(a.startAt) || !isFinite(a.durationMin)) return null;
+      a.accumulatedMs = Math.max(0, Number(a.accumulatedMs) || 0);
+      a.segmentStart = isFinite(a.segmentStart) ? a.segmentStart : null;
+      a.paused = !!a.paused;
+      if (a.paused) a.segmentStart = null;
+      a.nextCheckinMs = isFinite(a.nextCheckinMs) && a.nextCheckinMs > 0 ? a.nextCheckinMs : 15*60000;
+      a.playerName = String(a.playerName || "").slice(0,24);
+      a.subject = String(a.subject || "Tự học").slice(0,60);
+      a.host = String(a.host || a.playerName).slice(0,24);
+      // Phòng có mã thì mã là nguồn sự thật cho mốc giờ/môn/thời lượng.
+      if (a.code){
+        var parsed = parseRoomCode(a.code);
+        if (!parsed) return null;
+        a.startAt = parsed.startAt; a.durationMin = parsed.durationMin;
+        a.subject = parsed.subject; a.host = parsed.host; a.antiIdle = parsed.antiIdle;
+        a.code = groupCode("PHONG", normalizeCode(a.code, "PHONG"));
+      }
+      return a;
+    }catch(e){ return null; }
+  }
+  function activeRoomStudiedMs(a, now){
+    var endAt = a.durationMin > 0 ? a.startAt + a.durationMin*60000 : Infinity;
+    var ms = a.accumulatedMs;
+    if (!a.paused && a.segmentStart !== null && now >= a.startAt){
+      var segEnd = Math.min(now, endAt);
+      if (segEnd > a.segmentStart) ms += segEnd - a.segmentStart;
+    }
+    if (a.durationMin > 0) ms = Math.min(ms, a.durationMin*60000);
+    return ms;
+  }
+  function activeRoomState(a, now){
+    var endAt = a.durationMin > 0 ? a.startAt + a.durationMin*60000 : Infinity;
+    if (now < a.startAt) return "waiting";
+    if (now >= endAt) return "expired";
+    return a.paused ? "paused" : "running";
+  }
+  function renderResumeCard(){
+    var card = $("resumeCard");
+    if (!card) return;
+    if (room){ card.hidden = true; return; }
+    var a = loadActiveRoom();
+    if (!a){ card.hidden = true; return; }
+    var now = Date.now();
+    var st = activeRoomState(a, now);
+    var studiedSec = Math.floor(activeRoomStudiedMs(a, now)/1000);
+    var title = $("resumeTitle"), detail = $("resumeDetail"), btn = $("resumeRoomBtn");
+    if (st === "expired"){
+      title.textContent = "Trận của bạn đã hết giờ";
+      detail.innerHTML = "Môn <b>" + escapeHtml(a.subject) + "</b> · Bạn đã học <b>" + fmtClock(studiedSec) +
+        "</b>. Vào lại để chốt giờ và nhận XP, đừng để mất công học." +
+        (a.code ? '<br/><span class="t-code">' + escapeHtml(a.code) + "</span>" : "");
+      btn.textContent = "Vào lại và chốt giờ";
+    } else if (st === "waiting"){
+      title.textContent = "Bạn đang có một phòng sắp bắt đầu";
+      detail.innerHTML = "Môn <b>" + escapeHtml(a.subject) + "</b> · Cổng mở sau <b>" +
+        fmtClock(Math.ceil((a.startAt-now)/1000)) + "</b> (lúc " + fmtTimeOfDay(a.startAt) + ")" +
+        (a.code ? '<br/><span class="t-code">' + escapeHtml(a.code) + "</span>" : "");
+      btn.textContent = "Vào lại phòng đang đấu";
+    } else {
+      var remain = a.durationMin > 0
+        ? " · Phòng còn <b>" + fmtClock(Math.max(0, Math.ceil((a.startAt + a.durationMin*60000 - now)/1000))) + "</b>"
+        : " · Đọ giờ tự do";
+      title.textContent = st === "paused" ? "Phòng của bạn đang tạm dừng" : "Bạn đang có một phòng đang đấu";
+      detail.innerHTML = "Môn <b>" + escapeHtml(a.subject) + "</b> · Đã học <b>" + fmtClock(studiedSec) + "</b>" +
+        (st === "paused" ? " · Đang tạm dừng, giờ học không chạy" : "") + remain +
+        (a.code ? '<br/><span class="t-code">' + escapeHtml(a.code) + "</span>" : "");
+      btn.textContent = "Vào lại phòng đang đấu";
+    }
+    card.hidden = false;
+  }
+  function resumeActiveRoom(){
+    var a = loadActiveRoom();
+    if (!a){ renderResumeCard(); return; }
+    enterRoom(
+      { startAt:a.startAt, durationMin:a.durationMin, subject:a.subject, host:a.host, antiIdle:a.antiIdle },
+      a.playerName || profile.name || "Thợ săn",
+      a.code || null, !!a.isSolo, !!a.isHost,
+      { accumulatedMs:a.accumulatedMs, segmentStart:a.segmentStart, paused:a.paused,
+        joinedLate:a.joinedLate, nextCheckinMs:a.nextCheckinMs, restored:true }
+    );
+    // Trận đã hết giờ lúc quay lại: chốt ngay theo giờ đã học thật.
+    if (room && activeRoomState(a, Date.now()) === "expired" && !room.finished){
+      finishSession(2);
+    }
   }
 
   /* ================= Hồ sơ thợ săn =================
@@ -1956,6 +2164,7 @@
       })
       .then(function(){
         setSyncStatus("ok", "Đã sao lưu lên máy chủ");
+        loadFriends();
         return loadGlobalLeaderboard();
       })
       .catch(function(){
@@ -1981,7 +2190,7 @@
   window.addEventListener("online", function(){
     if (!sbUser) initSupabase();
     else flushPendingSessions().then(function(){ return pushProfileToSupabase(); })
-      .then(function(){ loadGlobalLeaderboard(); });
+      .then(function(){ loadGlobalLeaderboard(); loadFriends(); });
   });
 
   /* ================= Đối thủ trực tiếp (WebRTC / PeerJS) =================
@@ -2651,11 +2860,21 @@
       return;
     }
     showError("");
-    enterRoom(parsed, name, groupCode("PHONG", normalizeCode($("roomCodeInput").value, "PHONG")), false, false);
+    var code = groupCode("PHONG", normalizeCode($("roomCodeInput").value, "PHONG"));
+    var saved = loadActiveRoom();
+    if (saved && saved.code && normalizeCode(saved.code, "PHONG") === normalizeCode(code, "PHONG")){
+      // Dán lại đúng mã phòng mình đang đấu: khôi phục nguyên trạng
+      // (giờ đã học, tạm dừng, vai trò chủ/khách) thay vì vào như người mới.
+      saved.playerName = name;
+      try{ localStorage.setItem(LS_ACTIVE_ROOM, JSON.stringify(saved)); }catch(e){}
+      resumeActiveRoom();
+      return;
+    }
+    enterRoom(parsed, name, code, false, false);
   });
 
   /* ================= Vào / rời phòng ================= */
-  function enterRoom(cfg, playerName, code, isSolo, isHost){
+  function enterRoom(cfg, playerName, code, isSolo, isHost, opts){
     var now = Date.now();
     room = {
       startAt: cfg.startAt,
@@ -2670,29 +2889,33 @@
       profileRecorded: false,
       resultStatus: null,
       finalStudiedSec: null,
-      accumulatedMs: 0,
+      accumulatedMs: opts && isFinite(opts.accumulatedMs) ? Math.max(0, opts.accumulatedMs) : 0,
       segmentStart: null,
-      paused: false,
+      paused: !!(opts && opts.paused),
       finished: false,
       spectator: false,
       startedBeeped: false,
       checkinAtMs: null,      // mốc giờ học cần xác nhận
       checkinDeadline: null,  // hạn bấm xác nhận (ms thực)
-      nextCheckinMs: 15*60000,
-      joinedLate: now > cfg.startAt + 5000
+      nextCheckinMs: opts && isFinite(opts.nextCheckinMs) && opts.nextCheckinMs > 0 ? opts.nextCheckinMs : 15*60000,
+      joinedLate: opts && typeof opts.joinedLate === "boolean" ? opts.joinedLate : now > cfg.startAt + 5000
     };
     // Bảng xếp hạng của trận khác thì làm mới
     var key = Math.floor(cfg.startAt/1000) + "-" + cfg.durationMin;
     if (lbKey !== key){ leaderboard = []; lbKey = key; renderLeaderboard(); }
     setLbMsg("", "");
 
-    if (cfg.durationMin > 0 && now >= roomEndAt(room)){
+    if (cfg.durationMin > 0 && now >= roomEndAt(room) && !(opts && opts.restored)){
       room.spectator = true;
       room.finished = true;
-    } else if (now >= cfg.startAt){
-      room.segmentStart = now;
+    } else if (now >= cfg.startAt && !room.paused){
+      // Khôi phục: giữ nguyên mốc bắt đầu đoạn học cũ để giờ ngoài trang
+      // vẫn tính đúng; vào mới/vào muộn thì tính từ lúc vào.
+      room.segmentStart = opts && opts.restored && isFinite(opts.segmentStart)
+        ? Math.max(cfg.startAt, opts.segmentStart) : now;
       room.startedBeeped = true;
     }
+    if (room.paused) room.segmentStart = null;
 
     $("lobbyCard").hidden = true;
     $("arena").hidden = false;
@@ -2712,9 +2935,12 @@
     $("arena").scrollIntoView({ behavior:"smooth", block:"start" });
     renderArena(now);
     setupPeerForRoom();
+    if (!room.finished && !room.spectator) saveActiveRoom(true);
+    renderResumeCard();
   }
 
   function leaveRoom(){
+    clearActiveRoom();
     sendData({ type:"bye" });
     teardownPeer(true);
     opponent = null;
@@ -2722,6 +2948,7 @@
     room = null;
     $("arena").hidden = true;
     $("lobbyCard").hidden = false;
+    renderResumeCard();
     $("lobbyCard").scrollIntoView({ behavior:"smooth", block:"start" });
   }
   $("leaveBtn").addEventListener("click", leaveRoom);
@@ -2745,13 +2972,18 @@
   });
 
   /* ================= Điều khiển trận ================= */
+  var lastPauseToggleAt = 0;
   $("pauseBtn").addEventListener("click", function(){
-    if (!room || room.finished) return;
+    if (!room || room.finished || room.spectator) return;
     var now = Date.now();
+    if (now < room.startAt && !room.paused) return; // chưa tới giờ thì chưa tạm dừng được
+    if (now - lastPauseToggleAt < 350) return;    // bấm nhanh liên tục không kẹt trạng thái
+    lastPauseToggleAt = now;
     if (room.paused){
-      if (now >= roomEndAt(room)) return;
+      if (now >= roomEndAt(room)){ finishSession(2); return; }
       room.paused = false;
-      room.segmentStart = now;
+      room.segmentStart = now >= room.startAt ? now : null;
+      beep(880, 110); buzz(50);
     } else {
       room.accumulatedMs = studiedMs(room, now);
       room.segmentStart = null;
@@ -2759,8 +2991,12 @@
       room.checkinAtMs = null;
       room.checkinDeadline = null;
       $("checkinBox").hidden = true;
+      beep(587, 130); buzz(50);
     }
+    // Phản hồi ngay tại chỗ, lưu trạng thái để out/vào lại vẫn đúng,
+    // và báo đối thủ tức thì qua PeerJS.
     renderArena(now);
+    saveActiveRoom(true);
     sendState(true);
     renderOpponent(now);
   });
@@ -2776,6 +3012,7 @@
     room.checkinDeadline = null;
     room.nextCheckinMs += 15*60000;
     $("checkinBox").hidden = true;
+    saveActiveRoom(true);
     beep(880, 120);
     renderArena(Date.now());
     sendState(true);
@@ -2795,6 +3032,7 @@
     room.checkinAtMs = null;
     room.checkinDeadline = null;
     $("checkinBox").hidden = true;
+    clearActiveRoom();
 
     var code = makeResultCode({
       startAt: room.startAt, durationMin: room.durationMin,
@@ -2868,8 +3106,12 @@
 
   /* ================= Vòng lặp đồng hồ ================= */
   function tick(){
-    if (!room) return;
+    if (!room){
+      if (Date.now() - lastResumeRenderAt >= 1000){ lastResumeRenderAt = Date.now(); renderResumeCard(); }
+      return;
+    }
     var now = Date.now();
+    saveActiveRoom(false);
 
     // Tới giờ bắt đầu
     if (!room.finished && room.segmentStart === null && !room.paused && now >= room.startAt && now < roomEndAt(room)){
@@ -2903,6 +3145,8 @@
         room.checkinAtMs = null;
         room.checkinDeadline = null;
         $("checkinBox").hidden = true;
+        saveActiveRoom(true);
+        sendState(true);
         beep(440, 300);
         buzz(300);
       }
@@ -2912,7 +3156,10 @@
     renderOpponent(now);
   }
   setInterval(tick, 250);
+  window.addEventListener("pagehide", function(){ saveActiveRoom(true); });
+  window.addEventListener("beforeunload", function(){ saveActiveRoom(true); });
   document.addEventListener("visibilitychange", function(){
+    if (document.hidden) saveActiveRoom(true);
     sendState(true);
     if (!document.hidden) tick();
     else if (room) renderOpponent(Date.now());
@@ -2964,13 +3211,21 @@
       bar.style.width = "0%";
       pLeft.textContent = "0:00";
       pRight.textContent = room.durationMin > 0 ? fmtClock(room.durationMin*60) : "tự do";
-      pauseBtn.hidden = true; finishBtn.hidden = true;
+      // Khôi phục trận đang tạm dừng từ trước giờ bắt đầu: vẫn cho bấm học tiếp.
+      pauseBtn.hidden = !room.paused; finishBtn.hidden = true;
+      if (room.paused){
+        $("pauseBtnText").textContent = "Học tiếp";
+        pauseBtn.setAttribute("aria-pressed", "true");
+        badge.className = "badge wait"; badgeText.textContent = "Đang tạm dừng";
+      }
       return;
     }
 
     // Đang trong trận
     pauseBtn.hidden = false; finishBtn.hidden = false;
     $("pauseBtnText").textContent = room.paused ? "Học tiếp" : "Tạm dừng";
+    pauseBtn.setAttribute("aria-pressed", room.paused ? "true" : "false");
+    pauseBtn.setAttribute("aria-label", room.paused ? "Học tiếp, tính giờ lại" : "Tạm dừng, không tính giờ học");
     if (room.paused){
       badge.className = "badge wait"; badgeText.textContent = "Đang tạm dừng";
     } else {
@@ -3087,14 +3342,525 @@
     setLbMsg("Đã xóa bảng xếp hạng.", "ok");
   });
 
+  /* ================= Bạn bè + thách đấu qua Gmail =================
+     Mã bạn bè ngắn (BAN-XXXXXX) lưu ở profiles.friend_code.
+     friendships: lời mời kết bạn (pending/accepted/declined).
+     challenge_invites: lời mời thách đấu kèm mã phòng.
+     Chưa chạy schema-friends.sql trên Supabase thì mục này báo rõ
+     "đang chờ bật máy chủ" và app vẫn chạy bình thường; tìm theo tên
+     và thách qua Gmail (danh bạ local) vẫn dùng được. */
+  var LS_FRIEND_CODE = "solo-leveling-friend-code-v1";
+  var LS_CONTACTS = "solo-leveling-contacts-v1";
+  var friendsReady = false;      // schema bạn bè đã có trên máy chủ
+  var friendsChecked = false;
+  var myFriendCode = "";
+  var friendRows = [];           // {friendshipId, profile:{...}}
+  var requestRows = [];          // {friendshipId, profile}
+  var inviteRows = [];           // challenge_invites tới mình
+  var searchRows = [];
+
+  function makeFriendCode(){
+    var out = "";
+    var buf = new Uint8Array(6);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf);
+    else for (var i=0;i<6;i++) buf[i] = Math.floor(Math.random()*256);
+    for (var j=0;j<6;j++) out += ALPH[buf[j] & 31];
+    return "BAN-" + out;
+  }
+  function normalizeFriendCode(raw){
+    var s = String(raw || "").trim().toUpperCase().replace(/[\s-]+/g,"");
+    if (s.indexOf("BAN") === 0) s = s.slice(3);
+    s = s.replace(/O/g,"0").replace(/[IL]/g,"1");
+    return /^[0-9A-Z]{6}$/.test(s) ? "BAN-" + s : null;
+  }
+  function localFriendCode(){
+    try{
+      var c = normalizeFriendCode(localStorage.getItem(LS_FRIEND_CODE));
+      if (c) return c;
+      c = makeFriendCode();
+      localStorage.setItem(LS_FRIEND_CODE, c);
+      return c;
+    }catch(e){ return makeFriendCode(); }
+  }
+  function setFriendsMsg(text, kind){
+    var el = $("friendsMsg");
+    el.textContent = text || "";
+    el.className = "msg" + (text ? " show " + (kind || "ok") : "");
+  }
+  function friendsBanner(text){
+    var el = $("friendsBanner");
+    el.textContent = text || "";
+    el.hidden = !text;
+  }
+  function isMissingFriendsSchema(err){
+    if (!err) return false;
+    var m = String(err.message || err.code || "");
+    return err.code === "42P01" || err.code === "PGRST205" || err.code === "42703" ||
+      /friendships|challenge_invites|friend_code/.test(m) && /does not exist|not find|schema cache/i.test(m);
+  }
+  function loadContacts(){
+    try{
+      var a = JSON.parse(localStorage.getItem(LS_CONTACTS) || "[]");
+      return Array.isArray(a) ? a.filter(function(c){ return c && c.email; }) : [];
+    }catch(e){ return []; }
+  }
+  function saveContacts(list){
+    try{ localStorage.setItem(LS_CONTACTS, JSON.stringify(list.slice(0,50))); }catch(e){}
+  }
+  function rememberContact(name, email, friendId){
+    email = String(email || "").trim().toLowerCase();
+    if (!email) return;
+    var list = loadContacts().filter(function(c){
+      return c.email !== email && (!friendId || c.friendId !== friendId);
+    });
+    list.unshift({ name:String(name || "").slice(0,24), email:email, friendId:friendId || null });
+    saveContacts(list);
+    renderContacts();
+  }
+  function contactEmailFor(friendId){
+    var list = loadContacts();
+    for (var i=0;i<list.length;i++) if (list[i].friendId === friendId) return list[i].email;
+    return "";
+  }
+
+  function friendDetail(p){
+    var level = levelInfo(p.total_xp || 0).level;
+    var rank = profileRankTitle(level).rank;
+    return '<span class="hunter-rank" data-rank="' + rank + '">Hạng ' + rank + '</span> Cấp ' + level +
+      ' · ' + fmtNum(p.total_xp || 0) + ' XP · Chuỗi ' + (p.current_streak || 0) + ' ngày';
+  }
+  function renderFriends(){
+    $("myFriendCode").textContent = myFriendCode || "Đang tạo mã…";
+    $("friendCodeHint").textContent = friendsReady
+      ? "Bạn bè nhập mã này ở mục Bạn bè là gửi được lời mời kết bạn cho bạn. Mã gắn với hồ sơ trên máy chủ nên đổi máy vẫn giữ."
+      : "Tính năng bạn bè đang chờ bật máy chủ (chạy schema-friends.sql trên Supabase). Mã này đã lưu trên máy, bật xong là dùng ngay.";
+    // Lời mời thách đấu
+    var inv = $("challengeInvites");
+    if (!inviteRows.length){
+      inv.innerHTML = '<div class="friend-empty">Chưa có lời mời thách đấu nào. Rủ bạn bè kết bạn rồi thách nhau thôi.</div>';
+    } else {
+      inv.innerHTML = inviteRows.map(function(r){
+        return '<div class="friend-row"><div class="f-main">' +
+          '<div class="f-name">' + escapeHtml(r.from_name || "Một thợ săn") + ' thách bạn solo!</div>' +
+          '<div class="f-detail">' + escapeHtml(r.subject || "Tự học") +
+          (r.duration_min > 0 ? ' · ' + r.duration_min + ' phút' : ' · Đọ giờ tự do') +
+          ' · Bắt đầu ' + fmtTimeOfDay(new Date(r.start_at).getTime()) + '</div>' +
+          '<div class="f-detail t-code">' + escapeHtml(r.room_code) + '</div></div>' +
+          '<div class="f-actions">' +
+          '<button type="button" class="btn btn-primary btn-sm" data-invite-accept="' + r.id + '" style="width:auto">Vào phòng đấu</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-invite-decline="' + r.id + '">Từ chối</button>' +
+          '</div></div>';
+      }).join("");
+    }
+    // Lời mời kết bạn
+    var req = $("friendRequests");
+    if (!requestRows.length){
+      req.innerHTML = '<div class="friend-empty">Không có lời mời kết bạn đang chờ.</div>';
+    } else {
+      req.innerHTML = requestRows.map(function(r){
+        return '<div class="friend-row"><div class="f-main">' +
+          '<div class="f-name">' + escapeHtml(r.profile.display_name || "Thợ săn") + '</div>' +
+          '<div class="f-detail">' + friendDetail(r.profile) + '</div></div>' +
+          '<div class="f-actions">' +
+          '<button type="button" class="btn btn-primary btn-sm" data-friend-accept="' + r.friendshipId + '" style="width:auto">Chấp nhận</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-friend-decline="' + r.friendshipId + '">Từ chối</button>' +
+          '</div></div>';
+      }).join("");
+    }
+    // Bạn bè
+    var list = $("friendsList");
+    if (!friendRows.length){
+      list.innerHTML = '<div class="friend-empty">Chưa có bạn bè nào. Gửi mã bạn bè của bạn cho bạn bè, hoặc tìm bạn ở ô bên cạnh.</div>';
+    } else {
+      list.innerHTML = friendRows.map(function(r){
+        var email = contactEmailFor(r.profile.id);
+        return '<div class="friend-row"><div class="f-main">' +
+          '<div class="f-name">' + escapeHtml(r.profile.display_name || "Thợ săn") + '</div>' +
+          '<div class="f-detail">' + friendDetail(r.profile) + '</div></div>' +
+          '<input type="email" data-friend-email="' + r.profile.id + '" value="' + escapeHtml(email) +
+          '" placeholder="Email của bạn này (để gửi Gmail)" aria-label="Email bạn bè" />' +
+          '<div class="f-actions">' +
+          '<button type="button" class="btn btn-primary btn-sm" data-friend-challenge="' + r.profile.id + '" style="width:auto">Thách đấu</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-friend-gmail="' + r.profile.id + '">Gửi qua Gmail</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-friend-remove="' + r.friendshipId + '">Xóa bạn</button>' +
+          '</div></div>';
+      }).join("");
+    }
+    renderContacts();
+  }
+  function renderContacts(){
+    var el = $("contactsList");
+    if (!el) return;
+    var list = loadContacts().filter(function(c){ return !c.friendId; });
+    if (!list.length){
+      el.innerHTML = '<div class="friend-empty">Danh bạ Gmail trống. Thách một người qua Gmail là email được lưu ở đây để lần sau bấm một cái.</div>';
+      return;
+    }
+    el.innerHTML = list.map(function(c, i){
+      return '<div class="friend-row"><div class="f-main">' +
+        '<div class="f-name">' + escapeHtml(c.name || c.email) + '</div>' +
+        '<div class="f-detail">' + escapeHtml(c.email) + '</div></div>' +
+        '<div class="f-actions">' +
+        '<button type="button" class="btn btn-primary btn-sm" data-contact-challenge="' + i + '" style="width:auto">Thách qua Gmail</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-contact-remove="' + i + '">Xóa</button>' +
+        '</div></div>';
+    }).join("");
+  }
+  function renderSearchResults(){
+    var el = $("friendSearchResults");
+    if (!searchRows.length){ el.innerHTML = ""; return; }
+    el.innerHTML = searchRows.map(function(p){
+      var isFriend = friendRows.some(function(r){ return r.profile.id === p.id; });
+      return '<div class="friend-row"><div class="f-main">' +
+        '<div class="f-name">' + escapeHtml(p.display_name || "Thợ săn") + '</div>' +
+        '<div class="f-detail">' + friendDetail(p) + '</div></div>' +
+        '<div class="f-actions">' +
+        (isFriend
+          ? '<span class="f-detail">Đã là bạn bè</span>'
+          : '<button type="button" class="btn btn-primary btn-sm" data-friend-add="' + p.id + '" style="width:auto">Kết bạn</button>') +
+        '</div></div>';
+    }).join("");
+  }
+
+  function ensureMyProfileRow(){
+    return pushProfileToSupabase();
+  }
+  function registerFriendCode(){
+    // Gắn mã bạn bè vào hồ sơ máy chủ; trùng mã thì đổi mã mới rồi thử lại.
+    function attempt(tries){
+      return sb.from("profiles").update({ friend_code: myFriendCode })
+        .eq("id", sbUser.id)
+        .then(function(res){
+          if (!res.error) return true;
+          if (isMissingFriendsSchema(res.error)) throw res.error;
+          if (tries > 0){
+            myFriendCode = makeFriendCode();
+            try{ localStorage.setItem(LS_FRIEND_CODE, myFriendCode); }catch(e){}
+            return attempt(tries - 1);
+          }
+          throw res.error;
+        });
+    }
+    return sb.from("profiles").select("friend_code").eq("id", sbUser.id).maybeSingle()
+      .then(function(res){
+        if (res.error) throw res.error;
+        var existing = res.data && normalizeFriendCode(res.data.friend_code);
+        if (existing){
+          myFriendCode = existing;
+          try{ localStorage.setItem(LS_FRIEND_CODE, existing); }catch(e){}
+          return true;
+        }
+        return ensureMyProfileRow().then(function(){ return attempt(3); });
+      });
+  }
+  function loadFriends(){
+    myFriendCode = myFriendCode || localFriendCode();
+    renderFriends();
+    if (!sb || !sbUser){
+      friendsBanner(supabaseConfigured()
+        ? "Đang kết nối máy chủ để tải bạn bè…"
+        : "Tính năng bạn bè đang chờ bật máy chủ. Thách qua Gmail ở dưới vẫn dùng được.");
+      return Promise.resolve();
+    }
+    return registerFriendCode()
+      .then(function(){
+        friendsReady = true; friendsChecked = true;
+        friendsBanner("");
+        return Promise.all([
+          sb.from("friendships").select("*")
+            .or("requester_id.eq." + sbUser.id + ",addressee_id.eq." + sbUser.id),
+          sb.from("challenge_invites").select("*")
+            .eq("to_id", sbUser.id).eq("status", "pending")
+            .order("created_at", { ascending:false }).limit(20)
+        ]);
+      })
+      .then(function(results){
+        var fr = results[0], inv = results[1];
+        if (fr.error) throw fr.error;
+        if (inv.error) throw inv.error;
+        var rows = fr.data || [];
+        var now = Date.now();
+        inviteRows = (inv.data || []).filter(function(r){
+          var start = new Date(r.start_at).getTime();
+          var end = r.duration_min > 0 ? start + r.duration_min*60000 : start + 24*3600000;
+          return end > now && parseRoomCode(r.room_code);
+        });
+        var otherIds = [];
+        rows.forEach(function(r){
+          var other = r.requester_id === sbUser.id ? r.addressee_id : r.requester_id;
+          if (otherIds.indexOf(other) < 0) otherIds.push(other);
+        });
+        if (!otherIds.length){ friendRows = []; requestRows = []; renderFriends(); return; }
+        return sb.from("profiles")
+          .select("id,display_name,total_xp,total_minutes,current_streak,longest_streak,friend_code")
+          .in("id", otherIds)
+          .then(function(res){
+            if (res.error) throw res.error;
+            var byId = {};
+            (res.data || []).forEach(function(p){ byId[p.id] = p; });
+            friendRows = []; requestRows = [];
+            rows.forEach(function(r){
+              var other = r.requester_id === sbUser.id ? r.addressee_id : r.requester_id;
+              var prof = byId[other];
+              if (!prof) return;
+              if (r.status === "accepted") friendRows.push({ friendshipId:r.id, profile:prof });
+              else if (r.status === "pending" && r.addressee_id === sbUser.id)
+                requestRows.push({ friendshipId:r.id, profile:prof });
+            });
+            renderFriends();
+          });
+      })
+      .catch(function(err){
+        friendsChecked = true;
+        if (isMissingFriendsSchema(err)){
+          friendsReady = false;
+          friendsBanner("Tính năng bạn bè đang chờ bật máy chủ: chạy file schema-friends.sql trong Supabase SQL Editor là kết bạn/thách đấu trong app hoạt động. Thách qua Gmail ở dưới vẫn dùng được ngay.");
+        } else {
+          friendsBanner("Chưa tải được bạn bè (mạng hoặc máy chủ). Bấm “Tải lại bạn bè” để thử lại — các phần khác của app vẫn chạy bình thường.");
+        }
+        renderFriends();
+      });
+  }
+
+  function searchFriends(){
+    var q = $("friendSearchInput").value.trim();
+    if (!q){ setFriendsMsg("Nhập mã bạn bè (BAN-XXXXXX) hoặc tên hiển thị để tìm.", "err"); return; }
+    if (!sb || !sbUser){ setFriendsMsg("Chưa kết nối được máy chủ nên chưa tìm được. Thử lại khi có mạng.", "err"); return; }
+    var code = normalizeFriendCode(q);
+    var query = sb.from("profiles")
+      .select("id,display_name,total_xp,total_minutes,current_streak,longest_streak")
+      .limit(10);
+    query = code ? query.eq("friend_code", code) : query.ilike("display_name", "%" + q.replace(/[%_]/g,"") + "%");
+    query.then(function(res){
+      if (res.error) throw res.error;
+      searchRows = (res.data || []).filter(function(p){ return p.id !== sbUser.id; });
+      renderSearchResults();
+      setFriendsMsg(searchRows.length
+        ? "Tìm thấy " + searchRows.length + " thợ săn. Bấm Kết bạn để gửi lời mời."
+        : "Không tìm thấy ai khớp. Kiểm tra lại mã bạn bè/tên, hoặc rủ bạn mở link này một lần để có hồ sơ.", searchRows.length ? "ok" : "err");
+    }).catch(function(err){
+      if (code && isMissingFriendsSchema(err))
+        setFriendsMsg("Tìm theo mã bạn bè đang chờ bật máy chủ (schema-friends.sql). Tìm theo tên vẫn được.", "err");
+      else setFriendsMsg("Tìm kiếm bị lỗi, thử lại sau.", "err");
+    });
+  }
+  function sendFriendRequest(otherId){
+    if (!friendsReady){
+      setFriendsMsg("Kết bạn trong app đang chờ bật máy chủ (schema-friends.sql). Tạm thời thách bạn qua Gmail ở dưới nhé.", "err");
+      return;
+    }
+    ensureMyProfileRow().then(function(){
+      return sb.from("friendships").insert({
+        requester_id: sbUser.id, addressee_id: otherId, status: "pending"
+      });
+    }).then(function(res){
+      if (res && res.error) throw res.error;
+      setFriendsMsg("Đã gửi lời mời kết bạn. Bạn đó mở app, vào mục Bạn bè bấm Chấp nhận là xong.", "ok");
+      loadFriends();
+    }).catch(function(err){
+      var m = String(err && err.message || "");
+      setFriendsMsg(/duplicate|unique/i.test(m)
+        ? "Hai bạn đã có lời mời/kết bạn từ trước rồi, kiểm tra danh sách bên cạnh."
+        : "Gửi lời mời kết bạn không được, thử lại sau.", "err");
+    });
+  }
+  function respondFriendRequest(id, accept){
+    sb.from("friendships")
+      .update({ status: accept ? "accepted" : "declined", updated_at: new Date().toISOString() })
+      .eq("id", id).eq("addressee_id", sbUser.id)
+      .then(function(res){
+        if (res.error) throw res.error;
+        setFriendsMsg(accept ? "Đã kết bạn! Bấm Thách đấu trong danh sách bạn bè để solo ngay." : "Đã từ chối lời mời kết bạn.", "ok");
+        loadFriends();
+      })
+      .catch(function(){ setFriendsMsg("Xử lý lời mời không được, thử lại sau.", "err"); });
+  }
+  function removeFriend(id){
+    sb.from("friendships").delete().eq("id", id)
+      .then(function(res){
+        if (res.error) throw res.error;
+        setFriendsMsg("Đã xóa bạn.", "ok");
+        loadFriends();
+      })
+      .catch(function(){ setFriendsMsg("Xóa bạn không được, thử lại sau.", "err"); });
+  }
+
+  function challengeConfig(){
+    var cfg = readCreateConfig();
+    if (cfg.error){ showError(cfg.error); $("lobbyCard").scrollIntoView({ behavior:"smooth" }); return null; }
+    showError("");
+    var delayMin = parseInt(pickedDelay, 10);
+    if (!isFinite(delayMin) || delayMin < 1) delayMin = 2;
+    return {
+      name: cfg.name, subject: cfg.subject, durationMin: cfg.durationMin,
+      startAt: Date.now() + delayMin*60000
+    };
+  }
+  function openChallengeRoom(cfg){
+    var roomCfg = {
+      startAt: cfg.startAt, durationMin: cfg.durationMin, subject: cfg.subject,
+      host: cfg.name, antiIdle: antiIdle
+    };
+    var code = makeRoomCode(roomCfg);
+    enterRoom(roomCfg, cfg.name, code, false, true);
+    return code;
+  }
+  function gmailInviteUrl(email, cfg, code){
+    var link = location.origin + location.pathname;
+    var subject = "[Solo Leveling] " + cfg.name + " thách bạn solo giờ học môn " + cfg.subject;
+    var body = [
+      "Chào bạn, mình là " + cfg.name + ". Mình thách bạn solo đọ giờ học trên Solo Leveling!",
+      "",
+      "Môn: " + cfg.subject + (cfg.durationMin > 0 ? " · " + cfg.durationMin + " phút" : " · Đọ giờ tự do"),
+      "Bắt đầu lúc: " + fmtTimeOfDay(cfg.startAt) + " hôm nay",
+      "Link vào chơi (không cần đăng ký): " + link,
+      "Mã phòng: " + code,
+      "",
+      "Mở link, chọn “Vào phòng”, dán mã phòng vào là hai máy thấy nhau học trực tiếp, bật cam nếu muốn. Ai học lâu hơn, người đó lên hạng!"
+    ].join("\n");
+    return "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(email) +
+      "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+  function challengeFriend(friendId, viaGmail){
+    var row = null;
+    friendRows.forEach(function(r){ if (r.profile.id === friendId) row = r; });
+    if (!row) return;
+    var emailInput = document.querySelector('[data-friend-email="' + friendId + '"]');
+    var email = emailInput ? emailInput.value.trim() : contactEmailFor(friendId);
+    if (viaGmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      setFriendsMsg("Nhập email của " + (row.profile.display_name || "bạn này") + " vào ô cạnh tên rồi bấm Gửi qua Gmail.", "err");
+      if (emailInput) emailInput.focus();
+      return;
+    }
+    var cfg = challengeConfig();
+    if (!cfg) return;
+    var code = openChallengeRoom(cfg);
+    if (email) rememberContact(row.profile.display_name, email, friendId);
+    if (viaGmail){
+      window.open(gmailInviteUrl(email, cfg, code), "_blank");
+      setFriendsMsg("Đã mở phòng và soạn sẵn thư mời trong Gmail — bạn bấm Gửi trong Gmail là xong. Phòng bắt đầu lúc " + fmtTimeOfDay(cfg.startAt) + ".", "ok");
+    }
+    if (friendsReady && sb && sbUser){
+      ensureMyProfileRow().then(function(){
+        return sb.from("challenge_invites").insert({
+          from_id: sbUser.id, to_id: friendId,
+          from_name: cfg.name.slice(0,24), room_code: code,
+          subject: cfg.subject.slice(0,60), duration_min: cfg.durationMin,
+          start_at: new Date(cfg.startAt).toISOString(), status: "pending"
+        });
+      }).then(function(res){
+        if (res && res.error) throw res.error;
+        if (!viaGmail)
+          setFriendsMsg("Đã mở phòng và gửi lời mời thách đấu tới " + (row.profile.display_name || "bạn của bạn") +
+            " trong app. Bạn đó mở app là thấy, bấm vào là vào đúng phòng này.", "ok");
+      }).catch(function(){
+        if (!viaGmail)
+          setFriendsMsg("Phòng đã mở nhưng gửi lời mời trong app không được — sao chép mã phòng ở trên gửi qua Messenger/Zalo/Gmail nhé.", "err");
+      });
+    } else if (!viaGmail){
+      setFriendsMsg("Phòng đã mở. Lời mời trong app đang chờ bật máy chủ nên hãy sao chép mã phòng gửi cho bạn, hoặc dùng nút Gửi qua Gmail.", "err");
+    }
+  }
+  function challengeByGmail(name, email){
+    email = String(email || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      setFriendsMsg("Nhập email bạn bè đúng định dạng, ví dụ ban@gmail.com.", "err");
+      return;
+    }
+    var cfg = challengeConfig();
+    if (!cfg) return;
+    var code = openChallengeRoom(cfg);
+    rememberContact(name, email, null);
+    window.open(gmailInviteUrl(email, cfg, code), "_blank");
+    setFriendsMsg("Đã mở phòng và soạn sẵn thư mời trong Gmail — bạn bấm Gửi trong Gmail là xong. Email đã lưu vào danh bạ để lần sau thách nhanh.", "ok");
+  }
+  function respondInvite(id, accept){
+    var invite = null;
+    inviteRows.forEach(function(r){ if (String(r.id) === String(id)) invite = r; });
+    if (!invite) return;
+    if (sb && sbUser){
+      sb.from("challenge_invites")
+        .update({ status: accept ? "accepted" : "declined" })
+        .eq("id", invite.id).eq("to_id", sbUser.id)
+        .then(function(){}, function(){});
+    }
+    inviteRows = inviteRows.filter(function(r){ return String(r.id) !== String(id); });
+    renderFriends();
+    if (!accept){ setFriendsMsg("Đã từ chối lời mời thách đấu.", "ok"); return; }
+    var parsed = parseRoomCode(invite.room_code);
+    if (!parsed){ setFriendsMsg("Mã phòng trong lời mời không đọc được, nhờ bạn gửi lại mã mới.", "err"); return; }
+    var name = ($("joinName").value || profile.name || "").trim();
+    if (!name){
+      setFriendsMsg("Nhập tên của bạn ở cổng vào trận trước đã, rồi bấm lại lời mời.", "err");
+      $("lobbyCard").scrollIntoView({ behavior:"smooth" });
+      $("joinName").focus();
+      inviteRows.unshift(invite); renderFriends();
+      return;
+    }
+    var saved = loadActiveRoom();
+    if (saved && saved.code &&
+        normalizeCode(saved.code, "PHONG") === normalizeCode(invite.room_code, "PHONG")){
+      resumeActiveRoom();
+      return;
+    }
+    enterRoom(parsed, name, groupCode("PHONG", normalizeCode(invite.room_code, "PHONG")), false, false);
+  }
+
+  $("copyFriendCodeBtn").addEventListener("click", function(){
+    copyText(myFriendCode || localFriendCode(), this);
+  });
+  $("friendSearchBtn").addEventListener("click", searchFriends);
+  $("friendSearchInput").addEventListener("keydown", function(e){
+    if (e.key === "Enter"){ e.preventDefault(); searchFriends(); }
+  });
+  $("refreshFriendsBtn").addEventListener("click", function(){
+    setFriendsMsg("", "");
+    if (!sbUser){ initSupabase(); }
+    loadFriends();
+  });
+  $("gmailChallengeBtn").addEventListener("click", function(){
+    challengeByGmail($("contactName").value.trim(), $("contactEmail").value);
+  });
+  $("friendsCard").addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if (!btn) return;
+    var v;
+    if ((v = btn.getAttribute("data-friend-add"))) sendFriendRequest(v);
+    else if ((v = btn.getAttribute("data-friend-accept"))) respondFriendRequest(v, true);
+    else if ((v = btn.getAttribute("data-friend-decline"))) respondFriendRequest(v, false);
+    else if ((v = btn.getAttribute("data-friend-remove"))) removeFriend(v);
+    else if ((v = btn.getAttribute("data-friend-challenge"))) challengeFriend(v, false);
+    else if ((v = btn.getAttribute("data-friend-gmail"))) challengeFriend(v, true);
+    else if ((v = btn.getAttribute("data-invite-accept"))) respondInvite(v, true);
+    else if ((v = btn.getAttribute("data-invite-decline"))) respondInvite(v, false);
+    else if ((v = btn.getAttribute("data-contact-challenge"))){
+      var c = loadContacts().filter(function(x){ return !x.friendId; })[Number(v)];
+      if (c) challengeByGmail(c.name, c.email);
+    }
+    else if ((v = btn.getAttribute("data-contact-remove"))){
+      var list = loadContacts();
+      var shown = list.filter(function(x){ return !x.friendId; })[Number(v)];
+      saveContacts(list.filter(function(x){ return x !== shown; }));
+      renderContacts();
+    }
+  });
+
+  $("resumeRoomBtn").addEventListener("click", resumeActiveRoom);
+  $("discardRoomBtn").addEventListener("click", function(){
+    clearActiveRoom();
+    showError("");
+  });
   loadLocalProfile();
   if (profile.name){
     $("hostName").value = profile.name;
     $("joinName").value = profile.name;
   }
   updateRankPreview();
+  renderResumeCard();
   renderLeaderboard();
   renderProfile();
+  myFriendCode = localFriendCode();
+  renderFriends();
   initSupabase();
 })();
 </script>
