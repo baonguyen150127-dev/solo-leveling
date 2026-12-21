@@ -1,0 +1,3102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#05070f" />
+<meta name="description" content="Solo Leveling — mở cổng thách đấu bạn bè solo giờ học, cùng đếm một mốc giờ, chốt giờ tự lưu hồ sơ thợ săn lên máy chủ, xếp hạng chung E đến S." />
+<link rel="icon" href="data:," />
+<title>Solo Leveling — Solo giờ học, lên hạng thợ săn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#05070f;
+    --panel:#0c1226;
+    --panel-2:#101a36;
+    --panel-3:#0a1020;
+    --ink:#eaf1ff;
+    --muted:#9db0d6;
+    --line:#22335e;
+    --line-soft:rgba(96,165,250,.18);
+    --cyan:#38e1ff;
+    --blue:#2f7bff;
+    --violet:#9d6bff;
+    --gold:#ffc94d;
+    --danger:#ff5470;
+    --ok:#3ee6a8;
+    --radius:12px;
+    --shadow:0 18px 44px rgba(0,0,0,.5);
+    --glow:0 0 0 1px rgba(56,225,255,.12),0 14px 40px rgba(0,0,0,.5),0 0 34px rgba(47,123,255,.14);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(980px 520px at 88% -140px, rgba(47,123,255,.28), transparent 62%),
+      radial-gradient(760px 460px at -12% 6%, rgba(157,107,255,.18), transparent 58%),
+      radial-gradient(640px 420px at 55% 108%, rgba(56,225,255,.10), transparent 60%),
+      linear-gradient(rgba(96,165,250,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(96,165,250,.045) 1px, transparent 1px),
+      var(--bg);
+    background-size:auto,auto,auto,46px 46px,46px 46px,auto;
+    color:var(--ink);
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:rgba(56,225,255,.35);color:#fff}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button:disabled{cursor:not-allowed;opacity:.45}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:4px}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
+  [hidden]{display:none !important}
+
+  /* Rank colours */
+  [data-rank="E"]{color:#a8b3c7}
+  [data-rank="D"]{color:var(--ok)}
+  [data-rank="C"]{color:var(--cyan)}
+  [data-rank="B"]{color:#6ea8ff}
+  [data-rank="A"]{color:var(--violet)}
+  [data-rank="S"]{color:var(--gold)}
+  [data-rank="?"]{color:var(--muted)}
+
+  /* ---------- Hero ---------- */
+  .hero{display:grid;gap:26px;padding:10px 0 30px;align-items:center}
+  @media (min-width:920px){.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:36px;padding:22px 0 36px}}
+  .kicker{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--cyan);border:1px solid rgba(56,225,255,.45);
+    background:rgba(56,225,255,.07);padding:7px 13px;border-radius:6px;
+  }
+  .kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .hero h1{
+    margin:16px 0 6px;font-family:"Chakra Petch","Be Vietnam Pro",sans-serif;
+    font-size:clamp(46px,9.5vw,88px);line-height:.98;font-weight:700;letter-spacing:.015em;
+    text-transform:uppercase;
+  }
+  .hero h1 .solo{display:block;color:#fff;text-shadow:0 0 34px rgba(56,225,255,.35)}
+  .hero h1 .leveling{
+    display:block;
+    background:linear-gradient(92deg,var(--cyan) 5%,var(--blue) 48%,var(--violet) 95%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 22px rgba(47,123,255,.45));
+  }
+  .tagline{margin:10px 0 10px;font-size:clamp(19px,3.2vw,26px);font-weight:800;letter-spacing:-.01em}
+  .tagline .hl{color:var(--cyan)}
+  .tagline .hl2{color:var(--gold)}
+  .hero p.lead{margin:0;color:var(--muted);max-width:60ch;font-size:15.5px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .hero-actions .btn{min-height:50px}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .stat{
+    border:1px solid var(--line);background:rgba(12,18,38,.78);
+    border-radius:9px;padding:10px 15px;font-size:13px;color:var(--muted);
+  }
+  .stat b{display:block;font-family:"Chakra Petch",sans-serif;font-size:19px;color:var(--ink);letter-spacing:.02em}
+  .stat b .cy{color:var(--cyan)} .stat b .gd{color:var(--gold)}
+
+  .rank-panel{
+    position:relative;background:linear-gradient(165deg,rgba(23,36,74,.92),rgba(9,14,32,.96) 60%);
+    border:1px solid rgba(56,225,255,.35);border-radius:var(--radius);
+    box-shadow:var(--glow);padding:20px;
+  }
+  .rank-panel .rp-head{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);
+  }
+  .rank-panel .rp-head span:last-child{color:var(--muted);letter-spacing:.06em}
+  .rank-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .rank-cell{
+    border:1px solid var(--line);background:rgba(10,16,32,.72);
+    border-radius:9px;padding:12px 8px;text-align:center;
+  }
+  .rank-cell .letter{font-family:"Chakra Petch",sans-serif;font-size:32px;font-weight:700;line-height:1;text-shadow:0 0 18px currentColor}
+  .rank-cell .need{display:block;margin-top:6px;font-size:12px;color:var(--muted);font-weight:600}
+  .rank-panel .rp-note{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+  .rank-panel .rp-note b{color:var(--ink)}
+
+  /* ---------- Layout & system-window cards ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+  @media (min-width:920px){
+    .grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+    .col-side{position:sticky;top:16px}
+  }
+  .card,.arena{position:relative}
+  .card::before,.arena::before,.rank-panel::before{
+    content:"";position:absolute;top:7px;left:7px;width:18px;height:18px;pointer-events:none;
+    border-top:2px solid var(--cyan);border-left:2px solid var(--cyan);opacity:.85;
+  }
+  .card::after,.arena::after,.rank-panel::after{
+    content:"";position:absolute;bottom:7px;right:7px;width:18px;height:18px;pointer-events:none;
+    border-bottom:2px solid var(--cyan);border-right:2px solid var(--cyan);opacity:.85;
+  }
+  .card{
+    background:linear-gradient(170deg,rgba(18,28,58,.92),rgba(10,15,32,.96) 55%);
+    border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:22px;
+  }
+  .card + .card{margin-top:16px}
+  .card h2{margin:0 0 4px;font-family:"Chakra Petch","Be Vietnam Pro",sans-serif;font-size:21px;font-weight:700;letter-spacing:.01em}
+  .card .sub{margin:0 0 18px;color:var(--muted);font-size:14px}
+  .card .sub b{color:var(--cyan)}
+
+  /* ---------- Tabs & forms ---------- */
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel-3);border:1px solid var(--line);border-radius:10px;padding:5px;margin-bottom:20px}
+  .tabs button{
+    min-height:48px;border:0;border-radius:7px;background:transparent;
+    font-weight:800;font-size:15px;color:var(--muted);
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:background .18s,color .18s;
+  }
+  .tabs button svg{width:18px;height:18px}
+  .tabs button[aria-selected="true"]{
+    background:linear-gradient(120deg,var(--blue),#0e9fd8);color:#fff;
+    box-shadow:0 6px 20px rgba(47,123,255,.45);
+  }
+  .field{margin-bottom:17px}
+  .field label,.field .flabel{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+  .field .hint{font-size:13px;color:var(--muted);margin:7px 0 0}
+  input[type="text"],input[type="number"],select,textarea{
+    width:100%;min-height:50px;padding:12px 14px;
+    background:var(--panel-3);border:1.5px solid var(--line);border-radius:9px;
+    font-size:16px;color:var(--ink);
+    transition:border-color .15s,box-shadow .15s;
+  }
+  input::placeholder,textarea::placeholder{color:#63749c}
+  input:focus,select:focus,textarea:focus{
+    outline:none;border-color:var(--cyan);
+    box-shadow:0 0 0 3px rgba(56,225,255,.18),0 0 18px rgba(56,225,255,.14);
+  }
+  select option{background:var(--panel)}
+  textarea{min-height:86px;resize:vertical;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px;line-height:1.6}
+  input.mono{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    min-height:46px;padding:10px 17px;border-radius:8px;
+    border:1.5px solid var(--line);background:var(--panel-3);
+    font-weight:700;font-size:14.5px;color:var(--muted);
+    transition:border-color .15s,color .15s,background .15s;
+  }
+  .chip:hover{border-color:rgba(56,225,255,.6);color:var(--ink)}
+  .chip[aria-pressed="true"]{
+    background:linear-gradient(120deg,rgba(47,123,255,.9),rgba(14,159,216,.9));
+    border-color:var(--cyan);color:#fff;box-shadow:0 4px 16px rgba(47,123,255,.4);
+  }
+  .segmented{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel-3);border:1px solid var(--line);border-radius:10px;padding:5px}
+  .segmented button{min-height:52px;border:0;border-radius:7px;background:transparent;font-weight:800;font-size:14.5px;color:var(--muted);padding:7px 9px;transition:background .18s,color .18s}
+  .segmented button[aria-pressed="true"]{background:var(--panel-2);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(56,225,255,.55)}
+  .segmented small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px}
+  .toggle-row{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    background:var(--panel-3);border:1px solid var(--line);border-radius:10px;padding:13px 15px;
+  }
+  .toggle-row .t-title{font-weight:800;font-size:14.5px}
+  .toggle-row .t-desc{font-size:13px;color:var(--muted)}
+  .switch{flex:none;width:56px;height:36px;border-radius:999px;border:1.5px solid var(--line);position:relative;background:#16224a;transition:background .18s,border-color .18s}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#8fa3cc;transition:transform .18s,background .18s}
+  .switch[aria-pressed="true"]{background:rgba(56,225,255,.28);border-color:var(--cyan)}
+  .switch[aria-pressed="true"]::after{transform:translateX(21px);background:var(--cyan);box-shadow:0 0 12px rgba(56,225,255,.8)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:54px;padding:13px 22px;border-radius:9px;border:0;
+    font-weight:800;font-size:16px;text-decoration:none;
+    transition:transform .12s,filter .15s,box-shadow .15s;
+  }
+  .btn svg{width:19px;height:19px;flex:none}
+  .btn:hover{filter:brightness(1.12)}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{
+    background:linear-gradient(120deg,var(--blue),#0e9fd8 70%,var(--cyan));
+    color:#fff;width:100%;
+    box-shadow:0 10px 28px rgba(47,123,255,.45),inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+  .btn-coral{background:linear-gradient(120deg,#e11d48,var(--danger));color:#fff;box-shadow:0 8px 24px rgba(255,84,112,.35)}
+  .btn-sm{min-height:46px;padding:10px 16px;font-size:14.5px;border-radius:8px}
+  .form-error{display:none;margin:0 0 15px;padding:12px 15px;border-radius:9px;background:rgba(255,84,112,.12);border:1px solid rgba(255,84,112,.5);color:#ffb3c0;font-weight:600;font-size:14px}
+  .form-error.show{display:block}
+  .quick-row{margin-top:13px;text-align:center}
+  .quick-row button{background:none;border:0;color:var(--cyan);font-weight:700;font-size:14.5px;min-height:44px;padding:8px 12px;text-decoration:underline;text-underline-offset:3px}
+
+  /* Quest rank preview */
+  .rank-preview{
+    display:flex;align-items:center;gap:16px;margin-bottom:17px;
+    border:1.5px dashed rgba(56,225,255,.45);background:rgba(56,225,255,.05);
+    border-radius:10px;padding:14px 16px;
+  }
+  .rp-letter{
+    flex:none;width:62px;height:62px;display:grid;place-items:center;
+    font-family:"Chakra Petch",sans-serif;font-size:38px;font-weight:700;line-height:1;
+    border:2px solid currentColor;border-radius:10px;
+    text-shadow:0 0 18px currentColor;box-shadow:inset 0 0 18px rgba(56,225,255,.08);
+  }
+  .rp-body{min-width:0;flex:1}
+  .rp-title{font-weight:800;font-size:15.5px}
+  .rp-desc{font-size:13.5px;color:var(--muted)}
+  .rp-xp{flex:none;text-align:right;font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--gold);font-weight:700;font-size:15px}
+  .rp-xp small{display:block;color:var(--muted);font-size:11px;letter-spacing:.12em}
+
+  /* ---------- Arena ---------- */
+  .arena{
+    background:
+      radial-gradient(520px 300px at 92% -60px, rgba(56,225,255,.20), transparent 62%),
+      radial-gradient(420px 280px at -8% 108%, rgba(157,107,255,.16), transparent 60%),
+      linear-gradient(165deg,#101d42,#060a18 58%);
+    color:var(--ink);border-radius:var(--radius);
+    border:1px solid rgba(56,225,255,.4);
+    box-shadow:var(--glow);padding:24px;overflow:hidden;
+  }
+  .arena-top{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between;position:relative}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    padding:7px 13px;border-radius:6px;border:1px solid rgba(56,225,255,.45);
+    background:rgba(56,225,255,.07);color:var(--ink);
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+  .badge.live{border-color:rgba(62,230,168,.6);background:rgba(62,230,168,.09)}
+  .badge.live .dot{background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 1.6s ease-in-out infinite}
+  .badge.wait{border-color:rgba(255,201,77,.55);background:rgba(255,201,77,.08)}
+  .badge.wait .dot{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  .badge.done{border-color:rgba(157,107,255,.6);background:rgba(157,107,255,.1)}
+  .badge.done .dot{background:var(--violet);box-shadow:0 0 10px var(--violet)}
+  .arena-meta{font-size:13.5px;color:var(--muted)}
+  .arena-meta b{color:var(--ink)}
+  .timer-label{text-align:center;margin-top:22px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+  .timer{
+    text-align:center;font-family:"Chakra Petch","Be Vietnam Pro",sans-serif;font-weight:700;
+    letter-spacing:.01em;line-height:1.02;
+    font-size:clamp(58px,15.5vw,112px);
+    font-variant-numeric:tabular-nums;color:#fff;
+    text-shadow:0 0 36px rgba(56,225,255,.45),0 0 90px rgba(47,123,255,.35);
+    margin:4px 0 6px;position:relative;
+  }
+  .timer.paused{color:var(--gold);text-shadow:0 0 36px rgba(255,201,77,.4)}
+  .timer-sub{text-align:center;color:var(--muted);font-size:15px;position:relative}
+  .timer-sub b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .progress{height:13px;border-radius:999px;background:rgba(234,241,255,.1);border:1px solid rgba(96,165,250,.25);margin:20px 0 7px;overflow:hidden;position:relative}
+  .progress > div{
+    height:100%;width:0%;border-radius:999px;
+    background:
+      repeating-linear-gradient(115deg,rgba(255,255,255,.22) 0 10px,transparent 10px 20px),
+      linear-gradient(90deg,var(--blue),var(--cyan) 55%,var(--violet));
+    box-shadow:0 0 16px rgba(56,225,255,.65);
+    transition:width .3s linear;
+  }
+  .progress-cap{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;font-family:"JetBrains Mono",ui-monospace,monospace}
+  .arena-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative}
+  .arena-actions .btn{flex:1 1 150px}
+  .btn-arena-ghost{background:rgba(234,241,255,.06);border:1.5px solid rgba(157,176,214,.4);color:var(--ink)}
+  .ticket{
+    margin-top:18px;border:1.5px dashed rgba(56,225,255,.55);border-radius:10px;
+    padding:15px 16px;background:rgba(56,225,255,.05);position:relative;
+  }
+  .ticket .t-label{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .ticket .t-code{
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;
+    font-size:clamp(15.5px,4.4vw,21px);letter-spacing:.05em;word-break:break-all;
+    color:var(--cyan);text-shadow:0 0 16px rgba(56,225,255,.5);
+  }
+  .ticket .t-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .ticket .t-row .t-code{flex:1 1 220px}
+  .ticket .t-row .btn{flex:none}
+  .ticket p{margin:9px 0 0;font-size:13.5px;color:var(--muted)}
+  .checkin{
+    margin-top:16px;border-radius:10px;padding:16px;position:relative;
+    background:rgba(255,201,77,.1);border:1.5px solid rgba(255,201,77,.6);
+    box-shadow:0 0 26px rgba(255,201,77,.15);
+  }
+  .checkin h3{margin:0 0 4px;font-size:17px;color:var(--gold)}
+  .checkin p{margin:0 0 12px;font-size:14px;color:var(--ink)}
+  .checkin .btn{width:auto}
+  .arena-note{margin:15px 0 0;font-size:13px;color:var(--muted);position:relative}
+  .result-box{margin-top:18px;position:relative}
+  .levelup{
+    text-align:center;font-family:"Chakra Petch",sans-serif;font-weight:700;
+    font-size:clamp(17px,4.6vw,23px);letter-spacing:.22em;color:var(--gold);
+    border:1.5px solid rgba(255,201,77,.6);background:rgba(255,201,77,.09);
+    border-radius:9px;padding:13px 10px;margin-bottom:14px;
+    text-shadow:0 0 20px rgba(255,201,77,.65);
+    animation:levelup 1.1s ease-in-out 3;
+  }
+  @keyframes levelup{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+  .result-box .r-title{font-size:21px;font-weight:900;margin:0 0 3px}
+  .result-box .r-sub{margin:0;color:var(--muted);font-size:14.5px}
+
+  /* ---------- Live opponent (WebRTC) ---------- */
+  .opp-panel{
+    margin-top:18px;border:1px solid rgba(56,225,255,.4);border-radius:10px;
+    background:rgba(10,16,32,.66);padding:16px;position:relative;
+  }
+  .opp-head{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between;margin-bottom:13px}
+  .opp-head h3{margin:0;font-family:"Chakra Petch","Be Vietnam Pro",sans-serif;font-size:16.5px}
+  .conn-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;
+    padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);
+    background:rgba(10,16,32,.6);
+  }
+  .conn-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+  .conn-pill.on{border-color:rgba(62,230,168,.65);color:var(--ok)}
+  .conn-pill.on .dot{background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 1.6s ease-in-out infinite}
+  .conn-pill.busy{border-color:rgba(255,201,77,.6);color:var(--gold)}
+  .conn-pill.busy .dot{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  .conn-pill.err{border-color:rgba(255,84,112,.65);color:#ffb3c0}
+  .conn-pill.err .dot{background:var(--danger);box-shadow:0 0 10px var(--danger)}
+  .opp-note{margin:0;font-size:14px;color:var(--muted)}
+  .opp-note b{color:var(--ink)}
+  .opp-error{
+    margin:0;padding:12px 14px;border-radius:9px;font-size:14px;font-weight:600;
+    background:rgba(255,84,112,.1);border:1px solid rgba(255,84,112,.5);color:#ffb3c0;
+  }
+  .opp-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .opp-actions .btn{flex:1 1 170px}
+  .duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+  .duel-side{
+    border:1px solid var(--line);border-radius:10px;background:var(--panel-3);
+    padding:13px 14px;text-align:center;min-width:0;
+  }
+  .duel-side.leading{border-color:rgba(255,201,77,.75);box-shadow:0 0 20px rgba(255,201,77,.16)}
+  .duel-who{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .duel-name{font-weight:900;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .duel-subject{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .duel-clock{
+    font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(27px,6vw,38px);
+    font-variant-numeric:tabular-nums;line-height:1.15;color:#fff;
+    text-shadow:0 0 20px rgba(56,225,255,.4);
+  }
+  .duel-side.leading .duel-clock{color:var(--gold);text-shadow:0 0 20px rgba(255,201,77,.5)}
+  .status-chip{
+    display:inline-block;font-size:12px;font-weight:800;padding:3px 11px;border-radius:999px;
+    border:1px solid var(--line);color:var(--muted);background:rgba(10,16,32,.6);
+  }
+  .status-chip.studying{color:var(--ok);border-color:rgba(62,230,168,.6)}
+  .status-chip.paused,.status-chip.away{color:var(--gold);border-color:rgba(255,201,77,.6)}
+  .status-chip.finished{color:var(--violet);border-color:rgba(157,107,255,.65)}
+  .duel-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:64px;text-align:center}
+  .duel-vs{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:21px;color:var(--cyan);text-shadow:0 0 16px rgba(56,225,255,.6)}
+  .duel-diff{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;font-weight:700;color:var(--muted);line-height:1.45}
+  .duel-diff b{color:var(--gold);display:block;font-size:13.5px}
+  .verdict{
+    margin-top:14px;text-align:center;border-radius:10px;padding:15px 14px;
+    font-family:"Chakra Petch","Be Vietnam Pro",sans-serif;
+    border:1.5px solid rgba(255,201,77,.7);background:rgba(255,201,77,.1);
+    box-shadow:0 0 28px rgba(255,201,77,.18);
+  }
+  .verdict .v-big{display:block;font-size:clamp(23px,5.5vw,32px);font-weight:700;letter-spacing:.14em;color:var(--gold);text-shadow:0 0 22px rgba(255,201,77,.6)}
+  .verdict.lose{border-color:rgba(255,84,112,.65);background:rgba(255,84,112,.09);box-shadow:0 0 28px rgba(255,84,112,.15)}
+  .verdict.lose .v-big{color:var(--danger);text-shadow:0 0 22px rgba(255,84,112,.55)}
+  .verdict.draw{border-color:rgba(56,225,255,.65);background:rgba(56,225,255,.08);box-shadow:0 0 28px rgba(56,225,255,.15)}
+  .verdict.draw .v-big{color:var(--cyan);text-shadow:0 0 22px rgba(56,225,255,.55)}
+  .verdict .v-sub{display:block;margin-top:4px;font-family:"Be Vietnam Pro",sans-serif;font-size:14px;color:var(--ink);letter-spacing:0}
+  .cam-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+  .cam-box{
+    position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;
+    background:radial-gradient(circle at 50% 35%,#16224a,var(--panel-3) 75%);
+    border:1px solid var(--line);
+  }
+  .cam-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+  .cam-box video.mirror{transform:scaleX(-1)}
+  .cam-placeholder{
+    position:absolute;inset:0;display:flex;flex-direction:column;gap:7px;
+    align-items:center;justify-content:center;color:var(--muted);font-size:12.5px;font-weight:600;
+    text-align:center;padding:10px;
+  }
+  .cam-placeholder svg{width:30px;height:30px;color:var(--cyan);opacity:.75}
+  .cam-label{
+    position:absolute;left:8px;top:8px;z-index:2;
+    font-size:11.5px;font-weight:800;letter-spacing:.05em;
+    background:rgba(5,7,15,.72);border:1px solid rgba(96,165,250,.4);
+    padding:3px 10px;border-radius:999px;color:var(--ink);
+    max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .reaction-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .reaction-btn{
+    min-height:44px;padding:9px 15px;border-radius:999px;
+    border:1.5px solid var(--line);background:var(--panel-3);
+    font-weight:700;font-size:13.5px;color:var(--ink);
+    transition:border-color .15s,background .15s,transform .12s;
+  }
+  .reaction-btn:hover:not(:disabled){border-color:rgba(255,201,77,.7);background:rgba(255,201,77,.08)}
+  .reaction-btn:active:not(:disabled){transform:scale(.96)}
+  .msg-row{display:flex;gap:9px;margin-top:10px}
+  .msg-row input{flex:1;min-width:0;min-height:48px}
+  .msg-row .btn{flex:none;min-height:48px}
+  .reaction-toast{
+    margin-top:13px;padding:12px 15px;border-radius:10px;font-size:15px;font-weight:700;
+    background:linear-gradient(120deg,rgba(157,107,255,.2),rgba(56,225,255,.14));
+    border:1px solid rgba(157,107,255,.6);color:var(--ink);
+    animation:toastIn .28s ease;
+  }
+  .reaction-toast b{color:var(--cyan)}
+  @keyframes toastIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+  @media (max-width:760px){
+    .opp-panel{padding:14px 12px}
+    .duel{gap:8px}
+    .duel-side{padding:11px 8px}
+    .duel-mid{min-width:52px}
+    .duel-name{font-size:15px}
+    .cam-grid{gap:8px}
+    .msg-row .btn{padding:10px 15px}
+    #createForm > .btn-primary,#joinForm > .btn-primary{
+      position:sticky;bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:5;
+    }
+  }
+
+  /* ---------- Hunter profile ---------- */
+  .profile-card{margin-bottom:16px}
+  .profile-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between}
+  .profile-head h2{margin:0}
+  .streak-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;font-weight:700;
+    letter-spacing:.06em;color:var(--gold);
+    border:1px solid rgba(255,201,77,.55);background:rgba(255,201,77,.08);
+    padding:8px 13px;border-radius:6px;
+  }
+  .streak-badge svg{width:16px;height:16px;filter:drop-shadow(0 0 8px rgba(255,201,77,.7))}
+  .profile-grid{display:grid;gap:22px;margin-top:18px}
+  @media (min-width:920px){.profile-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}}
+  .profile-id{display:flex;gap:17px;align-items:center}
+  .level-ring{
+    --p:0;flex:none;width:94px;height:94px;border-radius:50%;position:relative;
+    display:grid;place-items:center;
+    background:conic-gradient(var(--cyan) calc(var(--p)*1%), rgba(96,165,250,.16) 0);
+    box-shadow:0 0 26px rgba(56,225,255,.28);
+  }
+  .level-ring::before{
+    content:"";position:absolute;inset:7px;border-radius:50%;
+    background:radial-gradient(circle at 50% 32%,#16224a,var(--panel-3) 72%);
+    border:1px solid rgba(96,165,250,.3);
+  }
+  .level-ring > div{position:relative;text-align:center;line-height:1.05}
+  .level-ring small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10.5px;font-weight:700;letter-spacing:.22em;color:var(--cyan)}
+  .level-ring b{font-family:"Chakra Petch",sans-serif;font-size:38px;font-weight:700;color:#fff;text-shadow:0 0 18px rgba(56,225,255,.55)}
+  .profile-name{font-size:clamp(22px,4.5vw,29px);font-weight:900;line-height:1.15;overflow-wrap:anywhere}
+  .profile-title{color:var(--muted);font-size:14.5px;margin-top:3px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .profile-title .hunter-rank{font-size:12.5px;padding:2px 10px}
+  .xp-track{height:14px;border-radius:999px;background:rgba(234,241,255,.1);border:1px solid rgba(96,165,250,.25);margin:17px 0 7px;overflow:hidden}
+  .xp-track > div{
+    height:100%;width:0%;border-radius:999px;
+    background:
+      repeating-linear-gradient(115deg,rgba(255,255,255,.25) 0 10px,transparent 10px 20px),
+      linear-gradient(90deg,#e8a90c,var(--gold) 55%,var(--cyan));
+    box-shadow:0 0 16px rgba(255,201,77,.55);
+    transition:width .45s ease;
+  }
+  .xp-meta{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;color:var(--muted)}
+  .xp-meta b{color:var(--gold)}
+  .stat-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .stat-tile{background:var(--panel-3);border:1px solid var(--line);border-radius:10px;padding:12px 13px;min-width:0}
+  .stat-tile b{display:flex;align-items:center;gap:7px;font-family:"Chakra Petch",sans-serif;font-size:20px;font-weight:700;line-height:1.15;color:var(--ink);white-space:nowrap}
+  .stat-tile b svg{width:18px;height:18px;color:var(--gold);flex:none;filter:drop-shadow(0 0 8px rgba(255,201,77,.65))}
+  .stat-tile b .cy{color:var(--cyan)} .stat-tile b .gd{color:var(--gold)}
+  .stat-tile span{display:block;margin-top:3px;font-size:12.5px;color:var(--muted)}
+  .streak-note{margin:11px 0 0;font-size:13.5px;color:var(--muted)}
+  .streak-note b{color:var(--gold)}
+  .profile-side h3{margin:0 0 12px;font-size:15.5px;font-family:"Chakra Petch","Be Vietnam Pro",sans-serif;letter-spacing:.01em}
+  .profile-side h3:not(:first-child){margin-top:22px}
+  .subject-stats{display:grid;gap:13px}
+  .subject-top{display:flex;gap:12px;justify-content:space-between;align-items:baseline;font-size:14px}
+  .subject-top .s-name{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .subject-top .s-meta{color:var(--muted);font-size:12.5px;text-align:right;flex:none}
+  .subject-bar{display:block;height:8px;border-radius:999px;background:rgba(234,241,255,.1);margin-top:6px;overflow:hidden}
+  .subject-bar > div{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--cyan) 60%,var(--violet));box-shadow:0 0 10px rgba(56,225,255,.5)}
+  .profile-empty{
+    padding:16px;color:var(--muted);font-size:14px;
+    border:1.5px dashed var(--line);border-radius:10px;background:var(--panel-3);
+  }
+  .week-chart{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end}
+  .day-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-width:0}
+  .day-bar-wrap{height:58px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+  .day-bar{width:100%;max-width:34px;min-height:3px;border-radius:6px 6px 2px 2px;background:rgba(96,165,250,.22)}
+  .day-bar.has{background:linear-gradient(180deg,var(--cyan),var(--blue));box-shadow:0 0 12px rgba(56,225,255,.45)}
+  .day-bar.today{background:linear-gradient(180deg,#ffd97a,var(--gold));box-shadow:0 0 14px rgba(255,201,77,.55)}
+  .day-min{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;color:var(--muted);white-space:nowrap}
+  .day-label{font-size:11.5px;font-weight:700;color:var(--muted)}
+  .day-label.today{color:var(--gold)}
+  .profile-code{
+    margin-top:22px;border:1.5px dashed rgba(255,201,77,.5);border-radius:10px;
+    padding:15px 16px;background:rgba(255,201,77,.045);
+  }
+  .profile-code .pc-label{font-weight:800;font-size:14.5px;margin-bottom:4px}
+  .profile-code .pc-hint{margin:0 0 11px;font-size:13.5px;color:var(--muted)}
+  .profile-code .pc-hint b{color:var(--gold)}
+  .profile-code textarea{min-height:62px}
+  .profile-code-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:11px}
+  .profile-code-actions .btn{flex:1 1 190px}
+  .result-gain{
+    margin:13px 0 0;padding:12px 15px;border-radius:9px;font-size:14px;font-weight:600;
+    background:rgba(255,201,77,.09);border:1px solid rgba(255,201,77,.5);color:var(--ink);
+  }
+  .result-gain b{color:var(--gold)}
+  @media (max-width:760px){
+    .level-ring{width:78px;height:78px}
+    .level-ring b{font-size:31px}
+    .profile-id{gap:13px}
+    .stat-tiles{grid-template-columns:repeat(2,1fr)}
+    .stat-tile b{font-size:18px}
+    .subject-top{flex-direction:column;gap:1px}
+    .subject-top .s-meta{text-align:left}
+    .profile-code-actions .btn{flex:1 1 100%}
+  }
+
+  /* ---------- Leaderboard ---------- */
+  .lb-empty{
+    text-align:center;padding:28px 14px;color:var(--muted);font-size:14.5px;
+    border:1.5px dashed var(--line);border-radius:10px;background:var(--panel-3);
+  }
+  .lb-empty svg{width:36px;height:36px;color:var(--cyan);margin-bottom:7px;filter:drop-shadow(0 0 10px rgba(56,225,255,.5))}
+  .lb-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .lb-row{
+    display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;
+    background:var(--panel-3);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+  }
+  .lb-row.first{border-color:rgba(255,201,77,.75);background:linear-gradient(120deg,rgba(255,201,77,.14),var(--panel-3) 62%);box-shadow:0 0 24px rgba(255,201,77,.14)}
+  .rank{
+    width:42px;height:42px;border-radius:9px;display:grid;place-items:center;
+    font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:18px;
+    background:var(--panel-2);border:1.5px solid var(--line);color:var(--muted);
+  }
+  .lb-row.first .rank{background:linear-gradient(140deg,#ffd97a,var(--gold));border-color:var(--gold);color:#3a2700;box-shadow:0 0 18px rgba(255,201,77,.55)}
+  .lb-row.second .rank{color:var(--ink);border-color:rgba(56,225,255,.55)}
+  .lb-name{font-weight:800;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}
+  .lb-name svg{width:17px;height:17px;color:var(--gold);flex:none}
+  .lb-name .you{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;background:var(--gold);color:#3a2700;padding:2px 8px;border-radius:999px;flex:none}
+  .hunter-rank{
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;font-weight:700;
+    border:1px solid currentColor;border-radius:5px;padding:1px 7px;flex:none;
+    background:rgba(10,16,32,.6);
+  }
+  .lb-bar{display:block;height:7px;border-radius:999px;background:rgba(234,241,255,.1);margin:7px 0 6px;overflow:hidden}
+  .lb-bar > div{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:999px;box-shadow:0 0 10px rgba(56,225,255,.5)}
+  .lb-row.first .lb-bar > div{background:linear-gradient(90deg,#e8a90c,var(--gold))}
+  .lb-detail{font-size:12.5px;color:var(--muted)}
+  .lb-time{text-align:right;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .lb-time small{display:block;font-family:"Be Vietnam Pro",sans-serif;font-weight:600;font-size:12px;color:var(--muted)}
+  .lb-actions{display:flex;gap:10px;margin-top:14px}
+  .lb-actions .btn{flex:1}
+  .msg{font-size:14px;font-weight:600;margin:11px 0 0;display:none}
+  .msg.show{display:block}
+  .msg.ok{color:var(--ok)}
+  .msg.err{color:#ffb3c0}
+
+  /* ---------- Steps / rules ---------- */
+  .steps{display:grid;gap:12px}
+  @media (min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:var(--panel-3);border:1px solid var(--line);border-radius:10px;padding:17px}
+  .step .n{
+    width:34px;height:34px;border-radius:8px;display:grid;place-items:center;
+    font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:17px;
+    color:var(--cyan);border:1.5px solid rgba(56,225,255,.6);background:rgba(56,225,255,.07);
+    margin-bottom:11px;text-shadow:0 0 12px rgba(56,225,255,.7);
+  }
+  .step h3{margin:0 0 5px;font-size:15.5px}
+  .step p{margin:0;font-size:14px;color:var(--muted)}
+  .rules{margin:0;padding-left:20px;color:var(--muted);font-size:14px;display:grid;gap:7px}
+  .rules li::marker{color:var(--cyan)}
+  .rules b{color:var(--ink)}
+  footer{
+    margin-top:26px;text-align:center;color:var(--muted);font-size:13px;
+    font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;
+  }
+  footer .cy{color:var(--cyan)}
+
+  /* ---------- Mobile ---------- */
+  @media (max-width:760px){
+    .wrap{padding:18px 14px 52px}
+    .hero{gap:18px;padding:4px 0 22px}
+    .hero h1{font-size:clamp(42px,13vw,56px);margin-top:13px}
+    .tagline{font-size:19px}
+    .hero p.lead{font-size:14.5px}
+    .hero-stats{margin-top:14px;gap:8px}
+    .stat{padding:8px 11px;font-size:12px}
+    .stat b{font-size:16px}
+    .rank-panel{padding:14px}
+    .rank-panel .rp-head{margin-bottom:10px;font-size:10.5px}
+    .rank-grid{grid-template-columns:repeat(6,1fr);gap:6px}
+    .rank-cell{padding:9px 2px}
+    .rank-cell .letter{font-size:21px}
+    .rank-cell .need{font-size:10.5px;margin-top:4px}
+    .rank-panel .rp-note{display:none}
+    .card{padding:19px 16px}
+    .arena{padding:20px 16px}
+    .arena-actions{
+      position:sticky;bottom:max(10px,env(safe-area-inset-bottom,0px));
+      z-index:5;background:rgba(8,12,26,.92);backdrop-filter:blur(8px);
+      border:1px solid rgba(56,225,255,.35);border-radius:12px;padding:10px;
+      margin-left:-4px;margin-right:-4px;
+    }
+    .arena-actions .btn{flex:1 1 130px;min-height:52px}
+    .ticket .t-row .btn{flex:1 1 140px}
+    .checkin .btn{width:100%}
+    .lb-row{grid-template-columns:38px minmax(0,1fr) auto;gap:10px;padding:11px 12px}
+    .rank{width:38px;height:38px}
+    .lb-time{font-size:17px}
+    .segmented button{font-size:13.5px}
+    .rp-letter{width:54px;height:54px;font-size:32px}
+  }
+  @media (max-width:400px){
+    .hero-stats .stat{flex:1 1 100px}
+    .tabs button{font-size:14px}
+    .lb-detail{font-size:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none !important;animation:none !important}
+    html{scroll-behavior:auto}
+  }
+  @media print{
+    body{background:#fff}
+    .card,.arena,.rank-panel,.step,.lb-row,.stat{background:#fff !important;box-shadow:none}
+    *{color:#111 !important;text-shadow:none !important;filter:none !important}
+    .hero h1 .leveling{color:#111 !important}
+  }
+
+  /* ---------- Supabase sync / global leaderboard ---------- */
+  .sync-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(56,225,255,.06);font-size:13px;font-weight:700;color:var(--muted)}
+  .sync-pill .dot{width:9px;height:9px;border-radius:50%;background:#8a97b5;flex:none}
+  .sync-pill.ok{color:var(--ok);border-color:rgba(62,230,168,.45)} .sync-pill.ok .dot{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+  .sync-pill.busy{color:var(--cyan);border-color:rgba(56,225,255,.45)} .sync-pill.busy .dot{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  .sync-pill.err{color:var(--danger);border-color:rgba(255,84,112,.45)} .sync-pill.err .dot{background:var(--danger)}
+  .profile-head-badges{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .global-lb-note{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+  .lb-xp{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--gold);white-space:nowrap;text-align:right}
+  .lb-xp small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <span class="kicker"><span class="dot"></span>[ Hệ thống ] Nhiệm vụ solo giờ học</span>
+      <h1><span class="solo">Solo</span><span class="leveling">Leveling</span></h1>
+      <p class="tagline">Ai học <span class="hl">lâu hơn</span>, người đó <span class="hl2">lên hạng</span>.</p>
+      <p class="lead">Mở cổng, gửi link trang này kèm mã phòng cho bạn bè. Hai máy kết nối trực tiếp: thấy đối thủ đang học hay tạm dừng, đồng hồ chạy song song, thả lời thách — bật cam nếu muốn nhìn nhau học. Mất kết nối vẫn đọ được bằng mã phòng và mã kết quả như cũ.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-sm" href="#lobbyCard" style="width:auto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 12.5 5 22"/><path d="M21 3l-9.5 9.5"/><path d="M15 3h6v6"/><path d="M9.5 12.5 19 22"/><path d="M3 3l9.5 9.5"/><path d="M9 3H3v6"/></svg>
+          Vào trận ngay
+        </a>
+        <a class="btn btn-ghost btn-sm" href="#profileCard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+          Hồ sơ thợ săn
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b><span class="cy">E → S</span></b>thang hạng thợ săn</div>
+        <div class="stat"><b>2 người</b>đối đầu trực tiếp, cam tùy chọn</div>
+        <div class="stat"><b><span class="gd">0</span></b>tài khoản — ai có link cũng vào</div>
+      </div>
+    </div>
+    <aside class="rank-panel" aria-label="Thang hạng thợ săn theo giờ học">
+      <div class="rp-head"><span>Thang hạng thợ săn</span><span>theo giờ học / trận</span></div>
+      <div class="rank-grid">
+        <div class="rank-cell"><span class="letter" data-rank="E">E</span><span class="need">&lt;10 phút</span></div>
+        <div class="rank-cell"><span class="letter" data-rank="D">D</span><span class="need">10 phút</span></div>
+        <div class="rank-cell"><span class="letter" data-rank="C">C</span><span class="need">25 phút</span></div>
+        <div class="rank-cell"><span class="letter" data-rank="B">B</span><span class="need">45 phút</span></div>
+        <div class="rank-cell"><span class="letter" data-rank="A">A</span><span class="need">60 phút</span></div>
+        <div class="rank-cell"><span class="letter" data-rank="S">S</span><span class="need">90+ phút</span></div>
+      </div>
+      <p class="rp-note">Mỗi phút học thật nhận <b>10 XP</b>. Chốt giờ cuối trận, Hệ thống xếp hạng của bạn ngay trên bảng xếp hạng.</p>
+    </aside>
+  </header>
+
+  <div class="grid">
+    <div class="col-main">
+
+      <!-- Lobby -->
+      <section class="card" id="lobbyCard" aria-label="Tạo hoặc vào phòng">
+        <h2>Cổng vào trận</h2>
+        <p class="sub">Mở cổng mới để thách đấu bạn bè, hoặc dán mã phòng để vào trận của người khác.</p>
+        <div class="tabs" role="tablist" aria-label="Chọn cách vào trận">
+          <button type="button" role="tab" id="tabCreate" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+            Tạo phòng
+          </button>
+          <button type="button" role="tab" id="tabJoin" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+            Vào phòng
+          </button>
+        </div>
+
+        <p class="form-error" id="formError" role="alert"></p>
+
+        <!-- Create -->
+        <form id="createForm" novalidate>
+          <div class="field">
+            <label for="hostName">Tên của bạn</label>
+            <input type="text" id="hostName" maxlength="24" autocomplete="off" placeholder="Ví dụ: Blaz" />
+          </div>
+          <div class="field">
+            <label for="subject">Môn học</label>
+            <select id="subject">
+              <option>Kỹ thuật số</option>
+              <option>Tín hiệu &amp; hệ thống</option>
+              <option>Trường điện từ</option>
+              <option>Tiếng Trung</option>
+              <option>Tiếng Anh</option>
+              <option>Toán</option>
+              <option>Lập trình</option>
+              <option value="__custom">Môn khác…</option>
+            </select>
+            <input type="text" id="subjectCustom" maxlength="30" autocomplete="off" placeholder="Nhập tên môn" style="margin-top:8px" hidden />
+          </div>
+          <div class="field">
+            <span class="flabel">Chế độ thách đấu</span>
+            <div class="segmented" role="group" aria-label="Chế độ đọ">
+              <button type="button" id="modeChallenge" aria-pressed="true">Thách đấu theo giờ<small>cả phòng cùng một mốc kết thúc</small></button>
+              <button type="button" id="modeFree" aria-pressed="false">Đọ giờ tự do<small>ai dừng trước, chốt giờ người đó</small></button>
+            </div>
+          </div>
+          <div class="field" id="durationField">
+            <span class="flabel">Thời lượng nhiệm vụ</span>
+            <div class="chips" id="durationChips" role="group" aria-label="Thời lượng trận">
+              <button type="button" class="chip" data-min="25" aria-pressed="false">25 phút</button>
+              <button type="button" class="chip" data-min="45" aria-pressed="false">45 phút</button>
+              <button type="button" class="chip" data-min="60" aria-pressed="true">60 phút</button>
+              <button type="button" class="chip" data-min="90" aria-pressed="false">90 phút</button>
+              <button type="button" class="chip" data-min="custom" aria-pressed="false">Tùy chỉnh</button>
+            </div>
+            <input type="number" id="durationCustom" min="1" max="240" step="1" inputmode="numeric" placeholder="Số phút (1–240)" style="margin-top:8px" hidden />
+          </div>
+          <div class="rank-preview" aria-live="polite">
+            <div class="rp-letter" id="rpLetter" data-rank="A">A</div>
+            <div class="rp-body">
+              <div class="rp-title" id="rpTitle">Nhiệm vụ săn boss · 60 phút</div>
+              <div class="rp-desc" id="rpDesc">Học đủ 60 phút để hoàn thành nhiệm vụ.</div>
+            </div>
+            <div class="rp-xp"><span id="rpXp">600</span><small>XP THƯỞNG</small></div>
+          </div>
+          <div class="field">
+            <span class="flabel">Bắt đầu sau</span>
+            <div class="chips" id="delayChips" role="group" aria-label="Bắt đầu sau">
+              <button type="button" class="chip" data-delay="0" aria-pressed="false">Ngay</button>
+              <button type="button" class="chip" data-delay="1" aria-pressed="false">1 phút</button>
+              <button type="button" class="chip" data-delay="2" aria-pressed="true">2 phút</button>
+              <button type="button" class="chip" data-delay="5" aria-pressed="false">5 phút</button>
+              <button type="button" class="chip" data-delay="10" aria-pressed="false">10 phút</button>
+            </div>
+            <p class="hint">Chừa đủ thời gian gửi mã phòng cho bạn bè vào trước giờ bắt đầu.</p>
+          </div>
+          <div class="field">
+            <div class="toggle-row">
+              <div>
+                <div class="t-title">Chống treo máy</div>
+                <div class="t-desc">Mỗi 15 phút học, máy hỏi “còn học không?” — không trả lời trong 2 phút thì giờ tự dừng.</div>
+              </div>
+              <button type="button" class="switch" id="antiIdleToggle" aria-pressed="true" aria-label="Bật chống treo máy"></button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 12.5 5 22"/><path d="M21 3l-9.5 9.5"/><path d="M15 3h6v6"/><path d="M9.5 12.5 19 22"/><path d="M3 3l9.5 9.5"/><path d="M9 3H3v6"/></svg>
+            Mở cổng &amp; lấy mã phòng
+          </button>
+          <div class="quick-row">
+            <button type="button" id="quickSolo">Chưa có đối thủ? Vào hầm ngục một mình</button>
+          </div>
+        </form>
+
+        <!-- Join -->
+        <form id="joinForm" novalidate hidden>
+          <div class="field">
+            <label for="joinName">Tên của bạn</label>
+            <input type="text" id="joinName" maxlength="24" autocomplete="off" placeholder="Ví dụ: Minh" />
+          </div>
+          <div class="field">
+            <label for="roomCodeInput">Mã phòng bạn bè gửi</label>
+            <input type="text" id="roomCodeInput" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PHONG-XXXX-XXXX-XXXX" />
+            <p class="hint">Dán nguyên mã vào đây. Vào muộn vẫn được — giờ của bạn tính từ lúc bạn vào phòng.</p>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+            Vào trận solo
+          </button>
+        </form>
+      </section>
+
+      <!-- Arena -->
+      <section class="arena" id="arena" hidden aria-label="Phòng học">
+        <div class="arena-top">
+          <span class="badge wait" id="stateBadge"><span class="dot"></span><span id="stateBadgeText">Đang chờ</span></span>
+          <span class="arena-meta" id="arenaMeta"></span>
+        </div>
+
+        <div class="timer-label" id="timerLabel">Cổng mở sau</div>
+        <div class="timer" id="timerText">--:--</div>
+        <div class="timer-sub" id="timerSub" aria-live="polite"></div>
+
+        <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+        <div class="progress-cap"><span id="progressLeft"></span><span id="progressRight"></span></div>
+
+        <!-- Đối thủ trực tiếp qua WebRTC -->
+        <div class="opp-panel" id="oppPanel" hidden>
+          <div class="opp-head">
+            <h3>Đối thủ trực tiếp</h3>
+            <span class="conn-pill busy" id="connPill"><span class="dot"></span><span id="connPillText">Đang kết nối…</span></span>
+          </div>
+
+          <p class="opp-note" id="oppNote"></p>
+          <p class="opp-error" id="oppError" hidden></p>
+          <div class="opp-actions" id="oppRetryRow" hidden>
+            <button type="button" class="btn btn-primary btn-sm" id="oppRetryBtn" style="width:auto">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+              <span>Kết nối lại</span>
+            </button>
+          </div>
+
+          <div class="duel" id="duelBox" hidden>
+            <div class="duel-side" id="duelMe">
+              <div class="duel-who">Bạn</div>
+              <div class="duel-name" id="duelMyName">—</div>
+              <div class="duel-subject" id="duelMySubject">—</div>
+              <div class="duel-clock" id="duelMyClock">00:00</div>
+              <span class="status-chip" id="duelMyStatus">Đang chờ</span>
+            </div>
+            <div class="duel-mid">
+              <span class="duel-vs">VS</span>
+              <span class="duel-diff" id="duelDiff">ngang nhau</span>
+            </div>
+            <div class="duel-side" id="duelOpp">
+              <div class="duel-who">Đối thủ</div>
+              <div class="duel-name" id="duelOppName">—</div>
+              <div class="duel-subject" id="duelOppSubject">—</div>
+              <div class="duel-clock" id="duelOppClock">00:00</div>
+              <span class="status-chip" id="duelOppStatus">Đang chờ</span>
+            </div>
+          </div>
+
+          <div class="verdict" id="duelVerdict" hidden></div>
+
+          <div class="cam-grid">
+            <div class="cam-box">
+              <video id="localVideo" class="mirror" autoplay muted playsinline hidden></video>
+              <div class="cam-placeholder" id="localCamPlaceholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                <span>Cam của bạn đang tắt</span>
+              </div>
+              <span class="cam-label" id="localCamLabel">Bạn</span>
+            </div>
+            <div class="cam-box">
+              <video id="remoteVideo" autoplay playsinline hidden></video>
+              <div class="cam-placeholder" id="remoteCamPlaceholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                <span id="remoteCamPlaceholderText">Đối thủ chưa bật cam</span>
+              </div>
+              <span class="cam-label" id="remoteCamLabel">Đối thủ</span>
+            </div>
+          </div>
+          <div class="opp-actions">
+            <button type="button" class="btn btn-arena-ghost btn-sm" id="camToggleBtn" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+              <span id="camToggleText">Bật cam của tôi</span>
+            </button>
+          </div>
+          <p class="opp-note" style="margin-top:9px;font-size:12.5px">Cam hoàn toàn tùy chọn, chỉ truyền trực tiếp giữa hai máy khi bạn bấm bật, tắt bất cứ lúc nào. Không bật cam vẫn đấu bình thường.</p>
+
+          <div class="reaction-row" id="reactionRow" role="group" aria-label="Thả reaction và lời thách">
+            <button type="button" class="reaction-btn" data-reaction="Cố lên, sắp thắng rồi!">Cố lên!</button>
+            <button type="button" class="reaction-btn" data-reaction="Cháy quá, học tiếp đi!">Cháy quá!</button>
+            <button type="button" class="reaction-btn" data-reaction="Đừng bỏ cuộc nhé!">Đừng bỏ cuộc</button>
+            <button type="button" class="reaction-btn" data-reaction="Quá đỉnh, nể thật!">Quá đỉnh!</button>
+            <button type="button" class="reaction-btn" data-reaction="Thua rồi à? Tớ còn học tiếp đây.">Thua rồi à?</button>
+            <button type="button" class="reaction-btn" data-reaction="Quyết chiến tới phút cuối!">Quyết chiến!</button>
+          </div>
+          <form class="msg-row" id="msgForm">
+            <input type="text" id="msgInput" maxlength="80" autocomplete="off" placeholder="Nhắn lời thách ngắn cho đối thủ…" aria-label="Nhắn lời thách ngắn cho đối thủ" />
+            <button type="submit" class="btn btn-primary btn-sm" id="msgSendBtn" style="width:auto">Gửi</button>
+          </form>
+          <div class="reaction-toast" id="reactionToast" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <div class="checkin" id="checkinBox" hidden>
+          <h3>Cảnh báo Hệ thống: còn đang học không?</h3>
+          <p id="checkinText">Bấm xác nhận trong 2:00, không thì giờ học tự dừng để tránh tính giờ treo máy.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="checkinBtn">Còn học, tiếp tục tính giờ</button>
+        </div>
+
+        <div class="arena-actions" id="arenaActions">
+          <button type="button" class="btn btn-arena-ghost" id="pauseBtn" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+            <span id="pauseBtnText">Tạm dừng</span>
+          </button>
+          <button type="button" class="btn btn-coral" id="finishBtn" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4c4-2 8 2 12 0v10c-4 2-8-2-12 0"/></svg>
+            Kết thúc nhiệm vụ &amp; chốt giờ
+          </button>
+          <button type="button" class="btn btn-arena-ghost" id="leaveBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+            Rời phòng
+          </button>
+        </div>
+
+        <div class="result-box" id="resultBox" hidden>
+          <div class="levelup" id="levelUpText">LEVEL UP</div>
+          <p class="r-title" id="resultTitle">Chốt giờ xong!</p>
+          <p class="r-sub" id="resultSub"></p>
+          <p class="result-gain" id="resultProfileGain" hidden></p>
+          <div class="ticket">
+            <div class="t-label">Mã kết quả của bạn — gửi vào nhóm để xếp hạng</div>
+            <div class="t-row">
+              <span class="t-code" id="resultCode"></span>
+              <button type="button" class="btn btn-primary btn-sm" id="copyResultBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Sao chép</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticket" id="roomTicket">
+          <div class="t-label">Mã phòng — gửi kèm link trang này cho bạn bè</div>
+          <div class="t-row">
+            <span class="t-code" id="roomCodeText"></span>
+            <button type="button" class="btn btn-primary btn-sm" id="copyRoomBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Sao chép mã</span>
+            </button>
+            <button type="button" class="btn btn-arena-ghost btn-sm" id="copyInviteBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+              <span>Sao chép lời mời</span>
+            </button>
+          </div>
+          <p id="roomTicketNote"></p>
+        </div>
+
+        <p class="arena-note">Giờ học tính theo đồng hồ thật: khóa màn hình hay chuyển app vẫn tính tiếp. Đừng tải lại trang giữa trận — giờ của bạn đang tính trên màn hình này.</p>
+      </section>
+    </div>
+
+    <div class="col-side">
+      <!-- Leaderboard -->
+      <section class="card" aria-label="Bảng xếp hạng">
+        <h2>Bảng xếp hạng thợ săn</h2>
+        <p class="sub">Đấu trực tiếp thì kết quả hai bên <b>tự vào bảng</b> khi chốt giờ. Mất kết nối, mỗi người gửi <b>mã kết quả</b> (KQ-) dán vào đây để so giờ như cũ.</p>
+        <div id="lbBody">
+          <div class="lb-empty" id="lbEmpty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg>
+            <div>Chưa có ai chốt giờ.<br/>Kết quả của bạn sẽ tự hiện ở đây khi bạn học xong.</div>
+          </div>
+          <ol class="lb-list" id="lbList" hidden></ol>
+        </div>
+        <div class="field" style="margin-top:16px">
+          <label for="resultPaste">Dán mã kết quả của bạn bè</label>
+          <textarea id="resultPaste" spellcheck="false" placeholder="KQ-XXXX-XXXX-XXXX&#10;KQ-YYYY-YYYY-YYYY"></textarea>
+        </div>
+        <div class="lb-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="addResultsBtn" style="width:auto">Thêm vào bảng</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearLbBtn">Xóa bảng</button>
+        </div>
+        <p class="msg" id="lbMsg" role="status"></p>
+      </section>
+
+
+      <!-- Global leaderboard (Supabase) -->
+      <section class="card" aria-label="Bảng xếp hạng chung">
+        <h2>Bảng xếp hạng chung</h2>
+        <p class="global-lb-note">Xếp hạng mọi thợ săn theo <b>tổng XP</b> đã lưu trên máy chủ. Chốt giờ xong là hồ sơ tự cập nhật lên đây.</p>
+        <div id="globalLbBody">
+          <div class="lb-empty" id="globalLbEmpty"><div id="globalLbEmptyText">Đang tải bảng xếp hạng chung…</div></div>
+          <ol class="lb-list" id="globalLbList" hidden></ol>
+        </div>
+        <div class="lb-actions" style="margin-top:14px">
+          <button type="button" class="btn btn-ghost btn-sm" id="refreshGlobalLbBtn">Tải lại bảng chung</button>
+        </div>
+        <p class="msg" id="globalLbMsg" role="status"></p>
+      </section>
+
+      <!-- Rules -->
+      <section class="card" aria-label="Luật chơi">
+        <h2>Luật của Hệ thống</h2>
+        <p class="sub">Đọc kỹ trước khi vào cổng — Hệ thống không thương lượng.</p>
+        <ul class="rules">
+          <li><b>Cùng một mốc giờ:</b> mã phòng chứa giờ bắt đầu và thời lượng, nên mọi máy bắt đầu và kết thúc cùng lúc.</li>
+          <li><b>Tạm dừng không tính giờ</b> — nhưng đồng hồ của phòng vẫn chạy, nghỉ lâu là thiệt.</li>
+          <li><b>Vào muộn</b> thì giờ tính từ lúc vào, không được cộng bù.</li>
+          <li><b>Dừng sớm</b> vẫn có mã kết quả, xếp hạng theo tổng giờ học thật.</li>
+          <li><b>Chống treo máy</b> (nếu chủ phòng bật): mỗi 15 phút phải xác nhận còn học.</li>
+          <li><b>Đấu trực tiếp 2 người:</b> khách dán mã phòng là hai máy nối thẳng với nhau — thấy trạng thái, đồng hồ đối thủ, thả reaction và tự phân thắng thua khi cả hai chốt giờ.</li>
+          <li><b>Cam tùy chọn:</b> chỉ bật khi bạn bấm, truyền trực tiếp giữa hai máy, không lưu lại, tắt bất cứ lúc nào. Không cam vẫn đấu bình thường.</li>
+          <li><b>Mất kết nối</b> không mất giờ: học tiếp bằng mã phòng, xong so nhau bằng mã kết quả.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- Hunter profile -->
+  <section class="card profile-card" id="profileCard" aria-label="Hồ sơ thợ săn">
+    <div class="profile-head">
+      <div>
+        <h2>Hồ sơ thợ săn</h2>
+        <p class="sub" style="margin-bottom:0">Chốt giờ một trận từ 1 phút trở lên, Hệ thống tự cộng XP, chuỗi ngày và giờ theo môn vào hồ sơ này.</p>
+      </div>
+      <div class="profile-head-badges">
+      <span class="sync-pill" id="syncPill"><span class="dot"></span><span id="syncPillText">Đang kết nối máy chủ…</span></span>
+      <span class="streak-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4-4 5.5-4 9a4 4 0 0 0 8 0c0-1.2-.5-2.3-1.2-3.2C16.6 9.6 18 11.6 18 14a6 6 0 0 1-12 0c0-5 5-7 6-12z"/></svg>
+        <span id="streakBadgeText">Chuỗi 0 ngày</span>
+      </span>
+      </div>
+    </div>
+
+    <div class="profile-grid">
+      <div>
+        <div class="profile-id">
+          <div class="level-ring" id="levelRing" role="img" aria-label="Cấp 1, tiến độ 0 phần trăm tới cấp tiếp theo">
+            <div><small>CẤP</small><b id="levelNum">1</b></div>
+          </div>
+          <div style="min-width:0">
+            <div class="profile-name" id="profileName">Thợ săn chưa đăng ký</div>
+            <div class="profile-title">
+              <span class="hunter-rank" id="profileRank" data-rank="E">Hạng E</span>
+              <span id="profileTitle">Thợ săn tân binh</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="xp-track" aria-hidden="true"><div id="pfXpBar"></div></div>
+        <div class="xp-meta">
+          <span id="pfXpText"><b>0 XP</b> tổng tích lũy</span>
+          <span id="pfNextText">Còn 100 XP lên cấp 2</span>
+        </div>
+
+        <div class="stat-tiles">
+          <div class="stat-tile"><b><span class="gd" id="pfStatXp">0</span></b><span>Tổng XP</span></div>
+          <div class="stat-tile">
+            <b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4-4 5.5-4 9a4 4 0 0 0 8 0c0-1.2-.5-2.3-1.2-3.2C16.6 9.6 18 11.6 18 14a6 6 0 0 1-12 0c0-5 5-7 6-12z"/></svg><span id="pfStatStreak">0 ngày</span></b>
+            <span>Chuỗi ngày học</span>
+          </div>
+          <div class="stat-tile"><b id="pfStatTotal">0 phút</b><span>Tổng giờ học</span></div>
+          <div class="stat-tile"><b id="pfStatSessions">0</b><span>Trận đã chốt giờ</span></div>
+          <div class="stat-tile"><b><span class="cy" id="pfStatToday">0 phút</span></b><span>Học hôm nay</span></div>
+          <div class="stat-tile"><b id="pfStatBest">0 ngày</b><span>Chuỗi dài nhất</span></div>
+        </div>
+        <p class="streak-note" id="pfStreakNote">Học trận đầu tiên hôm nay để mở chuỗi ngày.</p>
+      </div>
+
+      <div class="profile-side">
+        <h3>Thống kê môn học</h3>
+        <div class="subject-stats" id="subjectStats"></div>
+        <h3>7 ngày gần nhất</h3>
+        <div class="week-chart" id="weekChart"></div>
+      </div>
+    </div>
+
+    <div class="profile-code">
+      <div class="pc-label">Mã hồ sơ — bản lưu của bạn</div>
+      <p class="pc-hint">Hồ sơ <b>tự sao lưu lên máy chủ</b> (Supabase) mỗi lần chốt giờ, mở lại trang là tự tải về. Mã hồ sơ HS-… là bản dự phòng: sao chép giữ lại để khôi phục khi đổi máy/trình duyệt, vì đăng nhập ẩn danh gắn với trình duyệt này. Khôi phục sẽ thay hồ sơ đang hiện và đồng bộ lên máy chủ — dán mã cũ vào <b>trước khi học</b> để cộng tiếp.</p>
+      <label for="profileCode" class="flabel" style="display:block;font-weight:700;font-size:14px;margin-bottom:8px">Mã hồ sơ (HS-…)</label>
+      <textarea id="profileCode" spellcheck="false" placeholder="Chưa có mã — chốt giờ trận đầu tiên, hoặc dán mã hồ sơ cũ vào đây rồi bấm Khôi phục"></textarea>
+      <div class="profile-code-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="copyProfileBtn" style="width:auto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Sao chép mã hồ sơ</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="importProfileBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+          <span>Khôi phục hồ sơ từ mã</span>
+        </button>
+      </div>
+      <p class="msg" id="profileMsg" role="status"></p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="card" style="margin-top:16px" aria-label="Cách solo với bạn bè">
+    <h2>Hướng dẫn nhiệm vụ: solo trong 3 bước</h2>
+    <p class="sub">Ai có link trang này cũng vào được — Hệ thống tự tạo tài khoản ẩn danh để lưu hồ sơ, không cần đăng ký.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Mở cổng, gửi mã</h3>
+        <p>Chủ phòng chọn môn, thời lượng, giờ bắt đầu rồi sao chép mã phòng gửi kèm link trang này qua Messenger/Zalo.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Cùng vào cổng, thấy nhau học</h3>
+        <p>Bạn bè mở link, dán mã phòng, nhập tên là hai máy kết nối trực tiếp: thấy đối thủ đang học hay tạm dừng, đồng hồ chạy song song, thả lời thách, bật cam nếu muốn.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Chốt giờ, phân thắng thua</h3>
+        <p>Cả hai chốt giờ là Hệ thống hiện thắng/thua ngay và tự xếp hạng. Mất kết nối thì gửi mã kết quả dán vào bảng xếp hạng như cũ. XP và chuỗi ngày tự cộng vào hồ sơ thợ săn và sao lưu lên máy chủ.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>[ <span class="cy">SOLO LEVELING</span> ] · Mỗi phút học là một điểm kinh nghiệm — lên hạng thôi.</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  /* ============================================================
+     CẤU HÌNH SUPABASE — CHỈ CẦN ĐIỀN Ở ĐÂY
+     Lấy Publishable key trong Supabase Dashboard:
+     Project Settings > API Keys > Publishable key (sb_publishable_...)
+     TUYỆT ĐỐI không điền secret key / service_role key vào đây.
+     ============================================================ */
+  const SUPABASE_URL = 'https://lvrakpztrglxgsclttgk.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_DH8UfzNRKv-3kBVOuUTxYA_xYH0qd3N';
+</script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ================= Mã hóa mã phòng / mã kết quả =================
+     Mã chứa toàn bộ thông tin trận (giờ bắt đầu, thời lượng, môn, chủ phòng)
+     nên các máy đếm đồng bộ mà không cần máy chủ. Có byte kiểm tra để
+     phát hiện gõ sai mã. */
+  var ALPH = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"; // Crockford base32
+  var SUBJECTS = ["Kỹ thuật số","Tín hiệu & hệ thống","Trường điện từ","Tiếng Trung","Tiếng Anh","Toán","Lập trình"];
+
+  function checksum(bytes){
+    var c = 0x5A;
+    for (var i=0;i<bytes.length;i++){ c = (((c<<1)|(c>>7)) & 0xFF) ^ bytes[i]; }
+    return c & 0xFF;
+  }
+  function encodeBytes(bytes){
+    var bits = 0, val = 0, out = "";
+    for (var i=0;i<bytes.length;i++){
+      val = (val << 8) | bytes[i]; bits += 8;
+      while (bits >= 5){ bits -= 5; out += ALPH[(val >>> bits) & 31]; }
+    }
+    if (bits > 0) out += ALPH[(val << (5 - bits)) & 31];
+    return out;
+  }
+  function decodeBytes(str){
+    var bits = 0, val = 0, out = [];
+    for (var i=0;i<str.length;i++){
+      var idx = ALPH.indexOf(str[i]);
+      if (idx < 0) return null;
+      val = (val << 5) | idx; bits += 5;
+      if (bits >= 8){ bits -= 8; out.push((val >>> bits) & 0xFF); }
+    }
+    return out;
+  }
+  function groupCode(prefix, body){
+    var parts = [];
+    for (var i=0;i<body.length;i+=4) parts.push(body.slice(i,i+4));
+    return prefix + "-" + parts.join("-");
+  }
+  function normalizeCode(raw, prefix){
+    var s = String(raw || "").trim().toUpperCase().replace(/[\s-]+/g,"");
+    if (s.indexOf(prefix) === 0) s = s.slice(prefix.length);
+    s = s.replace(/O/g,"0").replace(/[IL]/g,"1");
+    return s;
+  }
+  function pushU32(arr, n){ arr.push((n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255); }
+  function readU32(b, o){ return ((b[o]<<24)|(b[o+1]<<16)|(b[o+2]<<8)|b[o+3]) >>> 0; }
+  function pushText(arr, text){
+    var enc = new TextEncoder().encode(text);
+    if (enc.length > 90) enc = enc.slice(0,90);
+    arr.push(enc.length);
+    for (var i=0;i<enc.length;i++) arr.push(enc[i]);
+  }
+  function readText(b, o){
+    if (o >= b.length) return null;
+    var len = b[o];
+    if (o + 1 + len > b.length) return null;
+    var bytes = new Uint8Array(b.slice(o+1, o+1+len));
+    return { text: new TextDecoder().decode(bytes), next: o+1+len };
+  }
+
+  // Phòng: [1][startSec u32][durationMin u8, 0=tự do][subjectId u8, 255=tùy chỉnh][flags u8][host][subject?][checksum]
+  function makeRoomCode(cfg){
+    var b = [1];
+    pushU32(b, Math.floor(cfg.startAt/1000));
+    b.push(cfg.durationMin & 255);
+    var sid = SUBJECTS.indexOf(cfg.subject);
+    b.push(sid >= 0 ? sid : 255);
+    b.push(cfg.antiIdle ? 1 : 0);
+    pushText(b, cfg.host);
+    if (sid < 0) pushText(b, cfg.subject);
+    b.push(checksum(b));
+    return groupCode("PHONG", encodeBytes(b));
+  }
+  function parseRoomCode(raw){
+    var body = normalizeCode(raw, "PHONG");
+    if (body.length < 14) return null;
+    var b = decodeBytes(body);
+    if (!b || b.length < 10) return null;
+    if (checksum(b.slice(0,-1)) !== b[b.length-1]) return null;
+    if (b[0] !== 1) return null;
+    var startSec = readU32(b,1);
+    var durationMin = b[5];
+    var sid = b[6];
+    var antiIdle = (b[7] & 1) === 1;
+    var hostR = readText(b,8);
+    if (!hostR || !hostR.text) return null;
+    var subject;
+    if (sid === 255){
+      var subR = readText(b, hostR.next);
+      if (!subR || !subR.text) return null;
+      subject = subR.text;
+      if (subR.next !== b.length - 1) return null;
+    } else {
+      if (sid >= SUBJECTS.length) return null;
+      subject = SUBJECTS[sid];
+      if (hostR.next !== b.length - 1) return null;
+    }
+    return {
+      startAt: startSec * 1000,
+      durationMin: durationMin,
+      subject: subject,
+      antiIdle: antiIdle,
+      host: hostR.text
+    };
+  }
+
+  // Kết quả: [2][startSec u32][durationMin u8][studiedSec u24][status u8][name][checksum]
+  // status: 0 dừng sớm · 1 học đủ giờ · 2 hết giờ phòng · 3 tự do kết thúc
+  function makeResultCode(r){
+    var b = [2];
+    pushU32(b, Math.floor(r.startAt/1000));
+    b.push(r.durationMin & 255);
+    var s = Math.min(r.studiedSec, 0xFFFFFF);
+    b.push((s>>16)&255,(s>>8)&255,s&255);
+    b.push(r.status & 255);
+    pushText(b, r.name);
+    b.push(checksum(b));
+    return groupCode("KQ", encodeBytes(b));
+  }
+  function parseResultCode(raw){
+    var body = normalizeCode(raw, "KQ");
+    if (body.length < 16) return null;
+    var b = decodeBytes(body);
+    if (!b || b.length < 12) return null;
+    if (checksum(b.slice(0,-1)) !== b[b.length-1]) return null;
+    if (b[0] !== 2) return null;
+    var startSec = readU32(b,1);
+    var durationMin = b[5];
+    var studiedSec = (b[6]<<16)|(b[7]<<8)|b[8];
+    var status = b[9];
+    if (status > 3) return null;
+    var nameR = readText(b,10);
+    if (!nameR || !nameR.text) return null;
+    if (nameR.next !== b.length - 1) return null;
+    return { startSec:startSec, durationMin:durationMin, studiedSec:studiedSec, status:status, name:nameR.text };
+  }
+
+  /* ================= Tiện ích ================= */
+  function $(id){ return document.getElementById(id); }
+  function pad2(n){ return (n<10?"0":"") + n; }
+  function fmtClock(totalSec){
+    totalSec = Math.max(0, Math.round(totalSec));
+    var h = Math.floor(totalSec/3600), m = Math.floor((totalSec%3600)/60), s = totalSec%60;
+    if (h > 0) return h + ":" + pad2(m) + ":" + pad2(s);
+    return pad2(m) + ":" + pad2(s);
+  }
+  function fmtDuration(totalSec){
+    totalSec = Math.round(totalSec);
+    var h = Math.floor(totalSec/3600), m = Math.floor((totalSec%3600)/60), s = totalSec%60;
+    if (h > 0) return h + " giờ " + m + " phút";
+    if (m > 0) return m + " phút " + s + " giây";
+    return s + " giây";
+  }
+  function fmtTimeOfDay(ms){
+    var d = new Date(ms);
+    return pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  var audioCtx = null;
+  function beep(freq, durMs, delayMs){
+    try{
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var t = audioCtx.currentTime + (delayMs||0)/1000;
+      var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.frequency.value = freq; osc.type = "sine";
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + durMs/1000);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + durMs/1000 + 0.05);
+    }catch(e){ /* im lặng nếu trình duyệt chặn */ }
+  }
+  function buzz(pattern){
+    try{ if (navigator.vibrate) navigator.vibrate(pattern); }catch(e){}
+  }
+  function copyText(text, btn){
+    function done(){
+      if (!btn) return;
+      var span = btn.querySelector("span") || btn;
+      var old = span.textContent;
+      span.textContent = "Đã sao chép ✓";
+      setTimeout(function(){ span.textContent = old; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ================= Trạng thái ================= */
+  var room = null;       // trận hiện tại
+  var leaderboard = [];  // {name, studiedSec, durationMin, status, startSec, you}
+  var lbKey = null;      // startSec + "-" + durationMin của bảng hiện tại
+
+  var STATUS_TEXT = ["Dừng sớm","Học đủ giờ","Hết giờ phòng","Kết thúc tự do"];
+
+  function hunterRank(studiedSec){
+    var m = studiedSec / 60;
+    if (m >= 90) return "S";
+    if (m >= 60) return "A";
+    if (m >= 45) return "B";
+    if (m >= 25) return "C";
+    if (m >= 10) return "D";
+    return "E";
+  }
+  // Ngưỡng trùng thang hạng thợ săn: học đủ giờ nhiệm vụ là đạt đúng hạng đó.
+  function questRank(durationMin){
+    if (durationMin >= 90) return { rank:"S", name:"Nhiệm vụ cấp S — hầm ngục đỏ" };
+    if (durationMin >= 60) return { rank:"A", name:"Nhiệm vụ săn boss" };
+    if (durationMin >= 45) return { rank:"B", name:"Nhiệm vụ bứt phá" };
+    if (durationMin >= 25) return { rank:"C", name:"Nhiệm vụ tập trung" };
+    if (durationMin >= 10) return { rank:"D", name:"Nhiệm vụ khởi động" };
+    return { rank:"E", name:"Nhiệm vụ tân binh" };
+  }
+
+  function roomEndAt(r){ return r.durationMin > 0 ? r.startAt + r.durationMin*60000 : Infinity; }
+  function studiedMs(r, now){
+    var ms = r.accumulatedMs;
+    if (r.segmentStart !== null){
+      var segEnd = Math.min(now, roomEndAt(r));
+      if (segEnd > r.segmentStart) ms += segEnd - r.segmentStart;
+    }
+    return ms;
+  }
+
+  /* ================= Hồ sơ thợ săn =================
+     Cấp / XP / chuỗi ngày / thống kê môn cộng dồn mỗi lần chốt giờ.
+     Hồ sơ tự sao lưu lên Supabase (bảng profiles + study_sessions),
+     đồng thời giữ bản local (localStorage) và mã HS-... làm dự phòng
+     khi offline / đổi máy. */
+  function emptyProfile(){
+    return { name:"", xp:0, totalSec:0, sessions:0, streak:0, bestStreak:0,
+             lastDay:0, subjects:{}, days:{} };
+  }
+  var profile = emptyProfile();
+  var pendingImportCode = null;
+  var LS_PROFILE = "solo-leveling-profile-v1";
+  var LS_PENDING = "solo-leveling-pending-sessions-v1";
+  function saveLocalProfile(){
+    try{ localStorage.setItem(LS_PROFILE, JSON.stringify(profile)); }catch(e){}
+  }
+  function loadLocalProfile(){
+    try{
+      var raw = localStorage.getItem(LS_PROFILE);
+      if (!raw) return;
+      var p = JSON.parse(raw);
+      if (!p || typeof p !== "object") return;
+      var base = emptyProfile();
+      ["name"].forEach(function(k){ if (typeof p[k] === "string") base[k] = p[k].slice(0,24); });
+      ["xp","totalSec","sessions","streak","bestStreak","lastDay"].forEach(function(k){
+        var v = Math.floor(Number(p[k]));
+        if (isFinite(v) && v >= 0) base[k] = v;
+      });
+      if (p.subjects && typeof p.subjects === "object") base.subjects = p.subjects;
+      if (p.days && typeof p.days === "object") base.days = p.days;
+      profile = base;
+    }catch(e){}
+  }
+
+  function dayNumber(ms){
+    var d = new Date(ms);
+    return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  }
+  function fmtNum(n){ return Math.round(n).toLocaleString("vi-VN"); }
+  function fmtShortTime(totalSec){
+    if (totalSec >= 3600) return (totalSec/3600).toFixed(1).replace(".", ",") + " giờ";
+    if (totalSec >= 60) return Math.round(totalSec/60) + " phút";
+    return totalSec > 0 ? Math.round(totalSec) + " giây" : "0 phút";
+  }
+  // Cấp L cần 100*(L-1)^2 XP tích lũy: cấp 2 ở 100 XP, cấp 5 ở 1.600, cấp 10 ở 8.100.
+  function levelInfo(xp){
+    var level = Math.floor(Math.sqrt(Math.max(0, xp) / 100)) + 1;
+    var cur = 100 * (level-1) * (level-1);
+    var next = 100 * level * level;
+    return { level:level, cur:cur, next:next,
+             progress: Math.min(100, Math.max(0, (xp - cur) / (next - cur) * 100)) };
+  }
+  function profileRankTitle(level){
+    if (level >= 25) return { rank:"S", title:"Thợ săn cấp S huyền thoại" };
+    if (level >= 15) return { rank:"A", title:"Thợ săn cấp cao" };
+    if (level >= 10) return { rank:"B", title:"Thợ săn tinh nhuệ" };
+    if (level >= 6)  return { rank:"C", title:"Thợ săn dày dạn" };
+    if (level >= 3)  return { rank:"D", title:"Thợ săn tập sự" };
+    return { rank:"E", title:"Thợ săn tân binh" };
+  }
+  function effectiveStreak(today){
+    return (profile.lastDay === today || profile.lastDay === today - 1) ? profile.streak : 0;
+  }
+
+  function makeProfileCode(){
+    var subjects = Object.keys(profile.subjects).map(function(name){
+      var s = profile.subjects[name];
+      return [name, s.sec, s.sessions];
+    });
+    var days = Object.keys(profile.days).map(function(d){
+      return [Number(d), profile.days[d]];
+    }).sort(function(a,b){ return a[0] - b[0]; });
+    var payload = { v:1, n:profile.name, x:profile.xp, t:profile.totalSec,
+                    s:profile.sessions, st:profile.streak, b:profile.bestStreak,
+                    ld:profile.lastDay, sub:subjects, d:days };
+    var bytes = Array.prototype.slice.call(new TextEncoder().encode(JSON.stringify(payload)));
+    bytes.push(checksum(bytes));
+    return groupCode("HS", encodeBytes(bytes));
+  }
+  function cleanInt(v, max){
+    v = Math.floor(Number(v));
+    return (isFinite(v) && v >= 0 && v <= max) ? v : null;
+  }
+  function parseProfileCode(raw){
+    var body = normalizeCode(raw, "HS");
+    if (body.length < 20) return null;
+    var b = decodeBytes(body);
+    if (!b || b.length < 15) return null;
+    if (checksum(b.slice(0,-1)) !== b[b.length-1]) return null;
+    var payload;
+    try{
+      payload = JSON.parse(new TextDecoder().decode(new Uint8Array(b.slice(0,-1))));
+    }catch(e){ return null; }
+    if (!payload || payload.v !== 1) return null;
+    var today = dayNumber(Date.now());
+    var p = emptyProfile();
+    p.name = typeof payload.n === "string" ? payload.n.slice(0,24) : "";
+    p.xp = cleanInt(payload.x, 10000000);
+    p.totalSec = cleanInt(payload.t, 100000000);
+    p.sessions = cleanInt(payload.s, 100000);
+    p.streak = cleanInt(payload.st, 3650);
+    p.bestStreak = cleanInt(payload.b, 3650);
+    p.lastDay = cleanInt(payload.ld, today + 1);
+    if ([p.xp,p.totalSec,p.sessions,p.streak,p.bestStreak,p.lastDay].indexOf(null) >= 0) return null;
+    if (!Array.isArray(payload.sub) || payload.sub.length > 50) return null;
+    for (var i=0;i<payload.sub.length;i++){
+      var row = payload.sub[i];
+      if (!Array.isArray(row) || typeof row[0] !== "string" || !row[0]) return null;
+      var sec = cleanInt(row[1], 100000000), ses = cleanInt(row[2], 100000);
+      if (sec === null || ses === null) return null;
+      var name = row[0].slice(0,30);
+      if (!p.subjects[name]) p.subjects[name] = { sec:0, sessions:0 };
+      p.subjects[name].sec += sec;
+      p.subjects[name].sessions += ses;
+    }
+    if (!Array.isArray(payload.d) || payload.d.length > 40) return null;
+    for (var j=0;j<payload.d.length;j++){
+      var drow = payload.d[j];
+      if (!Array.isArray(drow)) return null;
+      var day = cleanInt(drow[0], today + 1), dsec = cleanInt(drow[1], 172800);
+      if (day === null || dsec === null) return null;
+      if (day >= today - 13) p.days[day] = (p.days[day] || 0) + dsec;
+    }
+    if (p.bestStreak < p.streak) p.bestStreak = p.streak;
+    return p;
+  }
+
+  function setProfileMsg(text, kind){
+    var el = $("profileMsg");
+    el.textContent = text;
+    el.className = "msg" + (text ? " show " + kind : "");
+  }
+
+  function renderProfile(){
+    var today = dayNumber(Date.now());
+    var info = levelInfo(profile.xp);
+    var rt = profileRankTitle(info.level);
+    var streak = effectiveStreak(today);
+
+    $("profileName").textContent = profile.name || "Thợ săn chưa đăng ký";
+    $("profileTitle").textContent = rt.title;
+    var rankEl = $("profileRank");
+    rankEl.textContent = "Hạng " + rt.rank;
+    rankEl.setAttribute("data-rank", rt.rank);
+    $("levelNum").textContent = info.level;
+    $("levelRing").style.setProperty("--p", info.progress.toFixed(1));
+    $("levelRing").setAttribute("aria-label",
+      "Cấp " + info.level + ", tiến độ " + Math.round(info.progress) + " phần trăm tới cấp " + (info.level+1));
+    $("pfXpBar").style.width = info.progress + "%";
+    $("pfXpText").innerHTML = "<b>" + fmtNum(profile.xp) + " XP</b> tổng tích lũy";
+    $("pfNextText").textContent = "Còn " + fmtNum(info.next - profile.xp) + " XP lên cấp " + (info.level+1);
+
+    $("streakBadgeText").textContent = "Chuỗi " + streak + " ngày";
+    $("pfStatXp").textContent = fmtNum(profile.xp);
+    $("pfStatStreak").textContent = streak + " ngày";
+    $("pfStatTotal").textContent = fmtShortTime(profile.totalSec);
+    $("pfStatSessions").textContent = fmtNum(profile.sessions);
+    $("pfStatToday").textContent = fmtShortTime(profile.days[today] || 0);
+    $("pfStatBest").textContent = profile.bestStreak + " ngày";
+    $("pfStreakNote").innerHTML =
+      profile.sessions === 0 ? "Học trận đầu tiên hôm nay để mở chuỗi ngày." :
+      profile.lastDay === today ? "<b>Hôm nay đã học</b> — chuỗi ngày đang được giữ. Mai học tiếp để nối dài." :
+      profile.lastDay === today - 1 ? "Chuỗi <b>" + streak + " ngày</b> đang chờ: học một trận hôm nay để giữ chuỗi." :
+      "Chuỗi cũ đã đứt. Học một trận hôm nay để bắt đầu chuỗi mới.";
+
+    // Thống kê môn học, nhiều giờ nhất lên đầu
+    var names = Object.keys(profile.subjects).sort(function(a,b){
+      return profile.subjects[b].sec - profile.subjects[a].sec;
+    });
+    var box = $("subjectStats");
+    if (!names.length){
+      box.innerHTML = '<div class="profile-empty">Chưa có môn nào được ghi. Chốt giờ một trận từ 1 phút trở lên, giờ học theo môn sẽ hiện ở đây.</div>';
+    } else {
+      var maxSec = Math.max(1, profile.subjects[names[0]].sec);
+      box.innerHTML = names.map(function(name){
+        var s = profile.subjects[name];
+        var pct = profile.totalSec > 0 ? Math.round(s.sec / profile.totalSec * 100) : 0;
+        return '<div><div class="subject-top"><span class="s-name">' + escapeHtml(name) + '</span>' +
+          '<span class="s-meta">' + fmtDuration(s.sec) + ' · ' + s.sessions + ' trận · ' + pct + '%</span></div>' +
+          '<span class="subject-bar"><div style="width:' + Math.max(3, s.sec/maxSec*100) + '%"></div></span></div>';
+      }).join("");
+    }
+
+    // 7 ngày gần nhất, hôm nay ở cột cuối màu vàng
+    var labels = ["CN","T2","T3","T4","T5","T6","T7"];
+    var week = [], weekMax = 1;
+    for (var i=6;i>=0;i--){
+      var day = today - i, sec = profile.days[day] || 0;
+      weekMax = Math.max(weekMax, sec);
+      week.push({ day:day, sec:sec, isToday:i === 0 });
+    }
+    $("weekChart").innerHTML = week.map(function(w){
+      var date = new Date(w.day * 86400000);
+      var label = labels[date.getUTCDay()];
+      var h = w.sec > 0 ? Math.max(8, w.sec/weekMax*100) : 0;
+      return '<div class="day-col" title="' + label + ' ' + date.getUTCDate() + '/' + (date.getUTCMonth()+1) +
+        ': ' + fmtDuration(w.sec) + '">' +
+        '<span class="day-min">' + (w.sec > 0 ? Math.round(w.sec/60) + "p" : "0") + '</span>' +
+        '<span class="day-bar-wrap"><span class="day-bar' + (w.sec > 0 ? " has" : "") +
+        (w.isToday ? " today" : "") + '" style="height:' + h + '%"></span></span>' +
+        '<span class="day-label' + (w.isToday ? " today" : "") + '">' + (w.isToday ? "Nay" : label) + '</span></div>';
+    }).join("");
+
+    $("profileCode").value = profile.sessions > 0 ? makeProfileCode() : "";
+    $("profileCode").scrollTop = 0;
+    pendingImportCode = null;
+    saveLocalProfile();
+  }
+
+  // Cộng một trận vừa chốt giờ vào hồ sơ. Trả về thông tin để hiện ở màn hình kết quả.
+  function recordProfileSession(subject, studiedSec, xpGain, playerName){
+    var levelBefore = levelInfo(profile.xp).level;
+    var today = dayNumber(Date.now());
+    if (profile.lastDay === today){
+      if (profile.streak < 1) profile.streak = 1;
+    } else if (profile.lastDay === today - 1){
+      profile.streak += 1;
+    } else {
+      profile.streak = 1;
+    }
+    profile.lastDay = today;
+    if (profile.streak > profile.bestStreak) profile.bestStreak = profile.streak;
+    profile.name = playerName;
+    profile.xp += xpGain;
+    profile.totalSec += studiedSec;
+    profile.sessions += 1;
+    if (!profile.subjects[subject]) profile.subjects[subject] = { sec:0, sessions:0 };
+    profile.subjects[subject].sec += studiedSec;
+    profile.subjects[subject].sessions += 1;
+    profile.days[today] = (profile.days[today] || 0) + studiedSec;
+    Object.keys(profile.days).forEach(function(d){
+      if (Number(d) < today - 13) delete profile.days[d];
+    });
+    renderProfile();
+    return { levelBefore:levelBefore, levelAfter:levelInfo(profile.xp).level,
+             streak:profile.streak, xp:profile.xp };
+  }
+
+  // Nếu người chơi dán mã hồ sơ cũ vào ô mà chưa bấm khôi phục, tự khôi phục
+  // trước khi cộng trận mới để không mất hồ sơ cũ.
+  function autoImportPastedProfile(){
+    if (profile.sessions > 0) return false;
+    var raw = $("profileCode").value.trim();
+    if (!raw) return false;
+    var parsed = parseProfileCode(raw);
+    if (!parsed || parsed.sessions === 0) return false;
+    profile = parsed;
+    return true;
+  }
+
+  $("profileCode").addEventListener("input", function(){ pendingImportCode = null; });
+  $("copyProfileBtn").addEventListener("click", function(){
+    var code = $("profileCode").value.trim();
+    if (!code){
+      setProfileMsg("Chưa có mã hồ sơ để sao chép — chốt giờ trận đầu tiên, hoặc dán mã cũ vào ô trên.", "err");
+      return;
+    }
+    copyText(code, this);
+    setProfileMsg("Đã sao chép mã hồ sơ. Giữ mã này lại để khôi phục ở lần mở sau hoặc trên máy khác.", "ok");
+  });
+  $("importProfileBtn").addEventListener("click", function(){
+    var raw = $("profileCode").value.trim();
+    if (!raw){ setProfileMsg("Dán mã hồ sơ (HS-...) vào ô trên trước đã.", "err"); return; }
+    var parsed = parseProfileCode(raw);
+    if (!parsed){
+      setProfileMsg("Mã hồ sơ không đúng. Dán nguyên mã HS-... bạn đã sao chép, đừng thiếu ký tự nào.", "err");
+      return;
+    }
+    if (profile.sessions > 0 && pendingImportCode !== raw){
+      pendingImportCode = raw;
+      setProfileMsg("Khôi phục sẽ thay hồ sơ đang hiện (" + fmtNum(profile.xp) + " XP) bằng hồ sơ trong mã (" +
+        fmtNum(parsed.xp) + " XP). Bấm “Khôi phục hồ sơ từ mã” lần nữa để xác nhận.", "err");
+      return;
+    }
+    profile = parsed;
+    if (profile.name){
+      $("hostName").value = profile.name;
+      $("joinName").value = profile.name;
+    }
+    renderProfile();
+    pushProfileToSupabase();
+    var info = levelInfo(profile.xp);
+    setProfileMsg("Đã khôi phục hồ sơ của " + (profile.name || "thợ săn") + " — cấp " + info.level +
+      ", " + fmtNum(profile.xp) + " XP, chuỗi " + effectiveStreak(dayNumber(Date.now())) +
+      " ngày, tổng " + fmtDuration(profile.totalSec) + ". Học tiếp để cộng dồn vào hồ sơ này.", "ok");
+    beep(880, 140); beep(1320, 220, 160);
+  });
+
+
+  /* ================= Supabase: sao lưu hồ sơ + xếp hạng chung =================
+     Đăng nhập ẩn danh tự động (cần bật Allow anonymous sign-ins).
+     - profiles: 1 dòng / người chơi (tên, XP, tổng phút, chuỗi ngày)
+     - study_sessions: mỗi trận chốt giờ >= 1 phút
+     Offline / chưa điền key: hồ sơ local vẫn chạy, buổi học xếp hàng
+     trong localStorage và tự gửi bù khi kết nối lại. */
+  var sb = null, sbUser = null, sbOnline = false;
+  var globalLbRows = [];
+
+  function setSyncStatus(kind, text){
+    var pill = $("syncPill"), label = $("syncPillText");
+    if (!pill || !label) return;
+    pill.className = "sync-pill" + (kind ? " " + kind : "");
+    label.textContent = text;
+  }
+  function supabaseConfigured(){
+    return typeof SUPABASE_URL === "string" && SUPABASE_URL.indexOf("https://") === 0 &&
+      typeof SUPABASE_PUBLISHABLE_KEY === "string" &&
+      SUPABASE_PUBLISHABLE_KEY.length > 20 &&
+      SUPABASE_PUBLISHABLE_KEY !== "sb_publishable_DH8UfzNRKv-3kBVOuUTxYA_xYH0qd3N" &&
+      typeof window !== "undefined" && window.supabase &&
+      typeof window.supabase.createClient === "function";
+  }
+  function profileRow(){
+    return {
+      id: sbUser.id,
+      display_name: (profile.name || "Thợ săn").slice(0, 24),
+      total_xp: Math.max(0, Math.round(profile.xp)),
+      total_minutes: Math.max(0, Math.round(profile.totalSec / 60)),
+      current_streak: Math.max(0, profile.streak),
+      longest_streak: Math.max(0, profile.bestStreak),
+      last_study_date: profile.lastDay > 0
+        ? new Date(profile.lastDay * 86400000).toISOString().slice(0, 10) : null,
+      updated_at: new Date().toISOString()
+    };
+  }
+  function pushProfileToSupabase(){
+    if (!sb || !sbUser) return Promise.resolve(false);
+    return sb.from("profiles").upsert(profileRow(), { onConflict: "id" })
+      .then(function(res){
+        if (res.error) throw res.error;
+        sbOnline = true;
+        setSyncStatus("ok", "Đã sao lưu lên máy chủ");
+        return true;
+      })
+      .catch(function(){
+        sbOnline = false;
+        setSyncStatus("err", "Chưa sao lưu được — hồ sơ vẫn giữ trên máy này");
+        return false;
+      });
+  }
+  function queuePendingSession(row){
+    try{
+      var arr = JSON.parse(localStorage.getItem(LS_PENDING) || "[]");
+      if (!Array.isArray(arr)) arr = [];
+      arr.push(row);
+      localStorage.setItem(LS_PENDING, JSON.stringify(arr.slice(-50)));
+    }catch(e){}
+  }
+  function insertSessionRow(row){
+    return sb.from("study_sessions").insert(row).select("id").single()
+      .then(function(res){
+        if (res.error) throw res.error;
+        return res.data && res.data.id;
+      });
+  }
+  function flushPendingSessions(){
+    if (!sb || !sbUser) return Promise.resolve();
+    var arr;
+    try{ arr = JSON.parse(localStorage.getItem(LS_PENDING) || "[]"); }catch(e){ arr = []; }
+    if (!Array.isArray(arr) || !arr.length) return Promise.resolve();
+    var chain = Promise.resolve(), remaining = [];
+    arr.forEach(function(row){
+      chain = chain.then(function(){
+        var r = Object.assign({}, row, { user_id: sbUser.id });
+        return insertSessionRow(r).catch(function(){ remaining.push(row); });
+      });
+    });
+    return chain.then(function(){
+      try{ localStorage.setItem(LS_PENDING, JSON.stringify(remaining)); }catch(e){}
+    });
+  }
+  // Ghi một trận vừa chốt giờ lên máy chủ; trả về id dòng (để cập nhật thắng/thua sau).
+  function syncSessionToSupabase(info){
+    var row = {
+      subject: String(info.subject || "Tự học").slice(0, 60),
+      minutes: Math.min(600, Math.max(1, Math.round(info.studiedSec / 60))),
+      xp: Math.max(0, Math.round(info.xpGain)),
+      room_code: info.roomCode || null,
+      opponent_name: info.opponentName ? String(info.opponentName).slice(0, 24) : null,
+      result: info.result || null,
+      started_at: info.startedAt ? new Date(info.startedAt).toISOString() : null,
+      ended_at: new Date(info.endedAt || Date.now()).toISOString()
+    };
+    if (!sb || !sbUser){
+      queuePendingSession(row);
+      return Promise.resolve(null);
+    }
+    return pushProfileToSupabase()
+      .then(function(){
+        return insertSessionRow(Object.assign({}, row, { user_id: sbUser.id }));
+      })
+      .then(function(id){
+        setSyncStatus("ok", "Đã sao lưu lên máy chủ");
+        loadGlobalLeaderboard();
+        return id;
+      })
+      .catch(function(){
+        queuePendingSession(row);
+        sbOnline = false;
+        setSyncStatus("err", "Mất mạng — buổi học sẽ tự gửi bù khi có mạng");
+        return null;
+      });
+  }
+  function updateSessionResult(sessionId, result){
+    if (!sb || !sbUser || !sessionId || !result) return;
+    sb.from("study_sessions").update({ result: result })
+      .eq("id", sessionId).eq("user_id", sbUser.id)
+      .then(function(){}, function(){});
+  }
+  function adoptRemoteProfile(row, sessionRows){
+    var p = emptyProfile();
+    p.name = (row.display_name && row.display_name !== "Thợ săn") ? row.display_name : (profile.name || "");
+    p.xp = Math.max(0, row.total_xp || 0);
+    p.totalSec = Math.max(0, (row.total_minutes || 0) * 60);
+    p.streak = Math.max(0, row.current_streak || 0);
+    p.bestStreak = Math.max(p.streak, row.longest_streak || 0);
+    if (row.last_study_date){
+      var parts = String(row.last_study_date).split("-");
+      if (parts.length === 3)
+        p.lastDay = Math.floor(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]) / 86400000);
+    }
+    var today = dayNumber(Date.now());
+    (sessionRows || []).forEach(function(s){
+      p.sessions += 1;
+      var sec = Math.max(0, (s.minutes || 0) * 60);
+      var subj = String(s.subject || "Tự học").slice(0, 30);
+      if (!p.subjects[subj]) p.subjects[subj] = { sec:0, sessions:0 };
+      p.subjects[subj].sec += sec;
+      p.subjects[subj].sessions += 1;
+      if (s.ended_at){
+        var d = dayNumber(new Date(s.ended_at).getTime());
+        if (d >= today - 13) p.days[d] = (p.days[d] || 0) + sec;
+      }
+    });
+    // Tổng XP/phút trên profiles là nguồn chính; chi tiết môn/ngày dựng lại từ sessions.
+    if (p.sessions === 0 && profile.sessions > 0 && profile.xp === p.xp){
+      p.subjects = profile.subjects; p.days = profile.days; p.sessions = profile.sessions;
+    }
+    profile = p;
+    if (profile.name){
+      $("hostName").value = profile.name;
+      $("joinName").value = profile.name;
+    }
+    renderProfile();
+  }
+  function pullProfileFromSupabase(){
+    return sb.from("profiles").select("*").eq("id", sbUser.id).maybeSingle()
+      .then(function(res){
+        if (res.error) throw res.error;
+        var row = res.data;
+        if (!row){
+          // Lần đầu: tạo dòng hồ sơ từ bản local (nếu có).
+          return pushProfileToSupabase();
+        }
+        if (profile.xp > (row.total_xp || 0) && profile.sessions > 0){
+          // Bản local (vd khôi phục mã HS-) nhiều XP hơn máy chủ: đẩy lên, không để mất.
+          return pushProfileToSupabase();
+        }
+        return sb.from("study_sessions")
+          .select("subject,minutes,xp,ended_at")
+          .eq("user_id", sbUser.id)
+          .order("ended_at", { ascending: false })
+          .limit(1000)
+          .then(function(sres){
+            if (sres.error) throw sres.error;
+            adoptRemoteProfile(row, sres.data || []);
+          });
+      });
+  }
+  function renderGlobalLeaderboard(){
+    var list = $("globalLbList"), empty = $("globalLbEmpty");
+    if (!list || !empty) return;
+    if (!globalLbRows.length){
+      list.hidden = true; empty.hidden = false; list.innerHTML = "";
+      return;
+    }
+    empty.hidden = true; list.hidden = false;
+    var max = Math.max(1, globalLbRows[0].total_xp || 0);
+    var crown = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18l-1.5-9L14 13l-2-6-2 6-5.5-4L3 18zm0 2h18v2H3v-2z"/></svg>';
+    list.innerHTML = globalLbRows.map(function(r, i){
+      var cls = i === 0 ? "first" : i === 1 ? "second" : "";
+      var level = levelInfo(r.total_xp || 0).level;
+      var rank = profileRankTitle(level).rank;
+      var isYou = sbUser && r.id === sbUser.id;
+      return '<li class="lb-row ' + cls + '">' +
+        '<span class="rank">' + (i + 1) + '</span>' +
+        '<span><span class="lb-name">' + (i === 0 ? crown : "") +
+          escapeHtml(r.display_name || "Thợ săn") +
+          (isYou ? '<span class="you">Bạn</span>' : "") +
+          '<span class="hunter-rank" data-rank="' + rank + '">Hạng ' + rank + '</span></span>' +
+          '<span class="lb-bar"><div style="width:' + Math.max(3, (r.total_xp || 0) / max * 100) + '%"></div></span>' +
+          '<span class="lb-detail">Cấp ' + level + ' · ' + fmtShortTime((r.total_minutes || 0) * 60) +
+          ' · Chuỗi ' + (r.current_streak || 0) + ' ngày</span></span>' +
+        '<span class="lb-xp">' + fmtNum(r.total_xp || 0) + ' XP<small>tổng tích lũy</small></span>' +
+      '</li>';
+    }).join("");
+  }
+  function setGlobalLbMsg(text, kind){
+    var el = $("globalLbMsg");
+    if (!el) return;
+    el.textContent = text;
+    el.className = "msg" + (text ? " show " + kind : "");
+  }
+  function loadGlobalLeaderboard(){
+    if (!sb || !sbUser){
+      var t = $("globalLbEmptyText");
+      if (t && !globalLbRows.length)
+        t.textContent = supabaseConfigured()
+          ? "Chưa kết nối được máy chủ — bảng chung sẽ hiện khi có mạng."
+          : "Chưa điền Publishable key nên bảng chung chưa bật. Hồ sơ vẫn lưu trên máy này.";
+      renderGlobalLeaderboard();
+      return Promise.resolve();
+    }
+    return sb.from("profiles")
+      .select("id,display_name,total_xp,total_minutes,current_streak,longest_streak")
+      .order("total_xp", { ascending: false })
+      .limit(50)
+      .then(function(res){
+        if (res.error) throw res.error;
+        globalLbRows = (res.data || []).filter(function(r){
+          return (r.total_xp || 0) > 0 || (sbUser && r.id === sbUser.id);
+        });
+        if (!globalLbRows.length){
+          var t2 = $("globalLbEmptyText");
+          if (t2) t2.textContent = "Chưa có thợ săn nào chốt giờ. Học trận đầu tiên để mở bảng chung!";
+        }
+        renderGlobalLeaderboard();
+      })
+      .catch(function(){
+        setGlobalLbMsg("Không tải được bảng xếp hạng chung, thử lại sau.", "err");
+      });
+  }
+  function initSupabase(){
+    if (!supabaseConfigured()){
+      setSyncStatus("", "Chưa điền key máy chủ — hồ sơ lưu trên máy này");
+      loadGlobalLeaderboard();
+      return;
+    }
+    setSyncStatus("busy", "Đang kết nối máy chủ…");
+    try{
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    }catch(e){
+      setSyncStatus("err", "Không khởi tạo được kết nối máy chủ — hồ sơ lưu trên máy này");
+      return;
+    }
+    sb.auth.getSession()
+      .then(function(res){
+        var session = res && res.data ? res.data.session : null;
+        if (session && session.user) return session.user;
+        return sb.auth.signInAnonymously().then(function(r2){
+          if (r2.error) throw r2.error;
+          return r2.data.user;
+        });
+      })
+      .then(function(user){
+        sbUser = user;
+        sbOnline = true;
+        setSyncStatus("busy", "Đang đồng bộ hồ sơ…");
+        return pullProfileFromSupabase();
+      })
+      .then(function(){
+        return flushPendingSessions();
+      })
+      .then(function(){
+        setSyncStatus("ok", "Đã sao lưu lên máy chủ");
+        return loadGlobalLeaderboard();
+      })
+      .catch(function(){
+        sbOnline = false;
+        setSyncStatus("err", "Chưa kết nối được máy chủ — hồ sơ vẫn giữ trên máy này");
+        loadGlobalLeaderboard();
+      });
+    // Có người khác chốt giờ thì bảng chung tự cập nhật (nếu Realtime bật cho bảng profiles).
+    try{
+      sb.channel("profiles-leaderboard")
+        .on("postgres_changes", { event: "*", schema: "public", table: "profiles" },
+          function(){ loadGlobalLeaderboard(); })
+        .subscribe();
+    }catch(e){}
+  }
+  $("refreshGlobalLbBtn").addEventListener("click", function(){
+    setGlobalLbMsg("", "");
+    if (!sb || !sbUser){ initSupabase(); return; }
+    loadGlobalLeaderboard().then(function(){
+      setGlobalLbMsg("Đã tải lại bảng xếp hạng chung.", "ok");
+    });
+  });
+  window.addEventListener("online", function(){
+    if (!sbUser) initSupabase();
+    else flushPendingSessions().then(function(){ return pushProfileToSupabase(); })
+      .then(function(){ loadGlobalLeaderboard(); });
+  });
+
+  /* ================= Đối thủ trực tiếp (WebRTC / PeerJS) =================
+     Mã phòng làm peer ID của chủ phòng (tiền tố solo-leveling-), khách nhập
+     mã là nối data channel thẳng tới chủ phòng qua broker PeerJS cloud.
+     Thấy trạng thái + đồng hồ đối thủ, thả reaction, bật cam tùy chọn.
+     Không nối được thì luồng mã phòng / mã kết quả cũ vẫn nguyên làm dự phòng. */
+  var peer = null, dataConn = null, opponent = null;
+  var connState = "off"; // off | waiting | connecting | connected | closed | error
+  var connError = "", camError = "", remotePeerId = null;
+  var localStream = null, camOn = false, outgoingCall = null, incomingCall = null;
+  var lastStateSentAt = 0, lastReactionSentAt = 0, toastTimer = null;
+  var peerGeneration = 0, connTimeout = null, verdictAnnounced = false;
+
+  var OPP_STATUS = {
+    waiting:"Đang chờ bắt đầu", studying:"Đang học", paused:"Đang tạm dừng",
+    away:"Rời tab — giờ vẫn tính", finished:"Đã chốt giờ", offline:"Đã rời phòng",
+    spectator:"Vào xem kết quả"
+  };
+
+  function myStatus(){
+    if (!room) return "waiting";
+    if (room.spectator) return "spectator";
+    if (room.finished) return "finished";
+    if (Date.now() < room.startAt) return "waiting";
+    if (room.paused) return "paused";
+    if (document.hidden) return "away";
+    return "studying";
+  }
+  function myStudiedSec(now){
+    return room ? Math.floor(studiedMs(room, now || Date.now()) / 1000) : 0;
+  }
+  function opponentStudiedSec(now){
+    if (!opponent) return 0;
+    var sec = opponent.studiedSec;
+    if (!opponent.finished && (opponent.status === "studying" || opponent.status === "away")){
+      sec += Math.max(0, (now - opponent.receivedAt) / 1000);
+    }
+    if (room && room.durationMin > 0) sec = Math.min(sec, room.durationMin * 60);
+    return Math.floor(sec);
+  }
+  function sendData(obj){
+    if (dataConn && dataConn.open){
+      try{ dataConn.send(obj); return true; }catch(e){ return false; }
+    }
+    return false;
+  }
+  function sendState(force){
+    if (!room || connState !== "connected") return;
+    var now = Date.now();
+    if (!force && now - lastStateSentAt < 1800) return;
+    lastStateSentAt = now;
+    sendData({
+      type:"state", name:room.playerName, subject:room.subject,
+      status:myStatus(), studiedSec:myStudiedSec(now),
+      finished:!!room.finished && !room.spectator,
+      resultStatus:(room.resultStatus == null ? null : room.resultStatus),
+      camOn:camOn
+    });
+  }
+  function showToast(who, text){
+    var el = $("reactionToast");
+    el.innerHTML = "<b>" + escapeHtml(who) + ":</b> " + escapeHtml(text);
+    el.hidden = false;
+    el.style.animation = "none";
+    void el.offsetWidth;
+    el.style.animation = "";
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.hidden = true; }, 5500);
+  }
+
+  function setupPeerForRoom(){
+    teardownPeer(false);
+    opponent = null; verdictAnnounced = false; camError = ""; connError = "";
+    $("duelVerdict").hidden = true;
+    $("reactionToast").hidden = true;
+    if (!room || room.isSolo || !room.code){
+      connState = "off";
+      $("oppPanel").hidden = true;
+      return;
+    }
+    $("oppPanel").hidden = false;
+    var gen = ++peerGeneration;
+    var hostPeerId = "solo-leveling-" + normalizeCode(room.code, "PHONG").toLowerCase();
+    remotePeerId = room.isHost ? null : hostPeerId;
+
+    if (typeof Peer === "undefined"){
+      connState = "error";
+      connError = "Không tải được thư viện kết nối trực tiếp (mạng chặn CDN). Vẫn học và so kết quả bằng mã phòng / mã kết quả như cũ.";
+      renderOpponent(Date.now());
+      return;
+    }
+    connState = room.isHost ? "waiting" : "connecting";
+    renderOpponent(Date.now());
+    try{
+      peer = room.isHost ? new Peer(hostPeerId, { debug:0 }) : new Peer({ debug:0 });
+    }catch(e){
+      connState = "error";
+      connError = "Trình duyệt không mở được kết nối trực tiếp. Vẫn học và so kết quả bằng mã như cũ.";
+      renderOpponent(Date.now());
+      return;
+    }
+    peer.on("open", function(){
+      if (gen !== peerGeneration) return;
+      if (room && room.isHost){ connState = "waiting"; renderOpponent(Date.now()); }
+      else connectToHost(gen);
+    });
+    peer.on("connection", function(conn){
+      if (gen !== peerGeneration) return;
+      if (dataConn && dataConn.open){
+        conn.on("open", function(){
+          try{ conn.send({ type:"room-full" }); }catch(e){}
+          setTimeout(function(){ try{ conn.close(); }catch(e){} }, 350);
+        });
+        return;
+      }
+      remotePeerId = conn.peer;
+      var metaName = conn.metadata && conn.metadata.name ? String(conn.metadata.name).slice(0,24) : "Đối thủ";
+      opponent = { name:metaName, subject:room ? room.subject : "", status:"waiting",
+                   studiedSec:0, receivedAt:Date.now(), finished:false, result:null, camOn:false };
+      setupDataConn(conn, gen);
+    });
+    peer.on("call", function(call){
+      if (gen !== peerGeneration){ try{ call.close(); }catch(e){} return; }
+      incomingCall = call;
+      try{ call.answer(); }catch(e){} // cam của mình đi bằng cuộc gọi riêng chiều ngược lại
+      call.on("stream", function(stream){
+        if (incomingCall !== call) return;
+        var v = $("remoteVideo");
+        v.srcObject = stream; v.hidden = false;
+        $("remoteCamPlaceholder").hidden = true;
+        var p = v.play(); if (p && p.catch) p.catch(function(){});
+      });
+      call.on("close", function(){ if (incomingCall === call){ incomingCall = null; clearRemoteVideo(); } });
+      call.on("error", function(){ if (incomingCall === call){ incomingCall = null; clearRemoteVideo(); } });
+    });
+    peer.on("disconnected", function(){
+      if (gen !== peerGeneration || !peer || peer.destroyed) return;
+      if (connState !== "connected"){
+        connState = room && room.isHost ? "waiting" : "connecting";
+        renderOpponent(Date.now());
+      }
+      try{ peer.reconnect(); }catch(e){}
+    });
+    peer.on("error", function(err){
+      if (gen !== peerGeneration) return;
+      handlePeerError(err);
+    });
+  }
+
+  function connectToHost(gen){
+    if (!peer || peer.destroyed || !remotePeerId) return;
+    connState = "connecting"; connError = "";
+    renderOpponent(Date.now());
+    var conn;
+    try{
+      conn = peer.connect(remotePeerId, { reliable:true, metadata:{ name:room.playerName } });
+    }catch(e){
+      connState = "error";
+      connError = "Không mở được kết nối tới chủ phòng. Kiểm tra mạng rồi bấm Kết nối lại, hoặc học bằng mã phòng và so mã kết quả như cũ.";
+      renderOpponent(Date.now());
+      return;
+    }
+    opponent = { name:room.host, subject:room.subject, status:"waiting",
+                 studiedSec:0, receivedAt:Date.now(), finished:false, result:null, camOn:false };
+    setupDataConn(conn, gen);
+    if (connTimeout) clearTimeout(connTimeout);
+    connTimeout = setTimeout(function(){
+      if (gen === peerGeneration && connState === "connecting"){
+        connState = "error";
+        connError = "Không thấy chủ phòng trực tuyến. Kiểm tra lại mã, nhờ chủ phòng giữ trang phòng đang mở, rồi bấm Kết nối lại — hoặc học bằng mã phòng và so mã kết quả như cũ.";
+        renderOpponent(Date.now());
+      }
+    }, 14000);
+  }
+
+  function setupDataConn(conn, gen){
+    dataConn = conn;
+    conn.on("open", function(){
+      if (gen !== peerGeneration) return;
+      if (connTimeout) clearTimeout(connTimeout);
+      connState = "connected"; connError = "";
+      sendState(true);
+      if (camOn) startOutgoingCall();
+      showToast("Hệ thống", "Đã kết nối trực tiếp với đối thủ. Quyết chiến thôi!");
+      beep(880, 140); beep(1174, 200, 150);
+      renderOpponent(Date.now());
+    });
+    conn.on("data", function(data){
+      if (gen !== peerGeneration) return;
+      handlePeerData(data);
+    });
+    conn.on("close", function(){
+      if (gen !== peerGeneration || dataConn !== conn) return;
+      dataConn = null;
+      clearRemoteVideo();
+      if (opponent) opponent.status = "offline";
+      if (room && room.isHost && !(opponent && opponent.result)){
+        opponent = null; remotePeerId = null;
+        connState = "waiting"; connError = "";
+      } else if (connState === "connected"){
+        connState = "closed";
+        connError = (room && room.finished && opponent && opponent.result) ? ""
+          : "Đối thủ đã rời phòng hoặc mất kết nối. Giờ của bạn vẫn tính bình thường — học xong so nhau bằng mã kết quả ở bảng xếp hạng nếu cần.";
+      }
+      renderOpponent(Date.now());
+    });
+    conn.on("error", function(){
+      if (gen !== peerGeneration || dataConn !== conn) return;
+      if (connState !== "connected"){
+        connState = "error";
+        connError = "Kết nối trực tiếp bị lỗi. Bấm Kết nối lại, hoặc học bằng mã phòng và so mã kết quả như cũ.";
+        renderOpponent(Date.now());
+      }
+    });
+  }
+
+  function handlePeerError(err){
+    var type = err && err.type ? err.type : "";
+    if (type === "peer-unavailable"){
+      connState = "error";
+      connError = "Không thấy chủ phòng trực tuyến (mã đúng nhưng chủ phòng chưa mở phòng, đã đóng trang, hoặc mất mạng). Nhờ chủ phòng mở lại phòng rồi bấm Kết nối lại — hoặc học bằng mã phòng và so mã kết quả như cũ.";
+    } else if (type === "unavailable-id"){
+      connState = "error";
+      connError = "Mã phòng này đang được một máy/tab khác giữ kết nối trực tiếp. Đóng tab phòng cũ rồi bấm Kết nối lại, hoặc tạo phòng mới. Luồng mã kết quả vẫn dùng được.";
+    } else if (type === "browser-incompatible"){
+      connState = "error";
+      connError = "Trình duyệt này không hỗ trợ kết nối trực tiếp WebRTC. Vẫn học và so kết quả bằng mã như cũ.";
+    } else if (type === "network" || type === "server-error" || type === "socket-error" || type === "socket-closed"){
+      if (connState === "connected") return; // data channel có thể vẫn sống
+      connState = "error";
+      connError = "Mất kết nối tới máy chủ ghép nối. Kiểm tra mạng rồi bấm Kết nối lại — hoặc học bằng mã phòng và so mã kết quả như cũ.";
+    } else {
+      if (connState === "connected") return;
+      connState = "error";
+      connError = "Kết nối trực tiếp gặp lỗi. Bấm Kết nối lại, hoặc học bằng mã phòng và so mã kết quả như cũ.";
+    }
+    renderOpponent(Date.now());
+  }
+
+  function handlePeerData(data){
+    if (!data || typeof data !== "object" || !room) return;
+    if (data.type === "room-full"){
+      connState = "error";
+      connError = "Phòng đã có đủ 2 người đang đấu trực tiếp. Bạn vẫn học được bằng mã phòng này và so kết quả bằng mã kết quả.";
+      if (dataConn){ try{ dataConn.close(); }catch(e){} dataConn = null; }
+      renderOpponent(Date.now());
+      return;
+    }
+    if (data.type === "reaction"){
+      var text = String(data.text || "").slice(0, 80);
+      if (text){
+        showToast(opponent ? opponent.name : "Đối thủ", text);
+        beep(1046, 110); buzz(60);
+      }
+      return;
+    }
+    if (data.type === "bye"){
+      if (opponent) opponent.status = "offline";
+      clearRemoteVideo();
+      renderOpponent(Date.now());
+      return;
+    }
+    if (data.type === "state" || data.type === "hello" || data.type === "result"){
+      if (!opponent) opponent = { name:"Đối thủ", subject:room.subject, status:"waiting",
+                                   studiedSec:0, receivedAt:Date.now(), finished:false, result:null, camOn:false };
+      if (typeof data.name === "string" && data.name) opponent.name = data.name.slice(0,24);
+      if (typeof data.subject === "string" && data.subject) opponent.subject = data.subject.slice(0,30);
+      if (OPP_STATUS[data.status]) opponent.status = data.status;
+      var sec = Math.floor(Number(data.studiedSec));
+      if (isFinite(sec) && sec >= 0) opponent.studiedSec = Math.min(sec, 86400);
+      opponent.receivedAt = Date.now();
+      if (typeof data.camOn === "boolean"){
+        opponent.camOn = data.camOn;
+        if (!data.camOn) clearRemoteVideo();
+      }
+      if (data.finished || data.type === "result"){
+        opponent.finished = true;
+        opponent.status = "finished";
+        var rStatus = Math.floor(Number(data.resultStatus));
+        if (!(rStatus >= 0 && rStatus <= 3)) rStatus = room.durationMin > 0 ? 0 : 3;
+        opponent.result = { studiedSec:opponent.studiedSec, status:rStatus };
+        addToLeaderboard({
+          name:opponent.name, studiedSec:opponent.studiedSec,
+          durationMin:room.durationMin, status:rStatus,
+          startSec:Math.floor(room.startAt/1000), you:false
+        });
+        checkVerdict();
+      }
+      renderOpponent(Date.now());
+    }
+  }
+
+  function checkVerdict(){
+    var box = $("duelVerdict");
+    if (!room || room.spectator || !room.finished || !opponent || !opponent.result){
+      box.hidden = true;
+      return;
+    }
+    var mine = room.finalStudiedSec == null ? myStudiedSec() : room.finalStudiedSec;
+    var theirs = opponent.result.studiedSec;
+    var diff = mine - theirs;
+    box.className = "verdict" + (diff > 0 ? "" : diff < 0 ? " lose" : " draw");
+    box.innerHTML =
+      '<span class="v-big">' + (diff > 0 ? "THẮNG!" : diff < 0 ? "THUA" : "HÒA!") + '</span>' +
+      '<span class="v-sub">Bạn ' + fmtClock(mine) + ' · ' + escapeHtml(opponent.name) + ' ' + fmtClock(theirs) +
+      (diff !== 0 ? ' — chênh ' + fmtClock(Math.abs(diff)) : ' — ngang nhau từng giây') +
+      '. Kết quả đã tự vào bảng xếp hạng, không cần dán mã.</span>';
+    box.hidden = false;
+    if (!room.verdictSynced){
+      room.verdictSynced = true;
+      updateSessionResult(room.sbSessionId, diff > 0 ? "win" : diff < 0 ? "lose" : "draw");
+      loadGlobalLeaderboard();
+    }
+    if (!verdictAnnounced){
+      verdictAnnounced = true;
+      if (diff > 0){ beep(784,160); beep(1046,160,170); beep(1568,320,340); buzz([120,60,200]); }
+      else if (diff < 0){ beep(392,260); beep(330,340,260); buzz(250); }
+      else { beep(880,200); buzz(120); }
+    }
+  }
+
+  function renderOpponent(now){
+    if (!room || room.isSolo || !room.code){ $("oppPanel").hidden = true; return; }
+    $("oppPanel").hidden = false;
+    var pill = $("connPill"), pillText = $("connPillText");
+    var pillMap = {
+      waiting:["busy","Đang chờ đối thủ"],
+      connecting:["busy","Đang kết nối…"],
+      connected:["on","Đã kết nối trực tiếp"],
+      closed:["err","Mất kết nối"],
+      error:["err","Chưa kết nối được"],
+      off:["","Chưa kết nối"]
+    };
+    var pm = pillMap[connState] || pillMap.off;
+    pill.className = "conn-pill" + (pm[0] ? " " + pm[0] : "");
+    pillText.textContent = pm[1];
+
+    var errText = [camError, (connState === "error" || connState === "closed") ? connError : ""]
+      .filter(Boolean).join(" ");
+    var errEl = $("oppError");
+    errEl.textContent = errText;
+    errEl.hidden = !errText;
+    var doneDuel = room.finished && opponent && opponent.result;
+    $("oppRetryRow").hidden = doneDuel || !(connState === "error" || connState === "closed");
+
+    var mine = myStudiedSec(now);
+    var note = "";
+    if (connState === "waiting"){
+      note = "Đang chờ đối thủ vào bằng <b>mã phòng</b> ở dưới. Đối thủ dán mã vào là hai máy nối trực tiếp, thấy nhau học theo thời gian thật.";
+    } else if (connState === "connecting"){
+      note = "Đang nối trực tiếp tới chủ phòng <b>" + escapeHtml(room.host) + "</b>…";
+    } else if (connState === "connected" && opponent && opponent.result && !room.finished){
+      var target = opponent.result.studiedSec - mine;
+      note = target >= 0
+        ? "Đối thủ đã chốt giờ ở <b>" + fmtClock(opponent.result.studiedSec) + "</b>. Học thêm <b>" + fmtClock(target + 1) + "</b> nữa là bạn vượt lên thắng."
+        : "Bạn đã học hơn đối thủ <b>" + fmtClock(-target) + "</b>. Chốt giờ là thắng trận này.";
+    } else if (connState === "connected"){
+      note = "Đã nối trực tiếp — đồng hồ hai bên chạy song song. Thả reaction, nhắn lời thách, hoặc bật cam để nhìn nhau học.";
+    } else if (connState === "error" || connState === "closed"){
+      note = "Không sao: vẫn học tiếp bằng mã phòng này, học xong hai bên gửi <b>mã kết quả</b> dán vào bảng xếp hạng để so giờ như cũ.";
+    }
+    $("oppNote").innerHTML = note;
+
+    var showDuel = !!opponent && connState !== "error";
+    $("duelBox").hidden = !showDuel;
+    if (showDuel){
+      $("duelMyName").textContent = room.playerName;
+      $("duelMySubject").textContent = room.subject;
+      $("duelMyClock").textContent = fmtClock(mine);
+      var ms = myStatus();
+      var myChip = $("duelMyStatus");
+      myChip.textContent = OPP_STATUS[ms];
+      myChip.className = "status-chip " + ms;
+
+      var theirs = opponentStudiedSec(now);
+      $("duelOppName").textContent = opponent.name;
+      $("duelOppSubject").textContent = opponent.subject || room.subject;
+      $("duelOppClock").textContent = fmtClock(theirs);
+      var oppChip = $("duelOppStatus");
+      oppChip.textContent = OPP_STATUS[opponent.status] || "Đang chờ";
+      oppChip.className = "status-chip " + opponent.status;
+
+      var diff = mine - theirs;
+      $("duelMe").classList.toggle("leading", diff > 0);
+      $("duelOpp").classList.toggle("leading", diff < 0);
+      $("duelDiff").innerHTML = diff === 0 ? "ngang nhau"
+        : "<b>+" + fmtClock(Math.abs(diff)) + "</b>" + (diff > 0 ? "bạn đang dẫn" : "đối thủ đang dẫn");
+      $("remoteCamLabel").textContent = opponent.name;
+      if (!opponent.camOn && $("remoteVideo").hidden)
+        $("remoteCamPlaceholderText").textContent = opponent.name + " chưa bật cam";
+    }
+    $("localCamLabel").textContent = room.playerName + " (bạn)";
+
+    var canInteract = connState === "connected";
+    var btns = $("reactionRow").querySelectorAll(".reaction-btn");
+    for (var i=0;i<btns.length;i++) btns[i].disabled = !canInteract;
+    $("msgInput").disabled = !canInteract;
+    $("msgSendBtn").disabled = !canInteract;
+    $("msgInput").placeholder = canInteract
+      ? "Nhắn lời thách ngắn cho đối thủ…"
+      : "Kết nối trực tiếp xong mới nhắn được";
+  }
+
+  function clearRemoteVideo(){
+    var v = $("remoteVideo");
+    if (v.srcObject) v.srcObject = null;
+    v.hidden = true;
+    $("remoteCamPlaceholder").hidden = false;
+  }
+  function startOutgoingCall(){
+    if (!peer || peer.destroyed || !remotePeerId || !localStream) return;
+    if (outgoingCall){ try{ outgoingCall.close(); }catch(e){} outgoingCall = null; }
+    try{
+      outgoingCall = peer.call(remotePeerId, localStream);
+    }catch(e){
+      showToast("Hệ thống", "Không truyền được cam sang đối thủ, nhưng trận vẫn tiếp tục bình thường.");
+      return;
+    }
+    if (!outgoingCall) return;
+    var call = outgoingCall;
+    call.on("error", function(){
+      if (outgoingCall === call) outgoingCall = null;
+      showToast("Hệ thống", "Cam bị ngắt kết nối, trận vẫn tiếp tục bình thường.");
+    });
+    call.on("close", function(){ if (outgoingCall === call) outgoingCall = null; });
+  }
+  function stopCam(sendNotice){
+    camOn = false;
+    if (localStream){
+      localStream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} });
+      localStream = null;
+    }
+    if (outgoingCall){ try{ outgoingCall.close(); }catch(e){} outgoingCall = null; }
+    var v = $("localVideo");
+    v.srcObject = null; v.hidden = true;
+    $("localCamPlaceholder").hidden = false;
+    $("camToggleText").textContent = "Bật cam của tôi";
+    $("camToggleBtn").setAttribute("aria-pressed", "false");
+    if (sendNotice) sendData({ type:"state", name:room ? room.playerName : "", subject:room ? room.subject : "",
+      status:myStatus(), studiedSec:myStudiedSec(), finished:!!(room && room.finished),
+      resultStatus:(room && room.resultStatus != null ? room.resultStatus : null), camOn:false });
+  }
+  $("camToggleBtn").addEventListener("click", function(){
+    if (camOn){ stopCam(true); showToast("Hệ thống", "Đã tắt cam của bạn."); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      camError = "Trình duyệt/thiết bị này không mở được cam trong trang. Không sao — vẫn đấu trực tiếp bằng đồng hồ và reaction.";
+      renderOpponent(Date.now());
+      return;
+    }
+    camError = "";
+    $("camToggleText").textContent = "Đang xin quyền cam…";
+    navigator.mediaDevices.getUserMedia({
+      video:{ width:{ ideal:640 }, height:{ ideal:400 }, facingMode:"user" },
+      audio:false
+    }).then(function(stream){
+      localStream = stream; camOn = true;
+      var v = $("localVideo");
+      v.srcObject = stream; v.hidden = false;
+      $("localCamPlaceholder").hidden = true;
+      var p = v.play(); if (p && p.catch) p.catch(function(){});
+      $("camToggleText").textContent = "Tắt cam của tôi";
+      $("camToggleBtn").setAttribute("aria-pressed", "true");
+      sendState(true);
+      if (connState === "connected") startOutgoingCall();
+      else showToast("Hệ thống", "Cam đã bật. Đối thủ kết nối vào là thấy bạn ngay.");
+      renderOpponent(Date.now());
+    }).catch(function(err){
+      $("camToggleText").textContent = "Bật cam của tôi";
+      camError = err && err.name === "NotAllowedError"
+        ? "Bạn đã từ chối quyền cam nên đối thủ không thấy bạn — vẫn đấu bình thường. Muốn bật lại thì bấm “Bật cam của tôi” và cho phép."
+        : err && err.name === "NotFoundError"
+        ? "Không tìm thấy camera trên thiết bị này. Vẫn đấu trực tiếp bằng đồng hồ và reaction."
+        : "Không mở được cam lúc này. Vẫn đấu trực tiếp bằng đồng hồ và reaction.";
+      renderOpponent(Date.now());
+    });
+  });
+
+  function sendReaction(text){
+    if (connState !== "connected"){
+      showToast("Hệ thống", "Chưa kết nối trực tiếp với đối thủ nên chưa gửi được.");
+      return false;
+    }
+    var now = Date.now();
+    if (now - lastReactionSentAt < 700) return false;
+    lastReactionSentAt = now;
+    if (sendData({ type:"reaction", text:text })){
+      showToast("Bạn", text);
+      beep(880, 90);
+      return true;
+    }
+    return false;
+  }
+  $("reactionRow").addEventListener("click", function(e){
+    var btn = e.target.closest(".reaction-btn");
+    if (btn && !btn.disabled) sendReaction(btn.getAttribute("data-reaction"));
+  });
+  $("msgForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var text = $("msgInput").value.trim().slice(0, 80);
+    if (!text) return;
+    if (sendReaction(text)) $("msgInput").value = "";
+  });
+  $("oppRetryBtn").addEventListener("click", function(){
+    if (!room) return;
+    camError = "";
+    setupPeerForRoom();
+    if (camOn && connState === "connected") startOutgoingCall();
+  });
+
+  function teardownPeer(stopCamToo){
+    peerGeneration++;
+    if (connTimeout){ clearTimeout(connTimeout); connTimeout = null; }
+    if (dataConn){ try{ dataConn.close(); }catch(e){} dataConn = null; }
+    if (outgoingCall){ try{ outgoingCall.close(); }catch(e){} outgoingCall = null; }
+    if (incomingCall){ try{ incomingCall.close(); }catch(e){} incomingCall = null; }
+    if (peer){ try{ peer.destroy(); }catch(e){} peer = null; }
+    clearRemoteVideo();
+    if (stopCamToo) stopCam(false);
+    connState = "off";
+  }
+
+  /* ================= Lobby UI ================= */
+  var createForm = $("createForm"), joinForm = $("joinForm");
+  var formError = $("formError");
+  function showError(msg){
+    formError.textContent = msg;
+    formError.classList.toggle("show", !!msg);
+  }
+  function selectTab(which){
+    $("tabCreate").setAttribute("aria-selected", which === "create" ? "true" : "false");
+    $("tabJoin").setAttribute("aria-selected", which === "join" ? "true" : "false");
+    createForm.hidden = which !== "create";
+    joinForm.hidden = which !== "join";
+    showError("");
+  }
+  $("tabCreate").addEventListener("click", function(){ selectTab("create"); });
+  $("tabJoin").addEventListener("click", function(){ selectTab("join"); });
+
+  // Đồng bộ tên giữa hai form
+  $("hostName").addEventListener("input", function(){ $("joinName").value = this.value; });
+  $("joinName").addEventListener("input", function(){ $("hostName").value = this.value; });
+
+  $("subject").addEventListener("change", function(){
+    $("subjectCustom").hidden = this.value !== "__custom";
+    if (!this.hidden && this.value === "__custom") $("subjectCustom").focus();
+  });
+
+  var mode = "challenge";
+  function setMode(m){
+    mode = m;
+    $("modeChallenge").setAttribute("aria-pressed", m === "challenge" ? "true" : "false");
+    $("modeFree").setAttribute("aria-pressed", m === "free" ? "true" : "false");
+    $("durationField").hidden = m === "free";
+    updateRankPreview();
+  }
+  $("modeChallenge").addEventListener("click", function(){ setMode("challenge"); });
+  $("modeFree").addEventListener("click", function(){ setMode("free"); });
+
+  function chipGroup(containerId, attr, onPick){
+    var box = $(containerId);
+    box.addEventListener("click", function(e){
+      var btn = e.target.closest(".chip");
+      if (!btn) return;
+      var chips = box.querySelectorAll(".chip");
+      for (var i=0;i<chips.length;i++) chips[i].setAttribute("aria-pressed","false");
+      btn.setAttribute("aria-pressed","true");
+      onPick(btn.getAttribute(attr));
+    });
+  }
+  var pickedDuration = "60", pickedDelay = "2";
+  chipGroup("durationChips","data-min",function(v){
+    pickedDuration = v;
+    $("durationCustom").hidden = v !== "custom";
+    if (v === "custom") $("durationCustom").focus();
+    updateRankPreview();
+  });
+  $("durationCustom").addEventListener("input", updateRankPreview);
+
+  function updateRankPreview(){
+    var letter = $("rpLetter"), title = $("rpTitle"), desc = $("rpDesc"), xp = $("rpXp");
+    if (!letter) return;
+    if (mode === "free"){
+      letter.textContent = "?"; letter.setAttribute("data-rank", "?");
+      title.textContent = "Nhiệm vụ tự do — hạng chưa xác định";
+      desc.textContent = "Không giới hạn giờ: học càng lâu hạng càng cao, dừng lúc nào chốt giờ lúc đó.";
+      xp.textContent = "10/phút";
+      return;
+    }
+    var min = pickedDuration === "custom"
+      ? parseInt($("durationCustom").value, 10)
+      : parseInt(pickedDuration, 10);
+    if (!min || min < 1 || min > 240){
+      letter.textContent = "?"; letter.setAttribute("data-rank", "?");
+      title.textContent = "Nhiệm vụ tùy chỉnh";
+      desc.textContent = "Nhập số phút từ 1 đến 240 để Hệ thống xác định hạng nhiệm vụ.";
+      xp.textContent = "—";
+      return;
+    }
+    var q = questRank(min);
+    letter.textContent = q.rank; letter.setAttribute("data-rank", q.rank);
+    title.textContent = q.name + " · " + min + " phút";
+    desc.textContent = "Học đủ " + min + " phút để hoàn thành nhiệm vụ và nhận trọn XP thưởng.";
+    xp.textContent = String(min * 10);
+  }
+  chipGroup("delayChips","data-delay",function(v){ pickedDelay = v; });
+
+  var antiIdle = true;
+  $("antiIdleToggle").addEventListener("click", function(){
+    antiIdle = !antiIdle;
+    this.setAttribute("aria-pressed", antiIdle ? "true" : "false");
+    this.setAttribute("aria-label", antiIdle ? "Tắt chống treo máy" : "Bật chống treo máy");
+  });
+
+  function readCreateConfig(){
+    var name = $("hostName").value.trim();
+    if (!name) return { error:"Nhập tên của bạn trước đã — tên này hiện trên bảng xếp hạng." };
+    var subject = $("subject").value;
+    if (subject === "__custom"){
+      subject = $("subjectCustom").value.trim();
+      if (!subject) return { error:"Nhập tên môn học, hoặc chọn một môn có sẵn." };
+    }
+    var durationMin = 0;
+    if (mode === "challenge"){
+      if (pickedDuration === "custom"){
+        durationMin = parseInt($("durationCustom").value, 10);
+        if (!durationMin || durationMin < 1 || durationMin > 240)
+          return { error:"Thời lượng tùy chỉnh phải từ 1 đến 240 phút." };
+      } else durationMin = parseInt(pickedDuration, 10);
+    }
+    return { name:name, subject:subject, durationMin:durationMin };
+  }
+
+  createForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var cfg = readCreateConfig();
+    if (cfg.error){ showError(cfg.error); return; }
+    showError("");
+    var delayMin = parseInt(pickedDelay, 10);
+    var startAt = Date.now() + (delayMin === 0 ? 3000 : delayMin*60000);
+    var roomCfg = {
+      startAt: startAt, durationMin: cfg.durationMin, subject: cfg.subject,
+      host: cfg.name, antiIdle: antiIdle
+    };
+    enterRoom(roomCfg, cfg.name, makeRoomCode(roomCfg), false, true);
+  });
+
+  $("quickSolo").addEventListener("click", function(){
+    var cfg = readCreateConfig();
+    if (cfg.error){ showError(cfg.error); return; }
+    showError("");
+    var roomCfg = {
+      startAt: Date.now() + 3000,
+      durationMin: mode === "challenge" ? cfg.durationMin : 0,
+      subject: cfg.subject, host: cfg.name, antiIdle: antiIdle
+    };
+    enterRoom(roomCfg, cfg.name, null, true, false);
+  });
+
+  joinForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = $("joinName").value.trim();
+    if (!name){ showError("Nhập tên của bạn trước đã — tên này hiện trên bảng xếp hạng."); return; }
+    var parsed = parseRoomCode($("roomCodeInput").value);
+    if (!parsed){
+      showError("Mã phòng không đúng. Kiểm tra lại mã bạn bè gửi — dán nguyên mã, đừng thiếu ký tự nào.");
+      return;
+    }
+    showError("");
+    enterRoom(parsed, name, groupCode("PHONG", normalizeCode($("roomCodeInput").value, "PHONG")), false, false);
+  });
+
+  /* ================= Vào / rời phòng ================= */
+  function enterRoom(cfg, playerName, code, isSolo, isHost){
+    var now = Date.now();
+    room = {
+      startAt: cfg.startAt,
+      durationMin: cfg.durationMin,
+      subject: cfg.subject,
+      host: cfg.host,
+      antiIdle: cfg.antiIdle,
+      playerName: playerName,
+      code: code,
+      isSolo: !!isSolo,
+      isHost: !!isHost,
+      profileRecorded: false,
+      resultStatus: null,
+      finalStudiedSec: null,
+      accumulatedMs: 0,
+      segmentStart: null,
+      paused: false,
+      finished: false,
+      spectator: false,
+      startedBeeped: false,
+      checkinAtMs: null,      // mốc giờ học cần xác nhận
+      checkinDeadline: null,  // hạn bấm xác nhận (ms thực)
+      nextCheckinMs: 15*60000,
+      joinedLate: now > cfg.startAt + 5000
+    };
+    // Bảng xếp hạng của trận khác thì làm mới
+    var key = Math.floor(cfg.startAt/1000) + "-" + cfg.durationMin;
+    if (lbKey !== key){ leaderboard = []; lbKey = key; renderLeaderboard(); }
+    setLbMsg("", "");
+
+    if (cfg.durationMin > 0 && now >= roomEndAt(room)){
+      room.spectator = true;
+      room.finished = true;
+    } else if (now >= cfg.startAt){
+      room.segmentStart = now;
+      room.startedBeeped = true;
+    }
+
+    $("lobbyCard").hidden = true;
+    $("arena").hidden = false;
+    $("resultBox").hidden = true;
+    $("checkinBox").hidden = true;
+    $("roomTicket").hidden = !code;
+    if (code){
+      $("roomCodeText").textContent = code;
+      $("roomTicketNote").textContent = room.spectator
+        ? "Trận này đã kết thúc. Gửi mã kết quả của bạn bè vào bảng xếp hạng bên cạnh để xem ai thắng."
+        : "Bạn bè mở link trang này, chọn “Vào phòng” và dán mã trên — vào là hai máy kết nối trực tiếp. Trận bắt đầu lúc " + fmtTimeOfDay(cfg.startAt) + ".";
+    }
+    $("arenaMeta").innerHTML =
+      "<b>" + escapeHtml(cfg.subject) + "</b> · Chủ phòng <b>" + escapeHtml(cfg.host) + "</b>" +
+      (cfg.durationMin > 0 ? " · " + cfg.durationMin + " phút" : " · Tự do") +
+      (cfg.antiIdle ? " · Chống treo máy" : "");
+    $("arena").scrollIntoView({ behavior:"smooth", block:"start" });
+    renderArena(now);
+    setupPeerForRoom();
+  }
+
+  function leaveRoom(){
+    sendData({ type:"bye" });
+    teardownPeer(true);
+    opponent = null;
+    $("oppPanel").hidden = true;
+    room = null;
+    $("arena").hidden = true;
+    $("lobbyCard").hidden = false;
+    $("lobbyCard").scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+  $("leaveBtn").addEventListener("click", leaveRoom);
+
+  $("copyRoomBtn").addEventListener("click", function(){
+    if (room && room.code) copyText(room.code, this);
+  });
+  $("copyInviteBtn").addEventListener("click", function(){
+    if (!room || !room.code) return;
+    var lines = [
+      "[SOLO LEVELING] Thách đấu solo giờ học",
+      "Môn: " + room.subject + (room.durationMin > 0 ? " · Nhiệm vụ " + room.durationMin + " phút (hạng " + questRank(room.durationMin).rank + ")" : " · Đọ giờ tự do"),
+      "Bắt đầu lúc: " + fmtTimeOfDay(room.startAt),
+      "Mã phòng: " + room.code,
+      "Mở link trang Solo Leveling, chọn \u201CVào phòng\u201D và dán mã này vào. Vào là thấy nhau học trực tiếp, bật cam nếu muốn. Ai học lâu hơn, người đó lên hạng!"
+    ];
+    copyText(lines.join("\n"), this);
+  });
+  $("copyResultBtn").addEventListener("click", function(){
+    copyText($("resultCode").textContent, this);
+  });
+
+  /* ================= Điều khiển trận ================= */
+  $("pauseBtn").addEventListener("click", function(){
+    if (!room || room.finished) return;
+    var now = Date.now();
+    if (room.paused){
+      if (now >= roomEndAt(room)) return;
+      room.paused = false;
+      room.segmentStart = now;
+    } else {
+      room.accumulatedMs = studiedMs(room, now);
+      room.segmentStart = null;
+      room.paused = true;
+      room.checkinAtMs = null;
+      room.checkinDeadline = null;
+      $("checkinBox").hidden = true;
+    }
+    renderArena(now);
+    sendState(true);
+    renderOpponent(now);
+  });
+
+  $("finishBtn").addEventListener("click", function(){
+    if (!room || room.finished) return;
+    finishSession(room.durationMin > 0 ? 0 : 3);
+  });
+
+  $("checkinBtn").addEventListener("click", function(){
+    if (!room) return;
+    room.checkinAtMs = null;
+    room.checkinDeadline = null;
+    room.nextCheckinMs += 15*60000;
+    $("checkinBox").hidden = true;
+    beep(880, 120);
+    renderArena(Date.now());
+    sendState(true);
+    renderOpponent(Date.now());
+  });
+
+  function finishSession(status){
+    var now = Date.now();
+    var studiedSec = Math.floor(studiedMs(room, now) / 1000);
+    if (room.durationMin > 0 && studiedSec >= room.durationMin*60 - 2) status = 1;
+    room.accumulatedMs = studiedSec * 1000;
+    room.segmentStart = null;
+    room.paused = false;
+    room.finished = true;
+    room.resultStatus = status;
+    room.finalStudiedSec = studiedSec;
+    room.checkinAtMs = null;
+    room.checkinDeadline = null;
+    $("checkinBox").hidden = true;
+
+    var code = makeResultCode({
+      startAt: room.startAt, durationMin: room.durationMin,
+      studiedSec: studiedSec, status: status, name: room.playerName
+    });
+    $("resultCode").textContent = code;
+    $("levelUpText").textContent =
+      "LEVEL UP · HẠNG " + hunterRank(studiedSec) + " · +" + Math.round(studiedSec / 6) + " XP";
+    $("resultTitle").textContent =
+      status === 1 ? "Nhiệm vụ hoàn thành, quá đỉnh!" :
+      status === 2 ? "Hết giờ — nhiệm vụ kết thúc!" :
+      status === 3 ? "Đã chốt giờ học!" : "Đã dừng trận";
+    $("resultSub").textContent =
+      "Bạn học được " + fmtDuration(studiedSec) + " môn " + room.subject +
+      (room.durationMin > 0 ? " trong trận " + room.durationMin + " phút." : ".") +
+      " Gửi mã kết quả vào nhóm, bạn bè dán vào bảng xếp hạng là so được ngay.";
+    $("resultBox").hidden = false;
+
+    // Cộng vào hồ sơ thợ săn (cấp / XP / chuỗi ngày / môn học)
+    var gainEl = $("resultProfileGain");
+    if (studiedSec >= 60 && !room.profileRecorded){
+      room.profileRecorded = true;
+      var autoImported = autoImportPastedProfile();
+      var gain = recordProfileSession(room.subject, studiedSec,
+        Math.round(studiedSec / 6), room.playerName);
+      gainEl.innerHTML = (autoImported ? "Đã khôi phục hồ sơ từ mã bạn dán rồi cộng trận này. " : "") +
+        "Hồ sơ thợ săn: <b>+" + fmtNum(Math.round(studiedSec / 6)) + " XP</b>" +
+        (gain.levelAfter > gain.levelBefore
+          ? " · <b>Lên cấp " + gain.levelAfter + "!</b>"
+          : " · Cấp " + gain.levelAfter) +
+        " · Chuỗi <b>" + gain.streak + " ngày</b> · Tổng " + fmtNum(gain.xp) + " XP." +
+        " Hồ sơ đang tự sao lưu lên máy chủ.";
+      gainEl.hidden = false;
+      var syncRoom = room;
+      syncSessionToSupabase({
+        subject: room.subject, studiedSec: studiedSec,
+        xpGain: Math.round(studiedSec / 6), roomCode: room.code,
+        opponentName: opponent ? opponent.name : null,
+        result: room.isSolo ? "solo" : null,
+        startedAt: room.startAt, endedAt: now
+      }).then(function(sessionId){
+        if (sessionId) syncRoom.sbSessionId = sessionId;
+        // Đối thủ đã chốt trước thì cập nhật luôn thắng/thua.
+        if (opponent && opponent.result && !room.isSolo){
+          var diff0 = studiedSec - opponent.result.studiedSec;
+          updateSessionResult(sessionId, diff0 > 0 ? "win" : diff0 < 0 ? "lose" : "draw");
+        }
+      });
+    } else if (studiedSec < 60){
+      gainEl.textContent = "Trận dưới 1 phút nên chưa cộng vào hồ sơ thợ săn.";
+      gainEl.hidden = false;
+    } else {
+      gainEl.hidden = true;
+    }
+
+    addToLeaderboard({
+      name: room.playerName, studiedSec: studiedSec,
+      durationMin: room.durationMin, status: status,
+      startSec: Math.floor(room.startAt/1000), you: true
+    });
+    beep(660, 160); beep(880, 160, 180); beep(1320, 260, 360);
+    buzz([120, 60, 120]);
+    renderArena(now);
+    sendData({ type:"result", name:room.playerName, subject:room.subject,
+      status:"finished", studiedSec:studiedSec, finished:true,
+      resultStatus:status, camOn:camOn });
+    sendState(true);
+    checkVerdict();
+    renderOpponent(now);
+  }
+
+  /* ================= Vòng lặp đồng hồ ================= */
+  function tick(){
+    if (!room) return;
+    var now = Date.now();
+
+    // Tới giờ bắt đầu
+    if (!room.finished && room.segmentStart === null && !room.paused && now >= room.startAt && now < roomEndAt(room)){
+      room.segmentStart = room.startAt;
+      if (!room.startedBeeped){
+        room.startedBeeped = true;
+        beep(880, 200); beep(1320, 300, 220);
+        buzz(200);
+      }
+    }
+    // Hết giờ phòng
+    if (!room.finished && !room.spectator && room.durationMin > 0 && now >= roomEndAt(room) && now >= room.startAt){
+      finishSession(2);
+      return;
+    }
+    // Chống treo máy
+    if (!room.finished && room.antiIdle && room.segmentStart !== null){
+      var studied = studiedMs(room, now);
+      if (room.checkinAtMs === null && studied >= room.nextCheckinMs){
+        room.checkinAtMs = room.nextCheckinMs;
+        room.checkinDeadline = now + 120000;
+        $("checkinBox").hidden = false;
+        beep(1046, 180); beep(1046, 180, 240);
+        buzz([100, 80, 100]);
+      } else if (room.checkinAtMs !== null && now > room.checkinDeadline){
+        // Không xác nhận: dừng giờ, chỉ tính tới mốc kiểm tra
+        room.accumulatedMs = room.checkinAtMs;
+        room.segmentStart = null;
+        room.paused = true;
+        room.nextCheckinMs = room.checkinAtMs + 15*60000;
+        room.checkinAtMs = null;
+        room.checkinDeadline = null;
+        $("checkinBox").hidden = true;
+        beep(440, 300);
+        buzz(300);
+      }
+    }
+    renderArena(now);
+    sendState(false);
+    renderOpponent(now);
+  }
+  setInterval(tick, 250);
+  document.addEventListener("visibilitychange", function(){
+    sendState(true);
+    if (!document.hidden) tick();
+    else if (room) renderOpponent(Date.now());
+  });
+
+  function renderArena(now){
+    if (!room) return;
+    var badge = $("stateBadge"), badgeText = $("stateBadgeText");
+    var label = $("timerLabel"), timer = $("timerText"), sub = $("timerSub");
+    var bar = $("progressBar"), pLeft = $("progressLeft"), pRight = $("progressRight");
+    var pauseBtn = $("pauseBtn"), finishBtn = $("finishBtn");
+    var studiedSec = Math.floor(studiedMs(room, now) / 1000);
+    timer.classList.toggle("paused", room.paused && !room.finished);
+
+    if (room.spectator){
+      badge.className = "badge done"; badgeText.textContent = "Trận đã kết thúc";
+      label.textContent = "Trận " + room.durationMin + " phút của " + room.host;
+      timer.textContent = fmtClock(room.durationMin*60);
+      sub.innerHTML = "Bắt đầu lúc <b>" + fmtTimeOfDay(room.startAt) + "</b> · Đã hết giờ, xem bảng xếp hạng để biết ai thắng.";
+      bar.style.width = "100%";
+      pLeft.textContent = "0:00"; pRight.textContent = fmtClock(room.durationMin*60);
+      pauseBtn.hidden = true; finishBtn.hidden = true;
+      return;
+    }
+
+    if (room.finished){
+      badge.className = "badge done"; badgeText.textContent = "Nhiệm vụ kết thúc";
+      label.textContent = "Tổng giờ học của bạn";
+      timer.textContent = fmtClock(studiedSec);
+      sub.innerHTML = "<b>" + escapeHtml(room.playerName) + "</b> · " + escapeHtml(room.subject) +
+        (room.durationMin > 0 ? " · Trận " + room.durationMin + " phút" : " · Đọ giờ tự do");
+      bar.style.width = (room.durationMin > 0
+        ? Math.min(100, studiedSec/(room.durationMin*60)*100)
+        : (studiedSec % 3600)/36) + "%";
+      pLeft.textContent = fmtClock(studiedSec);
+      pRight.textContent = room.durationMin > 0 ? fmtClock(room.durationMin*60) : "mốc 60 phút";
+      pauseBtn.hidden = true; finishBtn.hidden = true;
+      return;
+    }
+
+    if (now < room.startAt){
+      var waitSec = Math.ceil((room.startAt - now)/1000);
+      badge.className = "badge wait"; badgeText.textContent = "Đang chờ cổng mở";
+      label.textContent = "Cổng mở sau";
+      timer.textContent = fmtClock(waitSec);
+      sub.innerHTML = "Bắt đầu lúc <b>" + fmtTimeOfDay(room.startAt) + "</b>" +
+        (room.durationMin > 0 ? " · Kết thúc lúc <b>" + fmtTimeOfDay(roomEndAt(room)) + "</b>" : " · Đọ giờ tự do, ai dừng trước chốt giờ người đó") +
+        "<br/>Giữ màn hình này mở, tới giờ đồng hồ tự chạy.";
+      bar.style.width = "0%";
+      pLeft.textContent = "0:00";
+      pRight.textContent = room.durationMin > 0 ? fmtClock(room.durationMin*60) : "tự do";
+      pauseBtn.hidden = true; finishBtn.hidden = true;
+      return;
+    }
+
+    // Đang trong trận
+    pauseBtn.hidden = false; finishBtn.hidden = false;
+    $("pauseBtnText").textContent = room.paused ? "Học tiếp" : "Tạm dừng";
+    if (room.paused){
+      badge.className = "badge wait"; badgeText.textContent = "Đang tạm dừng";
+    } else {
+      badge.className = "badge live"; badgeText.textContent = "Đang trong trận";
+    }
+
+    if (room.durationMin > 0){
+      var remainSec = Math.max(0, Math.ceil((roomEndAt(room) - now)/1000));
+      label.textContent = room.paused ? "Đang nghỉ — đồng hồ phòng vẫn chạy" : "Thời gian còn lại của nhiệm vụ";
+      timer.textContent = fmtClock(remainSec);
+      sub.innerHTML = "Bạn đã học <b>" + fmtClock(studiedSec) + "</b>" +
+        (room.joinedLate ? " · Vào muộn, giờ tính từ lúc bạn vào" : "") +
+        "<br/>Kết thúc lúc <b>" + fmtTimeOfDay(roomEndAt(room)) + "</b>";
+      var elapsedSec = room.durationMin*60 - remainSec;
+      bar.style.width = Math.min(100, elapsedSec/(room.durationMin*60)*100) + "%";
+      pLeft.textContent = fmtClock(elapsedSec);
+      pRight.textContent = fmtClock(room.durationMin*60);
+    } else {
+      label.textContent = room.paused ? "Đang nghỉ" : "Giờ học của bạn";
+      timer.textContent = fmtClock(studiedSec);
+      var roomElapsed = Math.floor((now - room.startAt)/1000);
+      sub.innerHTML = "Trận đã chạy <b>" + fmtClock(roomElapsed) + "</b> từ " + fmtTimeOfDay(room.startAt) +
+        (room.joinedLate ? " · Vào muộn, giờ tính từ lúc bạn vào" : "") +
+        "<br/>Dừng lúc nào, chốt giờ lúc đó.";
+      bar.style.width = ((studiedSec % 3600)/36) + "%";
+      pLeft.textContent = fmtClock(studiedSec);
+      pRight.textContent = "mốc 60 phút";
+    }
+
+    if (room.checkinDeadline !== null){
+      var left = Math.max(0, Math.ceil((room.checkinDeadline - now)/1000));
+      $("checkinText").textContent =
+        "Bạn đã học " + fmtClock(Math.floor(room.checkinAtMs/1000)) +
+        ". Bấm xác nhận trong " + fmtClock(left) + ", không thì giờ học tự dừng ở mốc này.";
+    }
+  }
+
+  /* ================= Bảng xếp hạng ================= */
+  function setLbMsg(text, kind){
+    var el = $("lbMsg");
+    el.textContent = text;
+    el.className = "msg" + (text ? " show " + kind : "");
+  }
+  function addToLeaderboard(entry){
+    var key = entry.startSec + "-" + entry.durationMin;
+    if (lbKey === null) lbKey = key;
+    if (lbKey !== key) return "wrong-room";
+    for (var i=0;i<leaderboard.length;i++){
+      var e = leaderboard[i];
+      if (e.name.toLowerCase() === entry.name.toLowerCase() && e.studiedSec === entry.studiedSec)
+        return "duplicate";
+    }
+    leaderboard.push(entry);
+    renderLeaderboard();
+    return "added";
+  }
+  function renderLeaderboard(){
+    var list = $("lbList"), empty = $("lbEmpty");
+    if (!leaderboard.length){
+      list.hidden = true; empty.hidden = false; list.innerHTML = "";
+      return;
+    }
+    empty.hidden = true; list.hidden = false;
+    var sorted = leaderboard.slice().sort(function(a,b){ return b.studiedSec - a.studiedSec; });
+    var max = Math.max(1, sorted[0].studiedSec);
+    var crown = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18l-1.5-9L14 13l-2-6-2 6-5.5-4L3 18zm0 2h18v2H3v-2z"/></svg>';
+    list.innerHTML = sorted.map(function(e, i){
+      var cls = i === 0 ? "first" : i === 1 ? "second" : "";
+      var diff = i === 0
+        ? (sorted.length > 1 ? "Dẫn đầu +" + fmtClock(e.studiedSec - sorted[1].studiedSec) : "Đang dẫn đầu")
+        : "Kém top " + fmtClock(sorted[0].studiedSec - e.studiedSec);
+      return '<li class="lb-row ' + cls + '">' +
+        '<span class="rank">' + (i+1) + '</span>' +
+        '<span><span class="lb-name">' + (i === 0 ? crown : "") + escapeHtml(e.name) +
+          (e.you ? '<span class="you">Bạn</span>' : "") +
+          '<span class="hunter-rank" data-rank="' + hunterRank(e.studiedSec) + '">Hạng ' + hunterRank(e.studiedSec) + '</span></span>' +
+          '<span class="lb-bar"><div style="width:' + Math.max(3, e.studiedSec/max*100) + '%"></div></span>' +
+          '<span class="lb-detail">' + STATUS_TEXT[e.status] + ' · ' + diff + '</span></span>' +
+        '<span class="lb-time">' + fmtClock(e.studiedSec) + '<small>' + fmtDuration(e.studiedSec) + '</small></span>' +
+      '</li>';
+    }).join("");
+  }
+
+  $("addResultsBtn").addEventListener("click", function(){
+    var raw = $("resultPaste").value.trim();
+    if (!raw){ setLbMsg("Dán ít nhất một mã kết quả (KQ-...) vào ô trên đã.", "err"); return; }
+    var tokens = raw.split(/[\s,;]+/).filter(Boolean);
+    var added = 0, dup = 0, wrongRoom = 0, invalid = 0;
+    tokens.forEach(function(tok){
+      var parsed = parseResultCode(tok);
+      if (!parsed){ invalid++; return; }
+      var res = addToLeaderboard({
+        name: parsed.name, studiedSec: parsed.studiedSec,
+        durationMin: parsed.durationMin, status: parsed.status,
+        startSec: parsed.startSec, you: false
+      });
+      if (res === "added") added++;
+      else if (res === "duplicate") dup++;
+      else wrongRoom++;
+    });
+    var parts = [];
+    if (added) parts.push("Đã thêm " + added + " kết quả vào bảng.");
+    if (dup) parts.push(dup + " mã đã có sẵn, bỏ qua.");
+    if (wrongRoom) parts.push(wrongRoom + " mã thuộc trận khác nên không tính vào bảng này — xóa bảng nếu muốn so trận đó.");
+    if (invalid) parts.push(invalid + " mã không đọc được, kiểm tra lại mã bạn bè gửi.");
+    setLbMsg(parts.join(" "), added ? "ok" : "err");
+    if (added) $("resultPaste").value = "";
+  });
+
+  $("clearLbBtn").addEventListener("click", function(){
+    leaderboard = [];
+    lbKey = room ? Math.floor(room.startAt/1000) + "-" + room.durationMin : null;
+    renderLeaderboard();
+    setLbMsg("Đã xóa bảng xếp hạng.", "ok");
+  });
+
+  loadLocalProfile();
+  if (profile.name){
+    $("hostName").value = profile.name;
+    $("joinName").value = profile.name;
+  }
+  updateRankPreview();
+  renderLeaderboard();
+  renderProfile();
+  initSupabase();
+})();
+</script>
+</body>
+</html>
