@@ -441,6 +441,17 @@
     animation:toastIn .28s ease;
   }
   .reaction-toast b{color:var(--cyan)}
+  .chat-log{
+    margin-top:12px;max-height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;
+    padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel-3);
+  }
+  .chat-empty{margin:0;font-size:13px;color:var(--muted)}
+  .chat-msg{max-width:88%;padding:8px 11px;border-radius:12px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+  .chat-msg b{display:block;font-size:11.5px;letter-spacing:.02em;opacity:.85;margin-bottom:1px}
+  .chat-msg.opp{align-self:flex-start;background:rgba(56,225,255,.13);border:1px solid rgba(56,225,255,.35)}
+  .chat-msg.opp b{color:var(--cyan)}
+  .chat-msg.mine{align-self:flex-end;background:rgba(157,107,255,.18);border:1px solid rgba(157,107,255,.45)}
+  .chat-msg.mine b{color:#c9a7ff}
   @keyframes toastIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
   @media (max-width:760px){
     .opp-panel{padding:14px 12px}
@@ -931,6 +942,7 @@
             </div>
             <div class="cam-box">
               <video id="remoteVideo" autoplay playsinline hidden></video>
+              <audio id="remoteAudio" autoplay></audio>
               <div class="cam-placeholder" id="remoteCamPlaceholder">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
                 <span id="remoteCamPlaceholderText">Đối thủ chưa bật cam</span>
@@ -943,8 +955,17 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
               <span id="camToggleText">Bật cam của tôi</span>
             </button>
+            <button type="button" class="btn btn-arena-ghost btn-sm" id="micToggleBtn" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+              <span id="micToggleText">Bật mic nói chuyện</span>
+            </button>
+            <button type="button" class="btn btn-arena-ghost btn-sm" id="speakerToggleBtn" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              <span id="speakerToggleText">Tắt tiếng đối thủ</span>
+            </button>
           </div>
-          <p class="opp-note" style="margin-top:9px;font-size:12.5px">Cam hoàn toàn tùy chọn, chỉ truyền trực tiếp giữa hai máy khi bạn bấm bật, tắt bất cứ lúc nào. Không bật cam vẫn đấu bình thường.</p>
+          <p class="opp-note" id="micStatus" style="margin-top:9px;font-size:12.5px">Mic của bạn: đang tắt · Mic đối thủ: đang tắt</p>
+          <p class="opp-note" style="margin-top:9px;font-size:12.5px">Cam và mic hoàn toàn tùy chọn, chỉ truyền trực tiếp giữa hai máy khi bạn bấm bật, tắt bất cứ lúc nào. Bật mic là hai bên nói chuyện được với nhau; không bật cam/mic vẫn đấu bình thường.</p>
 
           <div class="reaction-row" id="reactionRow" role="group" aria-label="Thả reaction và lời thách">
             <button type="button" class="reaction-btn" data-reaction="Cố lên, sắp thắng rồi!">Cố lên!</button>
@@ -954,6 +975,10 @@
             <button type="button" class="reaction-btn" data-reaction="Thua rồi à? Tớ còn học tiếp đây.">Thua rồi à?</button>
             <button type="button" class="reaction-btn" data-reaction="Quyết chiến tới phút cuối!">Quyết chiến!</button>
           </div>
+          <div class="chat-log" id="chatLog" aria-label="Đoạn chat trong trận đấu" aria-live="polite">
+            <p class="chat-empty" id="chatEmpty">Chưa có tin nhắn nào. Nhắn gì đó cho đối thủ đi!</p>
+          </div>
+          <p class="opp-note" style="margin-top:7px;font-size:12.5px">Đoạn chat chỉ giữ trong session học này — thoát phòng là xóa, không lưu lại.</p>
           <form class="msg-row" id="msgForm">
             <input type="text" id="msgInput" maxlength="80" autocomplete="off" placeholder="Nhắn lời thách ngắn cho đối thủ…" aria-label="Nhắn lời thách ngắn cho đối thủ" />
             <button type="submit" class="btn btn-primary btn-sm" id="msgSendBtn" style="width:auto">Gửi</button>
@@ -2200,10 +2225,11 @@
      Không nối được thì luồng mã phòng / mã kết quả cũ vẫn nguyên làm dự phòng. */
   var peer = null, dataConn = null, opponent = null;
   var connState = "off"; // off | waiting | connecting | connected | closed | error
-  var connError = "", camError = "", remotePeerId = null;
-  var localStream = null, camOn = false, outgoingCall = null, incomingCall = null;
+  var connError = "", camError = "", micError = "", remotePeerId = null;
+  var localStream = null, camOn = false, micOn = false, speakerOn = true, outgoingCall = null, incomingCall = null;
   var lastStateSentAt = 0, lastReactionSentAt = 0, toastTimer = null;
   var peerGeneration = 0, connTimeout = null, verdictAnnounced = false;
+  var chatMessages = []; // chỉ trong bộ nhớ session học này; thoát phòng là xóa
 
   var OPP_STATUS = {
     waiting:"Đang chờ bắt đầu", studying:"Đang học", paused:"Đang tạm dừng",
@@ -2248,8 +2274,26 @@
       status:myStatus(), studiedSec:myStudiedSec(now),
       finished:!!room.finished && !room.spectator,
       resultStatus:(room.resultStatus == null ? null : room.resultStatus),
-      camOn:camOn
+      camOn:camOn, micOn:micOn
     });
+  }
+  function addChatMessage(who, text, mine){
+    chatMessages.push({ who:who, text:text, mine:!!mine });
+    if (chatMessages.length > 200) chatMessages.shift();
+    var log = $("chatLog");
+    var empty = $("chatEmpty");
+    if (empty) empty.remove();
+    while (log.children.length >= 200) log.removeChild(log.firstChild);
+    var div = document.createElement("div");
+    div.className = "chat-msg " + (mine ? "mine" : "opp");
+    div.innerHTML = "<b>" + escapeHtml(who) + "</b>" + escapeHtml(text);
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+  function clearChatLog(){
+    chatMessages = [];
+    var log = $("chatLog");
+    log.innerHTML = '<p class="chat-empty" id="chatEmpty">Chưa có tin nhắn nào. Nhắn gì đó cho đối thủ đi!</p>';
   }
   function showToast(who, text){
     var el = $("reactionToast");
@@ -2264,7 +2308,7 @@
 
   function setupPeerForRoom(){
     teardownPeer(false);
-    opponent = null; verdictAnnounced = false; camError = ""; connError = "";
+    opponent = null; verdictAnnounced = false; camError = ""; micError = ""; connError = "";
     $("duelVerdict").hidden = true;
     $("reactionToast").hidden = true;
     if (!room || room.isSolo || !room.code){
@@ -2310,22 +2354,33 @@
       remotePeerId = conn.peer;
       var metaName = conn.metadata && conn.metadata.name ? String(conn.metadata.name).slice(0,24) : "Đối thủ";
       opponent = { name:metaName, subject:room ? room.subject : "", status:"waiting",
-                   studiedSec:0, receivedAt:Date.now(), finished:false, result:null, camOn:false };
+                   studiedSec:0, receivedAt:Date.now(), finished:false, result:null, camOn:false, micOn:false };
       setupDataConn(conn, gen);
     });
     peer.on("call", function(call){
       if (gen !== peerGeneration){ try{ call.close(); }catch(e){} return; }
+      if (incomingCall && incomingCall !== call){ try{ incomingCall.close(); }catch(e){} }
       incomingCall = call;
-      try{ call.answer(); }catch(e){} // cam của mình đi bằng cuộc gọi riêng chiều ngược lại
+      try{ call.answer(); }catch(e){} // cam/mic của mình đi bằng cuộc gọi riêng chiều ngược lại
       call.on("stream", function(stream){
         if (incomingCall !== call) return;
-        var v = $("remoteVideo");
-        v.srcObject = stream; v.hidden = false;
-        $("remoteCamPlaceholder").hidden = true;
-        var p = v.play(); if (p && p.catch) p.catch(function(){});
+        var v = $("remoteVideo"), a = $("remoteAudio");
+        v.muted = !speakerOn; a.muted = !speakerOn;
+        if (stream.getVideoTracks().length){
+          a.srcObject = null;
+          v.srcObject = stream; v.hidden = false;
+          $("remoteCamPlaceholder").hidden = true;
+          var p = v.play(); if (p && p.catch) p.catch(function(){});
+        } else {
+          // Đối thủ chỉ bật mic: phát tiếng qua thẻ audio, ô cam giữ placeholder
+          clearRemoteVideo();
+          a.srcObject = stream;
+          var pa = a.play(); if (pa && pa.catch) pa.catch(function(){});
+        }
+        renderOpponent(Date.now());
       });
-      call.on("close", function(){ if (incomingCall === call){ incomingCall = null; clearRemoteVideo(); } });
-      call.on("error", function(){ if (incomingCall === call){ incomingCall = null; clearRemoteVideo(); } });
+      call.on("close", function(){ if (incomingCall === call){ incomingCall = null; clearRemoteMedia(); } });
+      call.on("error", function(){ if (incomingCall === call){ incomingCall = null; clearRemoteMedia(); } });
     });
     peer.on("disconnected", function(){
       if (gen !== peerGeneration || !peer || peer.destroyed) return;
@@ -2355,7 +2410,7 @@
       return;
     }
     opponent = { name:room.host, subject:room.subject, status:"waiting",
-                 studiedSec:0, receivedAt:Date.now(), finished:false, result:null, camOn:false };
+                 studiedSec:0, receivedAt:Date.now(), finished:false, result:null, camOn:false, micOn:false };
     setupDataConn(conn, gen);
     if (connTimeout) clearTimeout(connTimeout);
     connTimeout = setTimeout(function(){
@@ -2374,7 +2429,7 @@
       if (connTimeout) clearTimeout(connTimeout);
       connState = "connected"; connError = "";
       sendState(true);
-      if (camOn) startOutgoingCall();
+      if (camOn || micOn) startOutgoingCall();
       showToast("Hệ thống", "Đã kết nối trực tiếp với đối thủ. Quyết chiến thôi!");
       beep(880, 140); beep(1174, 200, 150);
       renderOpponent(Date.now());
@@ -2386,7 +2441,7 @@
     conn.on("close", function(){
       if (gen !== peerGeneration || dataConn !== conn) return;
       dataConn = null;
-      clearRemoteVideo();
+      clearRemoteMedia();
       if (opponent) opponent.status = "offline";
       if (room && room.isHost && !(opponent && opponent.result)){
         opponent = null; remotePeerId = null;
@@ -2443,6 +2498,7 @@
     if (data.type === "reaction"){
       var text = String(data.text || "").slice(0, 80);
       if (text){
+        addChatMessage(opponent ? opponent.name : "Đối thủ", text, false);
         showToast(opponent ? opponent.name : "Đối thủ", text);
         beep(1046, 110); buzz(60);
       }
@@ -2450,13 +2506,13 @@
     }
     if (data.type === "bye"){
       if (opponent) opponent.status = "offline";
-      clearRemoteVideo();
+      clearRemoteMedia();
       renderOpponent(Date.now());
       return;
     }
     if (data.type === "state" || data.type === "hello" || data.type === "result"){
       if (!opponent) opponent = { name:"Đối thủ", subject:room.subject, status:"waiting",
-                                   studiedSec:0, receivedAt:Date.now(), finished:false, result:null, camOn:false };
+                                   studiedSec:0, receivedAt:Date.now(), finished:false, result:null, camOn:false, micOn:false };
       if (typeof data.name === "string" && data.name) opponent.name = data.name.slice(0,24);
       if (typeof data.subject === "string" && data.subject) opponent.subject = data.subject.slice(0,30);
       if (OPP_STATUS[data.status]) opponent.status = data.status;
@@ -2467,6 +2523,7 @@
         opponent.camOn = data.camOn;
         if (!data.camOn) clearRemoteVideo();
       }
+      if (typeof data.micOn === "boolean") opponent.micOn = data.micOn;
       if (data.finished || data.type === "result"){
         opponent.finished = true;
         opponent.status = "finished";
@@ -2529,7 +2586,7 @@
     pill.className = "conn-pill" + (pm[0] ? " " + pm[0] : "");
     pillText.textContent = pm[1];
 
-    var errText = [camError, (connState === "error" || connState === "closed") ? connError : ""]
+    var errText = [camError, micError, (connState === "error" || connState === "closed") ? connError : ""]
       .filter(Boolean).join(" ");
     var errEl = $("oppError");
     errEl.textContent = errText;
@@ -2581,9 +2638,14 @@
         : "<b>+" + fmtClock(Math.abs(diff)) + "</b>" + (diff > 0 ? "bạn đang dẫn" : "đối thủ đang dẫn");
       $("remoteCamLabel").textContent = opponent.name;
       if (!opponent.camOn && $("remoteVideo").hidden)
-        $("remoteCamPlaceholderText").textContent = opponent.name + " chưa bật cam";
+        $("remoteCamPlaceholderText").textContent = opponent.micOn
+          ? opponent.name + " đang nói qua mic (cam tắt)"
+          : opponent.name + " chưa bật cam";
     }
     $("localCamLabel").textContent = room.playerName + " (bạn)";
+    $("micStatus").textContent = "Mic của bạn: " + (micOn ? "đang bật — đối thủ nghe thấy bạn" : "đang tắt")
+      + " · Mic đối thủ: " + (opponent && opponent.micOn ? "đang bật" : "đang tắt")
+      + (speakerOn ? "" : " · Bạn đang tắt tiếng đối thủ");
 
     var canInteract = connState === "connected";
     var btns = $("reactionRow").querySelectorAll(".reaction-btn");
@@ -2600,6 +2662,25 @@
     if (v.srcObject) v.srcObject = null;
     v.hidden = true;
     $("remoteCamPlaceholder").hidden = false;
+  }
+  function clearRemoteMedia(){
+    clearRemoteVideo();
+    var a = $("remoteAudio");
+    if (a.srcObject) a.srcObject = null;
+  }
+  function ensureLocalStream(){
+    if (!localStream) localStream = new MediaStream();
+    return localStream;
+  }
+  // Sau khi thêm/bớt track cam hoặc mic: gọi lại để đối thủ nhận stream mới,
+  // hoặc đóng cuộc gọi nếu không còn track nào.
+  function refreshOutgoingCall(){
+    if (connState === "connected" && localStream && localStream.getTracks().length){
+      startOutgoingCall();
+    } else if (outgoingCall){
+      try{ outgoingCall.close(); }catch(e){}
+      outgoingCall = null;
+    }
   }
   function startOutgoingCall(){
     if (!peer || peer.destroyed || !remotePeerId || !localStream) return;
@@ -2621,18 +2702,34 @@
   function stopCam(sendNotice){
     camOn = false;
     if (localStream){
-      localStream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} });
-      localStream = null;
+      localStream.getVideoTracks().forEach(function(t){
+        try{ t.stop(); }catch(e){}
+        try{ localStream.removeTrack(t); }catch(e){}
+      });
+      if (!localStream.getTracks().length) localStream = null;
     }
-    if (outgoingCall){ try{ outgoingCall.close(); }catch(e){} outgoingCall = null; }
+    refreshOutgoingCall();
     var v = $("localVideo");
     v.srcObject = null; v.hidden = true;
     $("localCamPlaceholder").hidden = false;
     $("camToggleText").textContent = "Bật cam của tôi";
     $("camToggleBtn").setAttribute("aria-pressed", "false");
-    if (sendNotice) sendData({ type:"state", name:room ? room.playerName : "", subject:room ? room.subject : "",
-      status:myStatus(), studiedSec:myStudiedSec(), finished:!!(room && room.finished),
-      resultStatus:(room && room.resultStatus != null ? room.resultStatus : null), camOn:false });
+    if (sendNotice) sendState(true);
+  }
+  function stopMic(sendNotice){
+    micOn = false;
+    if (localStream){
+      localStream.getAudioTracks().forEach(function(t){
+        try{ t.stop(); }catch(e){}
+        try{ localStream.removeTrack(t); }catch(e){}
+      });
+      if (!localStream.getTracks().length) localStream = null;
+    }
+    refreshOutgoingCall();
+    $("micToggleText").textContent = "Bật mic nói chuyện";
+    $("micToggleBtn").setAttribute("aria-pressed", "false");
+    if (sendNotice) sendState(true);
+    renderOpponent(Date.now());
   }
   $("camToggleBtn").addEventListener("click", function(){
     if (camOn){ stopCam(true); showToast("Hệ thống", "Đã tắt cam của bạn."); return; }
@@ -2647,15 +2744,17 @@
       video:{ width:{ ideal:640 }, height:{ ideal:400 }, facingMode:"user" },
       audio:false
     }).then(function(stream){
-      localStream = stream; camOn = true;
+      var combined = ensureLocalStream();
+      stream.getVideoTracks().forEach(function(t){ combined.addTrack(t); });
+      camOn = true;
       var v = $("localVideo");
-      v.srcObject = stream; v.hidden = false;
+      v.srcObject = combined; v.hidden = false;
       $("localCamPlaceholder").hidden = true;
       var p = v.play(); if (p && p.catch) p.catch(function(){});
       $("camToggleText").textContent = "Tắt cam của tôi";
       $("camToggleBtn").setAttribute("aria-pressed", "true");
       sendState(true);
-      if (connState === "connected") startOutgoingCall();
+      if (connState === "connected") refreshOutgoingCall();
       else showToast("Hệ thống", "Cam đã bật. Đối thủ kết nối vào là thấy bạn ngay.");
       renderOpponent(Date.now());
     }).catch(function(err){
@@ -2669,6 +2768,56 @@
     });
   });
 
+  $("micToggleBtn").addEventListener("click", function(){
+    if (micOn){ stopMic(true); showToast("Hệ thống", "Đã tắt mic của bạn."); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      micError = "Trình duyệt/thiết bị này không mở được mic trong trang. Không sao — vẫn đấu và nhắn tin bình thường.";
+      renderOpponent(Date.now());
+      return;
+    }
+    micError = "";
+    $("micToggleText").textContent = "Đang xin quyền mic…";
+    navigator.mediaDevices.getUserMedia({
+      audio:{ echoCancellation:true, noiseSuppression:true },
+      video:false
+    }).then(function(stream){
+      var combined = ensureLocalStream();
+      stream.getAudioTracks().forEach(function(t){ combined.addTrack(t); });
+      micOn = true;
+      $("micToggleText").textContent = "Tắt mic (đang nói)";
+      $("micToggleBtn").setAttribute("aria-pressed", "true");
+      sendState(true);
+      if (connState === "connected"){
+        refreshOutgoingCall();
+        showToast("Hệ thống", "Mic đã bật — nói chuyện với đối thủ thôi!");
+      } else {
+        showToast("Hệ thống", "Mic đã bật. Đối thủ kết nối vào là nghe thấy bạn ngay.");
+      }
+      renderOpponent(Date.now());
+    }).catch(function(err){
+      $("micToggleText").textContent = "Bật mic nói chuyện";
+      micError = err && err.name === "NotAllowedError"
+        ? "Bạn đã từ chối quyền mic nên đối thủ không nghe thấy bạn — vẫn đấu bình thường. Muốn nói chuyện thì bấm “Bật mic nói chuyện” và cho phép."
+        : err && err.name === "NotFoundError"
+        ? "Không tìm thấy mic trên thiết bị này. Vẫn đấu trực tiếp bằng đồng hồ và nhắn tin."
+        : "Không mở được mic lúc này. Vẫn đấu trực tiếp bằng đồng hồ và nhắn tin.";
+      renderOpponent(Date.now());
+    });
+  });
+  $("speakerToggleBtn").addEventListener("click", function(){
+    speakerOn = !speakerOn;
+    $("remoteVideo").muted = !speakerOn;
+    $("remoteAudio").muted = !speakerOn;
+    $("speakerToggleText").textContent = speakerOn ? "Tắt tiếng đối thủ" : "Bật tiếng đối thủ";
+    $("speakerToggleBtn").setAttribute("aria-pressed", speakerOn ? "false" : "true");
+    if (speakerOn){
+      var a = $("remoteAudio"), v = $("remoteVideo");
+      if (a.srcObject){ var pa = a.play(); if (pa && pa.catch) pa.catch(function(){}); }
+      if (v.srcObject){ var pv = v.play(); if (pv && pv.catch) pv.catch(function(){}); }
+    }
+    renderOpponent(Date.now());
+  });
+
   function sendReaction(text){
     if (connState !== "connected"){
       showToast("Hệ thống", "Chưa kết nối trực tiếp với đối thủ nên chưa gửi được.");
@@ -2678,6 +2827,7 @@
     if (now - lastReactionSentAt < 700) return false;
     lastReactionSentAt = now;
     if (sendData({ type:"reaction", text:text })){
+      addChatMessage("Bạn", text, true);
       showToast("Bạn", text);
       beep(880, 90);
       return true;
@@ -2698,7 +2848,7 @@
     if (!room) return;
     camError = "";
     setupPeerForRoom();
-    if (camOn && connState === "connected") startOutgoingCall();
+    if ((camOn || micOn) && connState === "connected") startOutgoingCall();
   });
 
   function teardownPeer(stopCamToo){
@@ -2708,8 +2858,8 @@
     if (outgoingCall){ try{ outgoingCall.close(); }catch(e){} outgoingCall = null; }
     if (incomingCall){ try{ incomingCall.close(); }catch(e){} incomingCall = null; }
     if (peer){ try{ peer.destroy(); }catch(e){} peer = null; }
-    clearRemoteVideo();
-    if (stopCamToo) stopCam(false);
+    clearRemoteMedia();
+    if (stopCamToo){ stopCam(false); stopMic(false); }
     connState = "off";
   }
 
@@ -2875,6 +3025,7 @@
 
   /* ================= Vào / rời phòng ================= */
   function enterRoom(cfg, playerName, code, isSolo, isHost, opts){
+    clearChatLog(); // session học mới: đoạn chat của session trước đã bỏ
     var now = Date.now();
     room = {
       startAt: cfg.startAt,
@@ -2940,6 +3091,7 @@
   }
 
   function leaveRoom(){
+    clearChatLog(); // thoát session học là xóa đoạn chat, không lưu lại
     clearActiveRoom();
     sendData({ type:"bye" });
     teardownPeer(true);
@@ -3098,7 +3250,7 @@
     renderArena(now);
     sendData({ type:"result", name:room.playerName, subject:room.subject,
       status:"finished", studiedSec:studiedSec, finished:true,
-      resultStatus:status, camOn:camOn });
+      resultStatus:status, camOn:camOn, micOn:micOn });
     sendState(true);
     checkVerdict();
     renderOpponent(now);
