@@ -764,6 +764,51 @@
     border-radius:999px;padding:8px 8px 8px 16px;font-size:13.5px;font-weight:700;box-shadow:var(--shadow)}
   .music-chip button{border:0;border-radius:999px;padding:7px 12px;font-weight:800;background:var(--cyan);color:#04121f}
   .music-chip button.ghost{background:transparent;color:var(--muted)}
+  /* ===== Space toàn màn hình kiểu LifeAt, chất Solo Leveling ===== */
+  .space-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#05070f;transition:background .6s}
+  .space-bg::before,.space-bg::after{content:"";position:absolute;border-radius:50%}
+  .space-bg::before{width:min(88vmin,760px);height:min(88vmin,760px);left:50%;top:44%;transform:translate(-50%,-50%);background:radial-gradient(circle,transparent 52%,rgba(157,107,255,.35) 62%,rgba(56,225,255,.18) 70%,transparent 78%);animation:gateSpin 46s linear infinite}
+  .space-bg::after{width:min(62vmin,520px);height:min(62vmin,520px);left:50%;top:44%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(56,225,255,.14),transparent 65%);animation:gatePulse 5s ease-in-out infinite}
+  @keyframes gateSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  @keyframes gatePulse{0%,100%{opacity:.55}50%{opacity:1}}
+  .space-stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,rgba(255,255,255,.6),transparent),radial-gradient(1px 1px at 78% 14%,rgba(207,233,255,.8),transparent),radial-gradient(1.5px 1.5px at 88% 66%,rgba(255,255,255,.45),transparent),radial-gradient(1px 1px at 30% 82%,rgba(185,200,255,.65),transparent),radial-gradient(1.2px 1.2px at 56% 34%,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 5% 58%,rgba(216,201,255,.6),transparent),radial-gradient(1.4px 1.4px at 66% 88%,rgba(255,255,255,.4),transparent),radial-gradient(1px 1px at 42% 8%,rgba(255,255,255,.6),transparent)}
+  html[data-space="gate"] .space-bg{background:radial-gradient(900px 600px at 50% 38%,rgba(124,58,237,.42),transparent 65%),radial-gradient(700px 500px at 85% 90%,rgba(56,225,255,.16),transparent 60%),linear-gradient(180deg,#0a0618,#05070f 70%)}
+  html[data-space="dungeon"] .space-bg{background:radial-gradient(900px 600px at 50% 38%,rgba(14,116,233,.40),transparent 65%),radial-gradient(700px 500px at 12% 88%,rgba(62,230,168,.14),transparent 60%),linear-gradient(180deg,#04101f,#05070f 70%)}
+  html[data-space="rain"] .space-bg{background:radial-gradient(820px 560px at 50% 30%,rgba(56,130,246,.30),transparent 65%),repeating-linear-gradient(105deg,transparent 0 46px,rgba(165,220,255,.05) 46px 47px),linear-gradient(180deg,#071224,#04060d 75%)}
+  html[data-space="ember"] .space-bg{background:radial-gradient(900px 600px at 50% 42%,rgba(220,38,80,.34),transparent 65%),radial-gradient(680px 480px at 88% 86%,rgba(255,201,77,.16),transparent 60%),linear-gradient(180deg,#160710,#05070f 72%)}
+  body{background:transparent;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .wrap{max-width:1020px;padding:18px 16px 40px}
+  .hero{padding:2px 0 12px;gap:8px}
+  .hero h1{font-size:clamp(30px,6vw,46px);margin:8px 0 2px}
+  .hero h1 .solo,.hero h1 .leveling{display:inline}
+  .hero h1 .leveling::before{content:" "}
+  .tagline{font-size:16px;margin:2px 0}
+  .hero p.lead,.hero-stats,.hero-actions{display:none}
+  .card,.arena{background:rgba(10,16,36,.62);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(96,165,250,.32);box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+  .timer{font-size:clamp(64px,14vw,118px);text-shadow:0 0 34px rgba(56,225,255,.55),0 0 90px rgba(157,107,255,.4)}
+  .cam-tile{background:rgba(6,10,24,.72);backdrop-filter:blur(10px);border:1px solid rgba(96,165,250,.4)}
+  .main-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:4px;padding:8px;border-radius:999px;background:rgba(8,12,28,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(96,165,250,.4);box-shadow:0 16px 44px rgba(0,0,0,.6),0 0 26px rgba(47,123,255,.25);max-width:96vw;overflow-x:auto;scrollbar-width:none}
+  .main-nav::-webkit-scrollbar{display:none}
+  .main-nav button{flex:0 0 auto;border:0;background:transparent;color:var(--muted);border-radius:999px;padding:9px 13px;font-weight:700;font-size:13.5px;white-space:nowrap}
+  .main-nav button:hover{color:#fff;background:rgba(56,225,255,.12)}
+  .main-nav button[aria-selected="true"]{color:#04101f;background:linear-gradient(92deg,var(--cyan),var(--violet));box-shadow:0 0 18px rgba(56,225,255,.5)}
+  .main-nav button.dock-proxy{color:var(--ink)}
+  .main-nav button.dock-proxy.on{color:#04101f;background:var(--cyan)}
+  .main-nav button.dock-leave{color:var(--danger)}
+  .tab-panel{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(500px,94vw);overflow-y:auto;padding:18px 16px calc(110px + env(safe-area-inset-bottom,0px));background:rgba(7,11,26,.78);backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35);border-left:1px solid rgba(96,165,250,.45);box-shadow:-24px 0 60px rgba(0,0,0,.6);animation:drawerIn .28s ease}
+  @keyframes drawerIn{from{transform:translateX(46px);opacity:0}to{transform:none;opacity:1}}
+  .tab-panel .card{margin-top:0!important}
+  .drawer-close{position:sticky;top:0;float:right;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid rgba(96,165,250,.5);background:rgba(10,16,36,.85);color:#fff;font-size:17px;line-height:1}
+  .music-chip{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  .space-picker{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:65;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(8,12,28,.66);backdrop-filter:blur(14px);border:1px solid rgba(96,165,250,.35)}
+  .space-picker button{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+  .space-picker button[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 12px rgba(56,225,255,.8)}
+  .space-picker [data-space-btn="gate"]{background:radial-gradient(circle at 40% 40%,#c4b5fd,#6d28d9 70%)}
+  .space-picker [data-space-btn="dungeon"]{background:radial-gradient(circle at 40% 40%,#7dd3fc,#0369a1 70%)}
+  .space-picker [data-space-btn="rain"]{background:radial-gradient(circle at 40% 40%,#bae6fd,#1e3a5f 70%)}
+  .space-picker [data-space-btn="ember"]{background:radial-gradient(circle at 40% 40%,#fda4af,#9f1239 70%)}
+  @media (max-width:640px){.main-nav button{padding:8px 10px;font-size:12.5px}.hero h1{font-size:30px}}
+  @media (prefers-reduced-motion:reduce){.space-bg::before,.space-bg::after{animation:none}.tab-panel{animation:none}}
 </style>
 </head>
 <body>
@@ -4237,15 +4282,16 @@
     var p=document.getElementById(id); if(p&&grid) grid.after(p);
   });
   var nav=document.getElementById('mainNav');
+  var currentTab='hoc';
   function showTab(name){
+    if(name===currentTab && name!=='hoc') name='hoc';
+    currentTab=name;
     nav.querySelectorAll('button[data-tab]').forEach(function(b){
       b.setAttribute('aria-selected', b.dataset.tab===name ? 'true':'false');
     });
-    if(grid) grid.hidden = name!=='hoc';
     ['nhac','xephang','hoso','banbe','huongdan'].forEach(function(n){
       var p=document.getElementById('panel-'+n); if(p) p.hidden = n!==name;
     });
-    window.scrollTo({top:0,behavior:'smooth'});
   }
   nav.addEventListener('click',function(e){
     var b=e.target.closest('button[data-tab]'); if(b) showTab(b.dataset.tab);
@@ -4324,6 +4370,48 @@
   document.getElementById('musicStopBtn').addEventListener('click',stop);
   document.getElementById('musicChipStop').addEventListener('click',stop);
   document.getElementById('musicChipOpen').addEventListener('click',function(){showTab('nhac');});
+  /* ===== Space nền + drawer + dock ===== */
+  var bg=document.createElement('div'); bg.className='space-bg'; bg.setAttribute('aria-hidden','true');
+  bg.innerHTML='<div class="space-stars"></div>'; document.body.prepend(bg);
+  var picker=document.createElement('div'); picker.className='space-picker'; picker.setAttribute('role','group'); picker.setAttribute('aria-label','Đổi nền không gian học');
+  [['gate','Cổng tím'],['dungeon','Dungeon xanh'],['rain','Đêm mưa'],['ember','Cổng đỏ']].forEach(function(it){
+    var b=document.createElement('button'); b.type='button'; b.dataset.spaceBtn=it[0]; b.title='Nền: '+it[1]; b.setAttribute('aria-label','Nền '+it[1]);
+    b.addEventListener('click',function(){setSpace(it[0]);}); picker.appendChild(b);
+  });
+  document.body.appendChild(picker);
+  function setSpace(name){
+    document.documentElement.dataset.space=name;
+    picker.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.spaceBtn===name?'true':'false');});
+    try{localStorage.setItem('soloSpace',name);}catch(_){}
+  }
+  var savedSpace='gate'; try{savedSpace=localStorage.getItem('soloSpace')||'gate';}catch(_){}
+  setSpace(['gate','dungeon','rain','ember'].indexOf(savedSpace)>-1?savedSpace:'gate');
+  ['nhac','xephang','hoso','banbe','huongdan'].forEach(function(n){
+    var p=document.getElementById('panel-'+n); if(!p) return;
+    var x=document.createElement('button'); x.type='button'; x.className='drawer-close'; x.textContent='✕';
+    x.setAttribute('aria-label','Đóng panel'); x.addEventListener('click',function(){showTab('hoc');});
+    p.prepend(x);
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') showTab('hoc'); });
+  var arenaEl=document.getElementById('arena');
+  function proxy(label,title,targetId,cls){
+    var b=document.createElement('button'); b.type='button'; b.className='dock-proxy '+(cls||'');
+    b.textContent=label; b.title=title; b.hidden=true;
+    b.addEventListener('click',function(){var t=document.getElementById(targetId); if(t) t.click();});
+    nav.appendChild(b); return b;
+  }
+  var dCam=proxy('📷','Bật/tắt cam','camToggleBtn'),
+      dMic=proxy('🎙','Bật/tắt mic','micToggleBtn'),
+      dSpk=proxy('🔊','Tắt/mở tiếng đối thủ','speakerToggleBtn'),
+      dChat=proxy('💬','Chat với đối thủ','chatToggleBtn'),
+      dLeave=proxy('🚪','Rời phòng','leaveBtn','dock-leave');
+  setInterval(function(){
+    var inRoom=arenaEl&&!arenaEl.hidden;
+    [dCam,dMic,dSpk,dChat,dLeave].forEach(function(b){b.hidden=!inRoom;});
+    var ct=document.getElementById('camToggleBtn'), mt=document.getElementById('micToggleBtn');
+    if(ct) dCam.classList.toggle('on',ct.getAttribute('aria-pressed')==='true');
+    if(mt) dMic.classList.toggle('on',mt.getAttribute('aria-pressed')==='true');
+  },600);
   try{
     var saved=localStorage.getItem('soloMusic');
     if(saved&&saved.indexOf('yt:')!==0) urlIn.value=saved;
