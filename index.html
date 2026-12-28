@@ -809,6 +809,62 @@
   .space-picker [data-space-btn="ember"]{background:radial-gradient(circle at 40% 40%,#fda4af,#9f1239 70%)}
   @media (max-width:640px){.main-nav button{padding:8px 10px;font-size:12.5px}.hero h1{font-size:30px}}
   @media (prefers-reduced-motion:reduce){.space-bg::before,.space-bg::after{animation:none}.tab-panel{animation:none}}
+
+  /* ===== LifeAt layout, Solo HUD: dock trái, UI chu vi, trung tâm trống ===== */
+  body{padding:0}
+  .wrap{max-width:780px;padding:74px 16px 40px;margin:0 auto}
+  .hero{display:none}
+  .grid{display:block}
+  .card,.arena{clip-path:none;border-radius:18px}
+  .timer{font-size:clamp(52px,10vw,84px)}
+  .main-nav{left:10px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;border-radius:18px;padding:8px 6px;max-height:94vh;overflow-y:auto;overflow-x:hidden}
+  .main-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:58px;padding:8px 6px;border-radius:12px;font-size:10.5px;line-height:1.1}
+  .main-nav button .dock-ic{font-size:19px;line-height:1}
+  .main-nav button[aria-selected="true"]{color:#fff;background:linear-gradient(160deg,rgba(157,107,255,.85),rgba(56,225,255,.55));box-shadow:0 0 16px rgba(157,107,255,.65)}
+  .main-nav .dock-sep{height:1px;background:rgba(96,165,250,.35);margin:5px 6px}
+  .hud-cluster{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));z-index:66;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(8,12,28,.7);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(157,107,255,.45);box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:13px;font-weight:700;max-width:46vw}
+  .hud-left{left:92px}
+  .hud-right{right:12px}
+  .hud-cluster .hud-rank{color:#c4b5fd}
+  .hud-cluster .hud-xp{color:var(--gold,#ffc94d)}
+  .hud-cluster .hud-streak{color:#ffb86b}
+  .hud-cluster button{border:0;background:rgba(56,225,255,.14);color:var(--ink);border-radius:999px;padding:6px 11px;font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap}
+  .hud-cluster .hud-avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,var(--violet,#9d6bff),var(--cyan));color:#04101f;font-weight:900;flex:none}
+  .hud-room{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}
+  .chat-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:68;width:56px;height:56px;border-radius:50%;border:1px solid rgba(157,107,255,.6);background:rgba(10,16,36,.85);backdrop-filter:blur(14px);color:#fff;font-size:23px;box-shadow:0 14px 36px rgba(0,0,0,.55),0 0 20px rgba(157,107,255,.35);cursor:pointer}
+  .chat-fab .dot-new{display:none;width:11px;height:11px;border-radius:50%;background:var(--danger);position:absolute;top:4px;right:4px;border:2px solid #0a1024}
+  .chat-fab.has-new .dot-new{display:block}
+  .chat-toggle{display:none!important}
+  .music-chip{right:84px;bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+  .space-picker{position:static;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0;background:none;border:0;backdrop-filter:none}
+  .space-picker button{width:auto;height:auto;border-radius:14px;border:2px solid rgba(96,165,250,.3);padding:0;overflow:hidden;text-align:left;color:#fff;cursor:pointer;background:rgba(10,16,36,.6)}
+  .space-picker button .space-thumb{display:block;height:86px}
+  .space-picker button .space-name{display:block;padding:8px 11px;font-weight:800;font-size:13.5px}
+  .space-picker button[aria-pressed="true"]{border-color:var(--violet,#9d6bff);box-shadow:0 0 18px rgba(157,107,255,.55)}
+  .space-picker [data-space-btn="gate"] .space-thumb{background:radial-gradient(circle at 50% 55%,transparent 30%,rgba(196,181,253,.9) 44%,transparent 58%),radial-gradient(300px 160px at 50% 40%,rgba(124,58,237,.85),transparent),linear-gradient(180deg,#150a33,#05070f)}
+  .space-picker [data-space-btn="dungeon"] .space-thumb{background:radial-gradient(circle at 50% 55%,transparent 30%,rgba(125,211,252,.9) 44%,transparent 58%),radial-gradient(300px 160px at 50% 40%,rgba(14,116,233,.85),transparent),linear-gradient(180deg,#041a33,#05070f)}
+  .space-picker [data-space-btn="rain"] .space-thumb{background:repeating-linear-gradient(105deg,transparent 0 14px,rgba(165,220,255,.28) 14px 15px),radial-gradient(300px 160px at 50% 30%,rgba(56,130,246,.7),transparent),linear-gradient(180deg,#0a1c3a,#04060d)}
+  .space-picker [data-space-btn="ember"] .space-thumb{background:radial-gradient(circle at 50% 55%,transparent 30%,rgba(253,164,175,.9) 44%,transparent 58%),radial-gradient(300px 160px at 50% 42%,rgba(220,38,80,.8),transparent),linear-gradient(180deg,#2a0a18,#05070f)}
+  .space-picker [data-space-btn="frost"] .space-thumb{background:radial-gradient(circle at 50% 55%,transparent 30%,rgba(224,242,254,.95) 44%,transparent 58%),radial-gradient(300px 160px at 50% 35%,rgba(103,232,249,.65),transparent),linear-gradient(180deg,#082f3d,#04070d)}
+  .space-picker [data-space-btn="void"] .space-thumb{background:radial-gradient(circle at 50% 50%,#000 26%,rgba(157,107,255,.75) 42%,transparent 60%),linear-gradient(180deg,#0b0618,#02030a)}
+  html[data-space="frost"] .space-bg{background:radial-gradient(900px 600px at 50% 38%,rgba(34,211,238,.34),transparent 65%),radial-gradient(700px 500px at 85% 90%,rgba(224,242,254,.14),transparent 60%),linear-gradient(180deg,#06222e,#04070d 72%)}
+  html[data-space="void"] .space-bg{background:radial-gradient(760px 760px at 50% 44%,rgba(0,0,0,.92) 30%,rgba(109,40,217,.4) 52%,transparent 72%),linear-gradient(180deg,#0b0618,#02030a 75%)}
+  .panel-foot{position:sticky;bottom:0;margin-top:16px;padding:12px 4px 4px;background:linear-gradient(180deg,transparent,rgba(7,11,26,.92) 30%);display:flex;align-items:center;gap:12px;font-weight:800}
+  .panel-foot input[type="range"]{flex:1;accent-color:var(--violet,#9d6bff)}
+  .cam-box:has(video[hidden]){aspect-ratio:auto;min-height:64px}
+  .cam-box:has(video[hidden]) .cam-placeholder{padding:12px}
+  .cam-box:has(video[hidden]) .cam-placeholder svg{width:24px;height:24px}
+  @media (max-width:760px){
+    .wrap{padding:118px 12px 110px}
+    .main-nav{left:50%;right:auto;top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);flex-direction:row;max-width:97vw;overflow-x:auto;overflow-y:hidden;border-radius:999px;padding:6px}
+    .main-nav button{min-width:52px;padding:7px 5px}
+    .main-nav .dock-sep{width:1px;height:auto;margin:4px 2px}
+    .hud-left{left:10px}
+    .hud-cluster{max-width:62vw;font-size:12px;padding:6px 9px}
+    .hud-right{top:calc(58px + env(safe-area-inset-top,0px))}
+    .chat-fab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+    .music-chip{bottom:calc(100px + env(safe-area-inset-bottom,0px));right:84px}
+  }
 </style>
 </head>
 <body>
@@ -852,13 +908,23 @@
 
 
   <nav class="main-nav" id="mainNav" aria-label="Khu vực chính">
-    <button type="button" data-tab="hoc" aria-selected="true">⚔ Học</button>
-    <button type="button" data-tab="nhac" aria-selected="false">♪ Nhạc</button>
-    <button type="button" data-tab="xephang" aria-selected="false">🏆 Xếp hạng</button>
-    <button type="button" data-tab="hoso" aria-selected="false">Hồ sơ</button>
-    <button type="button" data-tab="banbe" aria-selected="false">Bạn bè</button>
-    <button type="button" data-tab="huongdan" aria-selected="false">Hướng dẫn</button>
+    <button type="button" data-tab="hoc" aria-selected="true"><span class="dock-ic">⚔</span>Học</button>
+    <button type="button" data-tab="nen" aria-selected="false"><span class="dock-ic">◉</span>Nền</button>
+    <button type="button" data-tab="nhac" aria-selected="false"><span class="dock-ic">♪</span>Nhạc</button>
+    <div class="dock-sep" aria-hidden="true"></div>
+    <button type="button" data-tab="xephang" aria-selected="false"><span class="dock-ic">🏆</span>Xếp hạng</button>
+    <button type="button" data-tab="hoso" aria-selected="false"><span class="dock-ic">◈</span>Hồ sơ</button>
+    <button type="button" data-tab="banbe" aria-selected="false"><span class="dock-ic">👥</span>Bạn bè</button>
+    <button type="button" data-tab="huongdan" aria-selected="false"><span class="dock-ic">?</span>Hướng dẫn</button>
   </nav>
+  <div class="tab-panel" id="panel-nen" hidden>
+    <section class="card" aria-label="Nền không gian học">
+      <h2>Cổng không gian</h2>
+      <p class="sub">Chọn nền cho phòng học. Âm thanh đi kèm chỉnh ở chân panel.</p>
+      <div id="spacePickerHost"></div>
+      <div class="panel-foot"><span id="spaceNowName">Cổng tím</span><label for="musicVolume">♪</label><input type="range" id="musicVolume" min="0" max="100" value="70" aria-label="Âm lượng nhạc" /></div>
+    </section>
+  </div>
   <div class="tab-panel" id="panel-nhac" hidden>
     <section class="card" aria-label="Nhạc học">
       <h2>Nhạc nền học</h2>
@@ -4278,7 +4344,7 @@
   move(document.getElementById('friendsCard'),document.getElementById('panel-banbe'));
   document.querySelectorAll('section[aria-label="Cách solo với bạn bè"]').forEach(function(el){move(el,huongdan);});
   move(document.querySelector('.rank-panel'),huongdan);
-  ['panel-nhac','panel-xephang','panel-hoso','panel-banbe','panel-huongdan'].forEach(function(id){
+  ['panel-nen','panel-nhac','panel-xephang','panel-hoso','panel-banbe','panel-huongdan'].forEach(function(id){
     var p=document.getElementById(id); if(p&&grid) grid.after(p);
   });
   var nav=document.getElementById('mainNav');
@@ -4289,7 +4355,7 @@
     nav.querySelectorAll('button[data-tab]').forEach(function(b){
       b.setAttribute('aria-selected', b.dataset.tab===name ? 'true':'false');
     });
-    ['nhac','xephang','hoso','banbe','huongdan'].forEach(function(n){
+    ['nen','nhac','xephang','hoso','banbe','huongdan'].forEach(function(n){
       var p=document.getElementById('panel-'+n); if(p) p.hidden = n!==name;
     });
   }
@@ -4339,7 +4405,7 @@
     return null;
   }
   function play(src,label){
-    frame.src=src+(src.indexOf('?')>-1?'&':'?')+'autoplay=1&rel=0';
+    frame.src=src+(src.indexOf('?')>-1?'&':'?')+'autoplay=1&rel=0&enablejsapi=1';
     wrap.hidden=false; frame.style.display='';
     document.getElementById('musicHideBtn').textContent='Ẩn hình, nghe tiếp';
     chip.hidden=false; msg.textContent=label?('Đang phát: '+label):'';
@@ -4374,19 +4440,23 @@
   var bg=document.createElement('div'); bg.className='space-bg'; bg.setAttribute('aria-hidden','true');
   bg.innerHTML='<div class="space-stars"></div>'; document.body.prepend(bg);
   var picker=document.createElement('div'); picker.className='space-picker'; picker.setAttribute('role','group'); picker.setAttribute('aria-label','Đổi nền không gian học');
-  [['gate','Cổng tím'],['dungeon','Dungeon xanh'],['rain','Đêm mưa'],['ember','Cổng đỏ']].forEach(function(it){
-    var b=document.createElement('button'); b.type='button'; b.dataset.spaceBtn=it[0]; b.title='Nền: '+it[1]; b.setAttribute('aria-label','Nền '+it[1]);
-    b.addEventListener('click',function(){setSpace(it[0]);}); picker.appendChild(b);
+  var spaceNames={gate:'Cổng tím',dungeon:'Dungeon xanh',rain:'Đêm mưa',ember:'Cổng đỏ',frost:'Băng giá',void:'Hư không'};
+  Object.keys(spaceNames).forEach(function(key){
+    var b=document.createElement('button'); b.type='button'; b.dataset.spaceBtn=key; b.title='Nền: '+spaceNames[key]; b.setAttribute('aria-label','Nền '+spaceNames[key]);
+    b.innerHTML='<span class="space-thumb"></span><span class="space-name">'+spaceNames[key]+'</span>';
+    b.addEventListener('click',function(){setSpace(key);}); picker.appendChild(b);
   });
-  document.body.appendChild(picker);
+  var pickerHost=document.getElementById('spacePickerHost');
+  if(pickerHost) pickerHost.appendChild(picker); else document.body.appendChild(picker);
   function setSpace(name){
     document.documentElement.dataset.space=name;
     picker.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.spaceBtn===name?'true':'false');});
+    var nowName=document.getElementById('spaceNowName'); if(nowName) nowName.textContent=spaceNames[name]||name;
     try{localStorage.setItem('soloSpace',name);}catch(_){}
   }
   var savedSpace='gate'; try{savedSpace=localStorage.getItem('soloSpace')||'gate';}catch(_){}
-  setSpace(['gate','dungeon','rain','ember'].indexOf(savedSpace)>-1?savedSpace:'gate');
-  ['nhac','xephang','hoso','banbe','huongdan'].forEach(function(n){
+  setSpace(spaceNames[savedSpace]?savedSpace:'gate');
+  ['nen','nhac','xephang','hoso','banbe','huongdan'].forEach(function(n){
     var p=document.getElementById('panel-'+n); if(!p) return;
     var x=document.createElement('button'); x.type='button'; x.className='drawer-close'; x.textContent='✕';
     x.setAttribute('aria-label','Đóng panel'); x.addEventListener('click',function(){showTab('hoc');});
@@ -4396,15 +4466,15 @@
   var arenaEl=document.getElementById('arena');
   function proxy(label,title,targetId,cls){
     var b=document.createElement('button'); b.type='button'; b.className='dock-proxy '+(cls||'');
-    b.textContent=label; b.title=title; b.hidden=true;
+    b.innerHTML='<span class="dock-ic">'+label+'</span>'+title.split(' ')[0]; b.title=title; b.setAttribute('aria-label',title); b.hidden=true;
     b.addEventListener('click',function(){var t=document.getElementById(targetId); if(t) t.click();});
     nav.appendChild(b); return b;
   }
-  var dCam=proxy('📷','Bật/tắt cam','camToggleBtn'),
-      dMic=proxy('🎙','Bật/tắt mic','micToggleBtn'),
-      dSpk=proxy('🔊','Tắt/mở tiếng đối thủ','speakerToggleBtn'),
-      dChat=proxy('💬','Chat với đối thủ','chatToggleBtn'),
-      dLeave=proxy('🚪','Rời phòng','leaveBtn','dock-leave');
+  var dCam=proxy('📷','Cam','camToggleBtn'),
+      dMic=proxy('🎙','Mic','micToggleBtn'),
+      dSpk=proxy('🔊','Tiếng','speakerToggleBtn'),
+      dChat=proxy('💬','Chat','chatToggleBtn'),
+      dLeave=proxy('🚪','Rời','leaveBtn','dock-leave');
   setInterval(function(){
     var inRoom=arenaEl&&!arenaEl.hidden;
     [dCam,dMic,dSpk,dChat,dLeave].forEach(function(b){b.hidden=!inRoom;});
@@ -4412,6 +4482,48 @@
     if(ct) dCam.classList.toggle('on',ct.getAttribute('aria-pressed')==='true');
     if(mt) dMic.classList.toggle('on',mt.getAttribute('aria-pressed')==='true');
   },600);
+
+  /* ===== HUD chu vi kiểu LifeAt: trái cấp/hạng/XP/streak, phải phòng/mời/fullscreen ===== */
+  var hudL=document.createElement('div'); hudL.className='hud-cluster hud-left';
+  hudL.innerHTML='<span class="hud-rank" id="hudRank">Hạng E</span><span class="hud-xp" id="hudXp">0 XP</span><span class="hud-streak" id="hudStreak">🔥 0 ngày</span>';
+  document.body.appendChild(hudL);
+  var hudR=document.createElement('div'); hudR.className='hud-cluster hud-right';
+  hudR.innerHTML='<span class="hud-avatar" id="hudAvatar">S</span><span class="hud-room" id="hudRoom">Chưa vào phòng</span><button type="button" id="hudInviteBtn">Mời bạn</button><button type="button" id="hudFullBtn" aria-label="Toàn màn hình">⛶</button>';
+  document.body.appendChild(hudR);
+  document.getElementById('hudInviteBtn').addEventListener('click',function(){
+    var t=document.getElementById('copyInviteBtn');
+    if(arenaEl&&!arenaEl.hidden&&t) t.click(); else showTab('banbe');
+  });
+  document.getElementById('hudFullBtn').addEventListener('click',function(){
+    if(document.fullscreenElement) document.exitFullscreen();
+    else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  });
+  var chatFab=document.createElement('button'); chatFab.type='button'; chatFab.className='chat-fab'; chatFab.id='chatFabBtn';
+  chatFab.innerHTML='💬<span class="dot-new"></span>'; chatFab.setAttribute('aria-label','Chat với đối thủ'); chatFab.hidden=true;
+  document.body.appendChild(chatFab);
+  chatFab.addEventListener('click',function(){
+    var t=document.getElementById('chatToggleBtn'); if(t) t.click();
+    chatFab.classList.remove('has-new');
+    if(opp&&opp.classList.contains('chat-open')) opp.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  var vol=document.getElementById('musicVolume');
+  if(vol) vol.addEventListener('input',function(){
+    try{ frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[Number(vol.value)]}),'*'); }catch(_){}
+  });
+  setInterval(function(){
+    var rank=document.getElementById('profileRank'), xp=document.getElementById('pfStatXp'),
+        streak=document.getElementById('streakBadgeText'), name=document.getElementById('profileName'),
+        code=document.getElementById('roomCodeText');
+    if(rank) document.getElementById('hudRank').textContent=rank.textContent;
+    if(xp) document.getElementById('hudXp').textContent=xp.textContent+' XP';
+    if(streak) document.getElementById('hudStreak').textContent='🔥 '+streak.textContent.replace(/^Chuỗi /,'');
+    if(name&&name.textContent.trim()) document.getElementById('hudAvatar').textContent=name.textContent.trim().charAt(0).toUpperCase();
+    var inRoom=arenaEl&&!arenaEl.hidden;
+    document.getElementById('hudRoom').textContent=(inRoom&&code&&code.textContent.trim())?code.textContent.trim():'Chưa vào phòng';
+    chatFab.hidden=!inRoom;
+    var tg=document.getElementById('chatToggleBtn');
+    if(tg) chatFab.classList.toggle('has-new',tg.classList.contains('has-new'));
+  },800);
   try{
     var saved=localStorage.getItem('soloMusic');
     if(saved&&saved.indexOf('yt:')!==0) urlIn.value=saved;
