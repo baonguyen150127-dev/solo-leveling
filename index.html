@@ -466,6 +466,26 @@
     }
   }
 
+
+  /* ---------- Phòng 4 người ---------- */
+  .members-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+  .member-card{border:1px solid var(--line);border-radius:10px;background:rgba(8,12,26,.82);overflow:hidden;min-width:0}
+  .member-card.leading{border-color:rgba(255,201,77,.8);box-shadow:0 0 16px rgba(255,201,77,.14)}
+  .member-card.me{border-color:rgba(56,225,255,.55)}
+  .member-cam{position:relative;aspect-ratio:16/9;background:radial-gradient(circle at 50% 35%,#16224a,#0a1020 75%)}
+  .member-cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+  .member-cam video.mirror{transform:scaleX(-1)}
+  .member-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12.5px;font-weight:600;text-align:center;padding:10px}
+  .member-info{padding:9px 12px 11px;text-align:center}
+  .member-rank{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--gold)}
+  .member-name{font-weight:900;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .member-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .member-clock{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(24px,5vw,34px);font-variant-numeric:tabular-nums;line-height:1.15;color:#fff}
+  .member-card.leading .member-clock{color:var(--gold)}
+  .room-rank{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:rgba(8,12,26,.7);font-size:14px}
+  .room-rank b{color:var(--gold)}
+  .invite-link{display:block;margin-top:8px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--cyan);word-break:break-all}
+  @media (max-width:640px){.members-grid{grid-template-columns:1fr}}
   /* ---------- Hunter profile ---------- */
   .profile-card{margin-bottom:16px}
   .profile-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between}
@@ -875,7 +895,7 @@
       <span class="kicker"><span class="dot"></span>[ Hệ thống ] Nhiệm vụ solo giờ học</span>
       <h1><span class="solo">Solo</span><span class="leveling">Leveling</span></h1>
       <p class="tagline">Ai học <span class="hl">lâu hơn</span>, người đó <span class="hl2">lên hạng</span>.</p>
-      <p class="lead">Mở cổng, gửi link trang này kèm mã phòng cho bạn bè. Hai máy kết nối trực tiếp: thấy đối thủ đang học hay tạm dừng, đồng hồ chạy song song, thả lời thách — bật cam nếu muốn nhìn nhau học. Mất kết nối vẫn đọ được bằng mã phòng và mã kết quả như cũ.</p>
+      <p class="lead">Mở cổng, gửi link mời cho bạn bè — bấm link là vào thẳng phòng tối đa 4 người: thấy nhau đang học hay tạm dừng, đồng hồ chạy song song, xếp hạng trong phòng, bật cam/mic nếu muốn. Mất kết nối vẫn đọ được bằng mã phòng và mã kết quả như cũ.</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-sm" href="#lobbyCard" style="width:auto">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 12.5 5 22"/><path d="M21 3l-9.5 9.5"/><path d="M15 3h6v6"/><path d="M9.5 12.5 19 22"/><path d="M3 3l9.5 9.5"/><path d="M9 3H3v6"/></svg>
@@ -888,7 +908,7 @@
       </div>
       <div class="hero-stats">
         <div class="stat"><b><span class="cy">E → S</span></b>thang hạng thợ săn</div>
-        <div class="stat"><b>2 người</b>đối đầu trực tiếp, cam tùy chọn</div>
+        <div class="stat"><b>4 người</b>học chung trực tiếp, cam tùy chọn</div>
         <div class="stat"><b><span class="gd">0</span></b>tài khoản — ai có link cũng vào</div>
       </div>
     </div>
@@ -1068,11 +1088,11 @@
           <div class="field">
             <label for="roomCodeInput">Mã phòng bạn bè gửi</label>
             <input type="text" id="roomCodeInput" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PHONG-XXXX-XXXX-XXXX" />
-            <p class="hint">Dán nguyên mã vào đây. Vào muộn vẫn được — giờ của bạn tính từ lúc bạn vào phòng.</p>
+            <p class="hint">Dán nguyên mã vào đây, hoặc bấm link mời bạn bè gửi là vào thẳng phòng. Vào muộn vẫn được — giờ tính từ lúc bạn vào.</p>
           </div>
           <button type="submit" class="btn btn-primary">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
-            Vào trận solo
+            Vào phòng
           </button>
         </form>
       </section>
@@ -1094,7 +1114,7 @@
         <!-- Đối thủ trực tiếp qua WebRTC -->
         <div class="opp-panel" id="oppPanel" hidden>
           <div class="opp-head">
-            <h3>Đối thủ trực tiếp</h3>
+            <h3>Phòng học trực tiếp · tối đa 4 người</h3>
             <span class="conn-pill busy" id="connPill"><span class="dot"></span><span id="connPillText">Đang kết nối…</span></span>
           </div>
 
@@ -1107,48 +1127,10 @@
             </button>
           </div>
 
-          <div class="duel" id="duelBox" hidden>
-            <div class="duel-side" id="duelMe">
-              <div class="duel-who">Bạn</div>
-              <div class="duel-name" id="duelMyName">—</div>
-              <div class="duel-subject" id="duelMySubject">—</div>
-              <div class="duel-clock" id="duelMyClock">00:00</div>
-              <span class="status-chip" id="duelMyStatus">Đang chờ</span>
-            </div>
-            <div class="duel-mid">
-              <span class="duel-vs">VS</span>
-              <span class="duel-diff" id="duelDiff">ngang nhau</span>
-            </div>
-            <div class="duel-side" id="duelOpp">
-              <div class="duel-who">Đối thủ</div>
-              <div class="duel-name" id="duelOppName">—</div>
-              <div class="duel-subject" id="duelOppSubject">—</div>
-              <div class="duel-clock" id="duelOppClock">00:00</div>
-              <span class="status-chip" id="duelOppStatus">Đang chờ</span>
-            </div>
-          </div>
-
+          <div class="members-grid" id="membersGrid" aria-label="Thành viên trong phòng"></div>
+          <div class="room-rank" id="roomRank" hidden></div>
           <div class="verdict" id="duelVerdict" hidden></div>
 
-          <div class="cam-grid">
-            <div class="cam-box">
-              <video id="localVideo" class="mirror" autoplay muted playsinline hidden></video>
-              <div class="cam-placeholder" id="localCamPlaceholder">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-                <span>Cam của bạn đang tắt</span>
-              </div>
-              <span class="cam-label" id="localCamLabel">Bạn</span>
-            </div>
-            <div class="cam-box">
-              <video id="remoteVideo" autoplay playsinline hidden></video>
-              <audio id="remoteAudio" autoplay></audio>
-              <div class="cam-placeholder" id="remoteCamPlaceholder">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-                <span id="remoteCamPlaceholderText">Đối thủ chưa bật cam</span>
-              </div>
-              <span class="cam-label" id="remoteCamLabel">Đối thủ</span>
-            </div>
-          </div>
           <div class="opp-actions">
             <button type="button" class="btn btn-arena-ghost btn-sm" id="camToggleBtn" aria-pressed="false">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
@@ -1160,11 +1142,11 @@
             </button>
             <button type="button" class="btn btn-arena-ghost btn-sm" id="speakerToggleBtn" aria-pressed="false">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-              <span id="speakerToggleText">Tắt tiếng đối thủ</span>
+              <span id="speakerToggleText">Tắt tiếng phòng</span>
             </button>
           </div>
-          <p class="opp-note" id="micStatus" style="margin-top:9px;font-size:12.5px">Mic của bạn: đang tắt · Mic đối thủ: đang tắt</p>
-          <p class="opp-note" style="margin-top:9px;font-size:12.5px">Cam và mic hoàn toàn tùy chọn, chỉ truyền trực tiếp giữa hai máy khi bạn bấm bật, tắt bất cứ lúc nào. Bật mic là hai bên nói chuyện được với nhau; không bật cam/mic vẫn đấu bình thường.</p>
+          <p class="opp-note" id="micStatus" style="margin-top:9px;font-size:12.5px">Mic của bạn: đang tắt</p>
+          <p class="opp-note" style="margin-top:9px;font-size:12.5px">Cam và mic hoàn toàn tùy chọn, mặc định tắt, chỉ truyền trực tiếp giữa các máy trong phòng khi bạn bấm bật. Đông người thì cam tự hạ độ phân giải cho nhẹ máy.</p>
 
           <div class="reaction-row" id="reactionRow" role="group" aria-label="Thả reaction và lời thách">
             <button type="button" class="reaction-btn" data-reaction="Cố lên, sắp thắng rồi!">Cố lên!</button>
@@ -1175,11 +1157,11 @@
             <button type="button" class="reaction-btn" data-reaction="Quyết chiến tới phút cuối!">Quyết chiến!</button>
           </div>
           <div class="chat-log" id="chatLog" aria-label="Đoạn chat trong trận đấu" aria-live="polite">
-            <p class="chat-empty" id="chatEmpty">Chưa có tin nhắn nào. Nhắn gì đó cho đối thủ đi!</p>
+            <p class="chat-empty" id="chatEmpty">Chưa có tin nhắn nào. Nhắn gì đó cho cả phòng đi!</p>
           </div>
           <p class="opp-note" style="margin-top:7px;font-size:12.5px">Đoạn chat chỉ giữ trong session học này — thoát phòng là xóa, không lưu lại.</p>
           <form class="msg-row" id="msgForm">
-            <input type="text" id="msgInput" maxlength="80" autocomplete="off" placeholder="Nhắn lời thách ngắn cho đối thủ…" aria-label="Nhắn lời thách ngắn cho đối thủ" />
+            <input type="text" id="msgInput" maxlength="80" autocomplete="off" placeholder="Nhắn cho cả phòng…" aria-label="Nhắn cho cả phòng" />
             <button type="submit" class="btn btn-primary btn-sm" id="msgSendBtn" style="width:auto">Gửi</button>
           </form>
           <div class="reaction-toast" id="reactionToast" role="status" aria-live="polite" hidden></div>
@@ -1224,7 +1206,7 @@
         </div>
 
         <div class="ticket" id="roomTicket">
-          <div class="t-label">Mã phòng — gửi kèm link trang này cho bạn bè</div>
+          <div class="t-label">Link mời — gửi link này, bạn bè bấm là vào thẳng phòng (tối đa 4 người)</div>
           <div class="t-row">
             <span class="t-code" id="roomCodeText"></span>
             <button type="button" class="btn btn-primary btn-sm" id="copyRoomBtn">
@@ -1233,10 +1215,10 @@
             </button>
             <button type="button" class="btn btn-arena-ghost btn-sm" id="copyInviteBtn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
-              <span>Sao chép lời mời</span>
+              <span>Sao chép link mời</span>
             </button>
           </div>
-          <p id="roomTicketNote"></p>
+          <span class="invite-link" id="inviteLinkText"></span><p id="roomTicketNote"></p>
         </div>
 
         <p class="arena-note">Giờ học tính theo đồng hồ thật: khóa màn hình hay chuyển app vẫn tính tiếp. Lỡ out hay tải lại trang cũng không sao: mở lại trang, bấm “Vào lại phòng đang đấu” là quay về đúng phòng này, giờ học và trạng thái tạm dừng giữ nguyên.</p>
@@ -1247,7 +1229,7 @@
       <!-- Leaderboard -->
       <section class="card" aria-label="Bảng xếp hạng">
         <h2>Bảng xếp hạng thợ săn</h2>
-        <p class="sub">Đấu trực tiếp thì kết quả hai bên <b>tự vào bảng</b> khi chốt giờ. Mất kết nối, mỗi người gửi <b>mã kết quả</b> (KQ-) dán vào đây để so giờ như cũ.</p>
+        <p class="sub">Học trực tiếp thì kết quả cả phòng <b>tự vào bảng</b> khi chốt giờ. Mất kết nối, mỗi người gửi <b>mã kết quả</b> (KQ-) dán vào đây để so giờ như cũ.</p>
         <div id="lbBody">
           <div class="lb-empty" id="lbEmpty">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg>
@@ -1291,8 +1273,8 @@
           <li><b>Vào muộn</b> thì giờ tính từ lúc vào, không được cộng bù.</li>
           <li><b>Dừng sớm</b> vẫn có mã kết quả, xếp hạng theo tổng giờ học thật.</li>
           <li><b>Chống treo máy</b> (nếu chủ phòng bật): mỗi 15 phút phải xác nhận còn học.</li>
-          <li><b>Đấu trực tiếp 2 người:</b> khách dán mã phòng là hai máy nối thẳng với nhau — thấy trạng thái, đồng hồ đối thủ, thả reaction và tự phân thắng thua khi cả hai chốt giờ.</li>
-          <li><b>Cam tùy chọn:</b> chỉ bật khi bạn bấm, truyền trực tiếp giữa hai máy, không lưu lại, tắt bất cứ lúc nào. Không cam vẫn đấu bình thường.</li>
+          <li><b>Phòng trực tiếp tối đa 4 người:</b> bấm link mời là vào thẳng phòng — thấy trạng thái, đồng hồ từng người, xếp hạng trong phòng, chat/reaction cả phòng.</li>
+          <li><b>Cam tùy chọn:</b> chỉ bật khi bạn bấm, truyền trực tiếp giữa các máy trong phòng, không lưu lại, tắt bất cứ lúc nào. Không cam vẫn đấu bình thường.</li>
           <li><b>Mất kết nối</b> không mất giờ: học tiếp bằng mã phòng, xong so nhau bằng mã kết quả.</li>
         </ul>
       </section>
@@ -1437,7 +1419,7 @@
       <div class="step">
         <div class="n">2</div>
         <h3>Cùng vào cổng, thấy nhau học</h3>
-        <p>Bạn bè mở link, dán mã phòng, nhập tên là hai máy kết nối trực tiếp: thấy đối thủ đang học hay tạm dừng, đồng hồ chạy song song, thả lời thách, bật cam nếu muốn.</p>
+        <p>Bạn bè bấm link mời là vào thẳng phòng tối đa 4 người: thấy nhau đang học hay tạm dừng, đồng hồ chạy song song, xếp hạng trong phòng, bật cam/mic nếu muốn.</p>
       </div>
       <div class="step">
         <div class="n">3</div>
@@ -2417,23 +2399,27 @@
       .then(function(){ loadGlobalLeaderboard(); loadFriends(); });
   });
 
-  /* ================= Đối thủ trực tiếp (WebRTC / PeerJS) =================
-     Mã phòng làm peer ID của chủ phòng (tiền tố solo-leveling-), khách nhập
-     mã là nối data channel thẳng tới chủ phòng qua broker PeerJS cloud.
-     Thấy trạng thái + đồng hồ đối thủ, thả reaction, bật cam tùy chọn.
-     Không nối được thì luồng mã phòng / mã kết quả cũ vẫn nguyên làm dự phòng. */
-  var peer = null, dataConn = null, opponent = null;
+  /* ================= Phòng trực tiếp 4 người (WebRTC / PeerJS) =================
+     Kiến trúc host-relay: khách chỉ nối data channel tới chủ phòng (peer ID
+     từ mã phòng), chủ chuyển tiếp state/chat/reaction cho các khách còn lại
+     và gửi roster (peer ID từng người). Cam/mic gọi trực tiếp từng cặp theo
+     roster. Nhẹ hơn mesh data, một người rớt không sập phòng.
+     Tối ưu: state 1,8s (2 người) / 3s (3-4 người), gói gọn bỏ name/subject
+     sau lần đầu, cam hạ độ phân giải + giới hạn bitrate theo số người,
+     render chỉ cập nhật text khi đổi, không blur chồng ô cam. */
+  var MAX_MEMBERS = 4;
+  var peer = null, opponent = null; // opponent = đối thủ dẫn đầu, giữ tương thích chốt giờ/XP
+  var members = {};                 // peerId -> thành viên khác
+  var myPeerId = null, hostPeerId = null, hostConn = null;
   var connState = "off"; // off | waiting | connecting | connected | closed | error
-  var connError = "", camError = "", micError = "", remotePeerId = null;
-  var localStream = null, camOn = false, micOn = false, speakerOn = true, outgoingCall = null, incomingCall = null;
+  var connError = "", camError = "", micError = "", roomFull = false;
+  var localStream = null, camOn = false, micOn = false, speakerOn = true;
+  var outgoingCalls = {}, incomingCalls = {};
   var lastStateSentAt = 0, lastReactionSentAt = 0, toastTimer = null;
   var stateSeq = 0, bootId = Math.random().toString(36).slice(2,10);
   var peerGeneration = 0, connTimeout = null, verdictAnnounced = false;
-  var connectAttempts = 0, retryTimer = null, dataConnSince = 0, lastDataAt = 0;
-  var lastPeerSetupAt = 0, lastWatchdogAt = 0, lastCallMeAt = 0;
-  // ICE rõ ràng: STUN + TURN dự phòng. Thiếu TURN thì hai máy khác mạng/NAT
-  // chặt thấy nhau qua broker (hiện tên đối thủ) nhưng data channel/cam
-  // không bao giờ mở — đúng lỗi vào phòng muộn 28/12.
+  var connectAttempts = 0, retryTimer = null, lastDataAt = 0;
+  var lastPeerSetupAt = 0, lastWatchdogAt = 0;
   var ICE_SERVERS = [
     { urls:"stun:stun.l.google.com:19302" },
     { urls:"stun:stun1.l.google.com:19302" },
@@ -2444,12 +2430,52 @@
     { urls:"turn:openrelay.metered.ca:443?transport=tcp", username:"openrelayproject", credential:"openrelayproject" }
   ];
   function peerOptions(){ return { debug:0, config:{ iceServers:ICE_SERVERS, iceCandidatePoolSize:4 } }; }
-  // Tự nối lại có giới hạn: khách vào sau/chủ vào lại không phải bấm tay.
+  function memberIds(){ return Object.keys(members); }
+  function memberCount(){ return 1 + memberIds().length; }
+  function inviteLink(code){
+    var base = (location.protocol === "http:" || location.protocol === "https:")
+      ? location.origin + location.pathname
+      : "https://baonguyen150127-dev.github.io/solo-leveling/";
+    return base + "?room=" + encodeURIComponent(code);
+  }
+  // Bấm link mời là vào thẳng phòng: tên hồ sơ, chưa có thì tên tạm lưu lại.
+  function autoJoinFromLink(){
+    var raw = null;
+    try{
+      raw = new URLSearchParams(location.search).get("room");
+      if (!raw && location.hash.indexOf("room=") > -1)
+        raw = decodeURIComponent(location.hash.split("room=")[1].split("&")[0]);
+    }catch(e){}
+    if (!raw) return;
+    var parsed = parseRoomCode(raw);
+    if (!parsed){
+      selectTab("join");
+      $("roomCodeInput").value = raw;
+      showError("Link mời không đọc được mã phòng. Kiểm tra lại link, hoặc nhập mã tay ở đây.");
+      return;
+    }
+    var code = groupCode("PHONG", normalizeCode(raw, "PHONG"));
+    var saved = loadActiveRoom();
+    if (saved && saved.code && normalizeCode(saved.code, "PHONG") === normalizeCode(code, "PHONG")){
+      resumeActiveRoom(); return;
+    }
+    var name = (profile.name || $("joinName").value || "").trim();
+    if (!name){
+      try{ name = localStorage.getItem("soloTempName") || ""; }catch(e){}
+      if (!name){
+        name = "Thợ săn " + (100 + Math.floor(Math.random()*900));
+        try{ localStorage.setItem("soloTempName", name); }catch(e){}
+      }
+    }
+    $("joinName").value = name; $("hostName").value = name;
+    enterRoom(parsed, name, code, false, false);
+  }
   function schedulePeerRetry(delayMs){
-    if (!room || room.isSolo || !room.code) return false;
+    if (!room || room.isSolo || !room.code || roomFull) return false;
     if (connectAttempts >= 12){ connectAttempts = 0; delayMs = 60000; }
     if (retryTimer) return true;
-    connState = room.isHost ? "waiting" : "connecting"; connError = "";
+    connState = room.isHost ? (memberIds().length ? "connected" : "waiting") : "connecting";
+    connError = "";
     renderOpponent(Date.now());
     retryTimer = setTimeout(function(){
       retryTimer = null;
@@ -2479,34 +2505,53 @@
   function myStudiedSec(now){
     return room ? Math.floor(studiedMs(room, now || Date.now()) / 1000) : 0;
   }
-  function opponentStudiedSec(now){
-    if (!opponent) return 0;
-    var sec = opponent.studiedSec;
-    if (!opponent.finished && (opponent.status === "studying" || opponent.status === "away")){
-      sec += Math.min(180, Math.max(0, (now - opponent.receivedAt) / 1000));
+  function memberStudiedSec(m, now){
+    if (!m) return 0;
+    var sec = m.studiedSec || 0;
+    if (!m.finished && (m.status === "studying" || m.status === "away")){
+      sec += Math.min(180, Math.max(0, (now - m.receivedAt) / 1000));
     }
     if (room && room.durationMin > 0) sec = Math.min(sec, room.durationMin * 60);
     return Math.floor(sec);
   }
-  function sendData(obj){
-    if (dataConn && dataConn.open){
-      try{ dataConn.send(obj); return true; }catch(e){ return false; }
+  function opponentStudiedSec(now){ return memberStudiedSec(opponent, now); }
+  function refreshOpponent(now){
+    var best = null, bestSec = -1;
+    memberIds().forEach(function(id){
+      var m = members[id], sec = memberStudiedSec(m, now);
+      if (sec > bestSec){ bestSec = sec; best = m; }
+    });
+    opponent = best;
+  }
+  // Gửi cho cả phòng: chủ broadcast từng khách, khách gửi chủ (chủ relay tiếp).
+  function sendData(obj, exceptId){
+    var sent = false;
+    if (room && room.isHost){
+      memberIds().forEach(function(id){
+        if (id === exceptId) return;
+        var c = members[id].conn;
+        if (c && c.open){ try{ c.send(obj); sent = true; }catch(e){} }
+      });
+    } else if (hostConn && hostConn.open){
+      try{ hostConn.send(obj); sent = true; }catch(e){}
     }
-    return false;
+    return sent;
   }
   function sendState(force){
     if (!room || connState !== "connected") return;
     var now = Date.now();
-    if (!force && now - lastStateSentAt < 1800) return;
+    var gap = memberCount() >= 3 ? 3000 : 1800; // đông người gửi thưa hơn
+    if (!force && now - lastStateSentAt < gap) return;
     lastStateSentAt = now;
-    sendData({
-      type:"state", seq:++stateSeq, boot:bootId, sentAt:now,
-      name:room.playerName, subject:room.subject,
-      status:myStatus(), studiedSec:myStudiedSec(now), studiedMs:Math.round(studiedMs(room, now)),
+    var obj = {
+      type:"state", seq:++stateSeq, boot:bootId,
+      status:myStatus(), studiedMs:Math.round(studiedMs(room, now)),
       finished:!!room.finished && !room.spectator,
       resultStatus:(room.resultStatus == null ? null : room.resultStatus),
       camOn:camOn, micOn:micOn
-    });
+    };
+    if (force){ obj.name = room.playerName; obj.subject = room.subject; } // gói thường bỏ tên/môn cho gọn
+    sendData(obj);
   }
   function addChatMessage(who, text, mine){
     chatMessages.push({ who:who, text:text, mine:!!mine });
@@ -2524,7 +2569,7 @@
   function clearChatLog(){
     chatMessages = [];
     var log = $("chatLog");
-    log.innerHTML = '<p class="chat-empty" id="chatEmpty">Chưa có tin nhắn nào. Nhắn gì đó cho đối thủ đi!</p>';
+    log.innerHTML = '<p class="chat-empty" id="chatEmpty">Chưa có tin nhắn nào. Nhắn gì đó cho cả phòng đi!</p>';
   }
   function showToast(who, text){
     var el = $("reactionToast");
@@ -2537,11 +2582,46 @@
     toastTimer = setTimeout(function(){ el.hidden = true; }, 5500);
   }
 
+  function ensureMember(id, name){
+    if (!id || id === myPeerId) return null;
+    if (!members[id]){
+      members[id] = { id:id, name:name || "Thợ săn", subject:room ? room.subject : "",
+        status:"waiting", studiedSec:0, receivedAt:Date.now(), lastDataAt:Date.now(),
+        finished:false, result:null, camOn:false, micOn:false, conn:null, connSince:0,
+        lastCallMeAt:0, el:null, cache:{} };
+      applyCamQuality();
+    } else if (name) members[id].name = String(name).slice(0,24);
+    return members[id];
+  }
+  function dropMember(id, announce){
+    var m = members[id];
+    if (!m) return;
+    if (outgoingCalls[id]){ try{ outgoingCalls[id].close(); }catch(e){} delete outgoingCalls[id]; }
+    if (incomingCalls[id]){ try{ incomingCalls[id].close(); }catch(e){} delete incomingCalls[id]; }
+    if (m.el){ m.el.card.remove(); }
+    delete members[id];
+    refreshOpponent(Date.now());
+    applyCamQuality();
+    if (room && room.isHost){
+      sendRoster();
+      connState = memberIds().length ? "connected" : "waiting";
+      if (announce) showToast("Hệ thống", m.name + " đã rời phòng. Phòng còn " + memberCount() + "/" + MAX_MEMBERS + " người.");
+    }
+    renderOpponent(Date.now());
+  }
+  function sendRoster(){
+    if (!room || !room.isHost) return;
+    var list = [{ id:myPeerId, name:room.playerName }];
+    memberIds().forEach(function(id){ list.push({ id:id, name:members[id].name }); });
+    sendData({ type:"roster", members:list });
+  }
+
   function setupPeerForRoom(resetAttempts){
     if (resetAttempts !== false) connectAttempts = 0;
     lastPeerSetupAt = Date.now();
     teardownPeer(false);
     opponent = null; verdictAnnounced = false; camError = ""; micError = ""; connError = "";
+    roomFull = false;
     $("duelVerdict").hidden = true;
     $("reactionToast").hidden = true;
     if (!room || room.isSolo || !room.code){
@@ -2551,9 +2631,7 @@
     }
     $("oppPanel").hidden = false;
     var gen = ++peerGeneration;
-    var hostPeerId = "solo-leveling-" + normalizeCode(room.code, "PHONG").toLowerCase();
-    remotePeerId = room.isHost ? null : hostPeerId;
-
+    hostPeerId = "solo-leveling-" + normalizeCode(room.code, "PHONG").toLowerCase();
     if (typeof Peer === "undefined"){
       connState = "error";
       connError = "Không tải được thư viện kết nối trực tiếp (mạng chặn CDN). Vẫn học và so kết quả bằng mã phòng / mã kết quả như cũ.";
@@ -2570,51 +2648,44 @@
       renderOpponent(Date.now());
       return;
     }
-    peer.on("open", function(){
+    peer.on("open", function(id){
       if (gen !== peerGeneration) return;
+      myPeerId = id;
       if (room && room.isHost){ connState = "waiting"; renderOpponent(Date.now()); }
       else connectToHost(gen);
     });
     peer.on("connection", function(conn){
-      if (gen !== peerGeneration) return;
-      if (dataConn && dataConn.open){
+      if (gen !== peerGeneration || !room || !room.isHost){ try{ conn.close(); }catch(e){} return; }
+      var guestCount = memberIds().filter(function(id){ return members[id].conn; }).length;
+      if (guestCount >= MAX_MEMBERS - 1){
         conn.on("open", function(){
           try{ conn.send({ type:"room-full" }); }catch(e){}
           setTimeout(function(){ try{ conn.close(); }catch(e){} }, 350);
         });
         return;
       }
-      if (dataConn && !dataConn.open){ try{ dataConn.close(); }catch(e){} }
-      remotePeerId = conn.peer;
-      var metaName = conn.metadata && conn.metadata.name ? String(conn.metadata.name).slice(0,24) : "Đối thủ";
-      opponent = { name:metaName, subject:room ? room.subject : "", status:"waiting",
-                   studiedSec:0, receivedAt:Date.now(), finished:false, result:null, camOn:false, micOn:false };
-      setupDataConn(conn, gen);
+      var metaName = conn.metadata && conn.metadata.name ? String(conn.metadata.name).slice(0,24) : "Thợ săn";
+      var m = ensureMember(conn.peer, metaName);
+      if (m.conn && m.conn !== conn){ try{ m.conn.close(); }catch(e){} }
+      m.conn = conn; m.connSince = Date.now(); m.lastDataAt = Date.now();
+      setupDataConn(conn, gen, conn.peer);
+      renderOpponent(Date.now());
     });
     peer.on("call", function(call){
       if (gen !== peerGeneration){ try{ call.close(); }catch(e){} return; }
-      if (incomingCall && incomingCall !== call){ try{ incomingCall.close(); }catch(e){} }
-      incomingCall = call;
-      try{ call.answer(new MediaStream()); }catch(e){ try{ call.answer(); }catch(e2){} } // cam/mic của mình đi bằng cuộc gọi riêng chiều ngược lại
+      var fromId = call.peer;
+      if (incomingCalls[fromId] && incomingCalls[fromId] !== call){
+        try{ incomingCalls[fromId].close(); }catch(e){}
+      }
+      incomingCalls[fromId] = call;
+      ensureMember(fromId);
+      try{ call.answer(new MediaStream()); }catch(e){ try{ call.answer(); }catch(e2){} }
       call.on("stream", function(stream){
-        if (incomingCall !== call) return;
-        var v = $("remoteVideo"), a = $("remoteAudio");
-        v.muted = !speakerOn; a.muted = !speakerOn;
-        if (stream.getVideoTracks().length){
-          a.srcObject = null;
-          v.srcObject = stream; v.hidden = false;
-          $("remoteCamPlaceholder").hidden = true;
-          var p = v.play(); if (p && p.catch) p.catch(function(){});
-        } else {
-          // Đối thủ chỉ bật mic: phát tiếng qua thẻ audio, ô cam giữ placeholder
-          clearRemoteVideo();
-          a.srcObject = stream;
-          var pa = a.play(); if (pa && pa.catch) pa.catch(function(){});
-        }
-        renderOpponent(Date.now());
+        if (incomingCalls[fromId] !== call) return;
+        attachRemoteStream(fromId, stream);
       });
-      call.on("close", function(){ if (incomingCall === call){ incomingCall = null; clearRemoteMedia(); } });
-      call.on("error", function(){ if (incomingCall === call){ incomingCall = null; clearRemoteMedia(); } });
+      call.on("close", function(){ if (incomingCalls[fromId] === call){ delete incomingCalls[fromId]; clearMemberMedia(fromId); } });
+      call.on("error", function(){ if (incomingCalls[fromId] === call){ delete incomingCalls[fromId]; clearMemberMedia(fromId); } });
     });
     peer.on("disconnected", function(){
       if (gen !== peerGeneration || !peer || peer.destroyed) return;
@@ -2623,7 +2694,6 @@
         renderOpponent(Date.now());
       }
       try{ peer.reconnect(); }catch(e){}
-      // Broker rớt lâu (phòng học dài) mà reconnect không lên: dựng peer mới.
       setTimeout(function(){
         if (gen === peerGeneration && peer && (peer.disconnected || peer.destroyed) && connState !== "connected")
           schedulePeerRetry(500);
@@ -2636,44 +2706,39 @@
   }
 
   function connectToHost(gen){
-    if (!peer || peer.destroyed || !remotePeerId) return;
+    if (!peer || peer.destroyed || !hostPeerId) return;
     connState = "connecting"; connError = "";
     renderOpponent(Date.now());
     var conn;
     try{
-      conn = peer.connect(remotePeerId, { reliable:true, metadata:{ name:room.playerName } });
+      conn = peer.connect(hostPeerId, { reliable:true, metadata:{ name:room.playerName } });
     }catch(e){
       connState = "error";
       connError = "Không mở được kết nối tới chủ phòng. Kiểm tra mạng rồi bấm Kết nối lại, hoặc học bằng mã phòng và so mã kết quả như cũ.";
       renderOpponent(Date.now());
       return;
     }
-    opponent = { name:room.host, subject:room.subject, status:"waiting",
-                 studiedSec:0, receivedAt:Date.now(), finished:false, result:null, camOn:false, micOn:false };
-    setupDataConn(conn, gen);
+    hostConn = conn;
+    ensureMember(hostPeerId, room.host);
+    setupDataConn(conn, gen, hostPeerId);
     if (connTimeout) clearTimeout(connTimeout);
     connTimeout = setTimeout(function(){
-      if (gen === peerGeneration && connState === "connecting"){
-        // ICE có thể treo ở lần thử đầu (NAT/TURN chậm): tự thử lại peer mới
-        // thay vì báo lỗi ngay. Chỉ báo lỗi khi đã hết lượt tự nối.
+      if (gen === peerGeneration && connState === "connecting" && !roomFull){
         if (!schedulePeerRetry(1000)){
           connState = "error";
-          connError = "Không thấy chủ phòng trực tuyến. Kiểm tra lại mã, nhờ chủ phòng giữ trang phòng đang mở, rồi bấm Kết nối lại — hoặc học bằng mã phòng và so mã kết quả như cũ.";
+          connError = "Không thấy chủ phòng trực tuyến. Kiểm tra lại link/mã, nhờ chủ phòng giữ trang phòng đang mở, rồi bấm Kết nối lại.";
           renderOpponent(Date.now());
         }
       }
     }, 14000);
   }
 
-  function setupDataConn(conn, gen){
-    dataConn = conn; dataConnSince = Date.now();
-    // ICE failed/disconnected kéo dài = kênh chết dù chưa có close:
-    // khách tự nối lại, chủ dọn kênh treo để nhận lần vào sau.
+  function setupDataConn(conn, gen, memberId){
     setTimeout(function(){
-      if (gen !== peerGeneration || dataConn !== conn || !conn.peerConnection) return;
+      if (gen !== peerGeneration || !conn.peerConnection) return;
       conn.peerConnection.addEventListener("iceconnectionstatechange", function(){
         var st = conn.peerConnection && conn.peerConnection.iceConnectionState;
-        if (gen !== peerGeneration || dataConn !== conn) return;
+        if (gen !== peerGeneration) return;
         if (st === "failed"){
           if (room && !room.isHost) schedulePeerRetry(1000);
           else { try{ conn.close(); }catch(e){} }
@@ -2684,35 +2749,42 @@
       if (gen !== peerGeneration) return;
       if (connTimeout) clearTimeout(connTimeout);
       connState = "connected"; connError = ""; connectAttempts = 0; lastDataAt = Date.now();
+      var m = members[memberId]; if (m) m.lastDataAt = Date.now();
       sendState(true);
-      if (camOn || micOn) startOutgoingCall();
-      showToast("Hệ thống", "Đã kết nối trực tiếp với đối thủ. Quyết chiến thôi!");
+      if (room.isHost){
+        sendRoster();
+        showToast("Hệ thống", (m ? m.name : "Thợ săn") + " đã vào phòng (" + memberCount() + "/" + MAX_MEMBERS + ").");
+      } else {
+        showToast("Hệ thống", "Đã vào phòng trực tiếp. Quyết chiến thôi!");
+      }
+      if (camOn || micOn) startOutgoingCalls();
       beep(880, 140); beep(1174, 200, 150);
       renderOpponent(Date.now());
     });
     conn.on("data", function(data){
       if (gen !== peerGeneration) return;
-      handlePeerData(data);
+      handlePeerData(data, memberId);
     });
     conn.on("close", function(){
-      if (gen !== peerGeneration || dataConn !== conn) return;
-      dataConn = null;
-      clearRemoteMedia();
-      if (opponent) opponent.status = "offline";
-      if (room && room.isHost && !(opponent && opponent.result)){
-        opponent = null; remotePeerId = null;
-        connState = "waiting"; connError = "";
-      } else if (connState === "connected"){
+      if (gen !== peerGeneration) return;
+      if (room && room.isHost){
+        var m = members[memberId];
+        if (m && m.conn === conn) dropMember(memberId, true);
+      } else if (!roomFull && connState === "connected"){
         connState = "closed";
-        connError = (room && room.finished && opponent && opponent.result) ? ""
-          : "Đối thủ đã rời phòng hoặc mất kết nối. Giờ của bạn vẫn tính bình thường — học xong so nhau bằng mã kết quả ở bảng xếp hạng nếu cần.";
+        connError = room && room.finished ? ""
+          : "Mất kết nối tới chủ phòng. Giờ của bạn vẫn tính — đang tự nối lại…";
+        schedulePeerRetry(1500);
       }
       renderOpponent(Date.now());
     });
     conn.on("error", function(){
-      if (gen !== peerGeneration || dataConn !== conn) return;
-      if (connState !== "connected"){
-        if (!(room && !room.isHost && schedulePeerRetry(1500))){
+      if (gen !== peerGeneration) return;
+      if (room && room.isHost){
+        var m = members[memberId];
+        if (m && m.conn === conn && !conn.open) dropMember(memberId, false);
+      } else if (connState !== "connected" && !roomFull){
+        if (!schedulePeerRetry(1500)){
           connState = "error";
           connError = "Kết nối trực tiếp bị lỗi. Bấm Kết nối lại, hoặc học bằng mã phòng và so mã kết quả như cũ.";
           renderOpponent(Date.now());
@@ -2724,24 +2796,21 @@
   function handlePeerError(err){
     var type = err && err.type ? err.type : "";
     if (type === "peer-unavailable"){
-      // Chủ phòng có thể đang đăng ký lại sau khi rớt broker/vào lại:
-      // khách chờ và tự thử lại thay vì chết ngay ở lần đầu.
       if (room && !room.isHost && connState !== "connected" && schedulePeerRetry(3500)) return;
       connState = "error";
-      connError = "Không thấy chủ phòng trực tuyến (mã đúng nhưng chủ phòng chưa mở phòng, đã đóng trang, hoặc mất mạng). Nhờ chủ phòng mở lại phòng rồi bấm Kết nối lại — hoặc học bằng mã phòng và so mã kết quả như cũ.";
+      connError = "Không thấy chủ phòng trực tuyến (chủ phòng chưa mở phòng, đã đóng trang, hoặc mất mạng). Nhờ chủ phòng mở lại phòng rồi bấm Kết nối lại.";
     } else if (type === "unavailable-id"){
-      // Chủ thoát/vào lại: broker còn giữ ID cũ một lúc. Tự giành lại.
       if (room && room.isHost && schedulePeerRetry(4000)) return;
       connState = "error";
-      connError = "Mã phòng này đang được một máy/tab khác giữ kết nối trực tiếp. Đóng tab phòng cũ rồi bấm Kết nối lại, hoặc tạo phòng mới. Luồng mã kết quả vẫn dùng được.";
+      connError = "Mã phòng này đang được một máy/tab khác giữ kết nối trực tiếp. Đóng tab phòng cũ rồi bấm Kết nối lại, hoặc tạo phòng mới.";
     } else if (type === "browser-incompatible"){
       connState = "error";
       connError = "Trình duyệt này không hỗ trợ kết nối trực tiếp WebRTC. Vẫn học và so kết quả bằng mã như cũ.";
     } else if (type === "network" || type === "server-error" || type === "socket-error" || type === "socket-closed"){
-      if (connState === "connected") return; // data channel có thể vẫn sống
+      if (connState === "connected") return;
       if (schedulePeerRetry(3500)) return;
       connState = "error";
-      connError = "Mất kết nối tới máy chủ ghép nối. Kiểm tra mạng rồi bấm Kết nối lại — hoặc học bằng mã phòng và so mã kết quả như cũ.";
+      connError = "Mất kết nối tới máy chủ ghép nối. Kiểm tra mạng rồi bấm Kết nối lại.";
     } else {
       if (connState === "connected") return;
       connState = "error";
@@ -2750,116 +2819,229 @@
     renderOpponent(Date.now());
   }
 
-  function handlePeerData(data){
+  function handlePeerData(data, fromId){
     if (!data || typeof data !== "object" || !room) return;
     lastDataAt = Date.now();
-    if (data.type === "call-me"){
-      if ((camOn || micOn) && connState === "connected") startOutgoingCall();
+    var sender = members[fromId];
+    if (sender) sender.lastDataAt = Date.now();
+
+    if (data.type === "room-full"){
+      roomFull = true;
+      connState = "error";
+      connError = "Phòng đã đủ " + MAX_MEMBERS + " người. Nhờ chủ phòng tạo phòng mới, hoặc học bằng mã kết quả như cũ.";
+      if (hostConn){ try{ hostConn.close(); }catch(e){} hostConn = null; }
+      renderOpponent(Date.now());
       return;
     }
-    if (data.type === "room-full"){
-      connState = "error";
-      connError = "Phòng đã có đủ 2 người đang đấu trực tiếp. Bạn vẫn học được bằng mã phòng này và so kết quả bằng mã kết quả.";
-      if (dataConn){ try{ dataConn.close(); }catch(e){} dataConn = null; }
+    if (data.type === "roster" && !room.isHost && Array.isArray(data.members)){
+      var seen = {};
+      data.members.slice(0, MAX_MEMBERS).forEach(function(it){
+        if (!it || !it.id || it.id === myPeerId) return;
+        seen[it.id] = true;
+        ensureMember(it.id, it.name ? String(it.name).slice(0,24) : null);
+      });
+      memberIds().forEach(function(id){ if (!seen[id]) dropMember(id, false); });
+      if (camOn || micOn) startOutgoingCalls();
       renderOpponent(Date.now());
+      return;
+    }
+    // Chủ relay gói của khách cho các khách còn lại (trừ người gửi).
+    if (room.isHost && (data.type === "state" || data.type === "result" ||
+        data.type === "reaction" || data.type === "bye")){
+      sendData({ type:"relay", from:fromId, msg:data }, fromId);
+    }
+    if (data.type === "relay" && data.msg){
+      handlePeerData(data.msg, data.from);
+      return;
+    }
+    if (data.type === "call-me"){
+      if (room.isHost && data.to && data.to !== myPeerId){
+        var target = members[data.to];
+        if (target && target.conn && target.conn.open){
+          try{ target.conn.send({ type:"call-me", to:data.to }); }catch(e){}
+        }
+        return;
+      }
+      if (data.to && data.to !== myPeerId) return;
+      if ((camOn || micOn) && connState === "connected") startOutgoingCalls();
       return;
     }
     if (data.type === "reaction"){
       var text = String(data.text || "").slice(0, 80);
+      var who = String(data.name || (sender ? sender.name : "Thợ săn")).slice(0,24);
       if (text){
-        addChatMessage(opponent ? opponent.name : "Đối thủ", text, false);
-        showToast(opponent ? opponent.name : "Đối thủ", text);
+        addChatMessage(who, text, false);
+        showToast(who, text);
         beep(1046, 110); buzz(60);
       }
       return;
     }
     if (data.type === "bye"){
-      if (opponent) opponent.status = "offline";
-      clearRemoteMedia();
-      renderOpponent(Date.now());
+      if (room.isHost) dropMember(fromId, true);
+      else if (sender){ sender.status = "offline"; clearMemberMedia(fromId); renderOpponent(Date.now()); }
       return;
     }
     if (data.type === "state" || data.type === "hello" || data.type === "result"){
-      if (!opponent) opponent = { name:"Đối thủ", subject:room.subject, status:"waiting",
-                                   studiedSec:0, receivedAt:Date.now(), finished:false, result:null, camOn:false, micOn:false };
+      var m = ensureMember(fromId);
+      if (!m) return;
       if (typeof data.seq === "number"){
-        if (opponent.bootId === data.boot && opponent.lastSeq != null && data.seq <= opponent.lastSeq) return;
-        opponent.bootId = data.boot; opponent.lastSeq = data.seq;
+        if (m.bootId === data.boot && m.lastSeq != null && data.seq <= m.lastSeq) return;
+        m.bootId = data.boot; m.lastSeq = data.seq;
       }
-      if (typeof data.name === "string" && data.name) opponent.name = data.name.slice(0,24);
-      if (typeof data.subject === "string" && data.subject) opponent.subject = data.subject.slice(0,30);
-      if (OPP_STATUS[data.status]) opponent.status = data.status;
+      if (typeof data.name === "string" && data.name) m.name = data.name.slice(0,24);
+      if (typeof data.subject === "string" && data.subject) m.subject = data.subject.slice(0,30);
+      if (OPP_STATUS[data.status]) m.status = data.status;
       var sec = isFinite(Number(data.studiedMs)) && Number(data.studiedMs) >= 0
         ? Number(data.studiedMs)/1000 : Math.floor(Number(data.studiedSec));
-      if (isFinite(sec) && sec >= 0) opponent.studiedSec = Math.min(sec, 86400);
-      opponent.receivedAt = Date.now();
+      if (isFinite(sec) && sec >= 0) m.studiedSec = Math.min(sec, 86400);
+      m.receivedAt = Date.now();
       if (typeof data.camOn === "boolean"){
-        opponent.camOn = data.camOn;
-        if (!data.camOn) clearRemoteVideo();
+        m.camOn = data.camOn;
+        if (!data.camOn) clearMemberVideo(fromId);
       }
-      if (typeof data.micOn === "boolean") opponent.micOn = data.micOn;
-      if (data.finished || data.type === "result"){
-        opponent.finished = true;
-        opponent.status = "finished";
+      if (typeof data.micOn === "boolean") m.micOn = data.micOn;
+      if ((data.finished || data.type === "result") && !m.result){
+        m.finished = true;
+        m.status = "finished";
         var rStatus = Math.floor(Number(data.resultStatus));
         if (!(rStatus >= 0 && rStatus <= 3)) rStatus = room.durationMin > 0 ? 0 : 3;
-        opponent.result = { studiedSec:opponent.studiedSec, status:rStatus };
+        m.result = { studiedSec:m.studiedSec, status:rStatus };
         addToLeaderboard({
-          name:opponent.name, studiedSec:opponent.studiedSec,
+          name:m.name, studiedSec:m.studiedSec,
           durationMin:room.durationMin, status:rStatus,
           startSec:Math.floor(room.startAt/1000), you:false
         });
         checkVerdict();
       }
+      refreshOpponent(Date.now());
       renderOpponent(Date.now());
-      // Đối thủ báo cam/mic đang bật mà mình chưa có stream (vào sau,
-      // cuộc gọi đầu bị lỡ): xin gọi lại, tối đa 1 lần/8 giây.
-      if ((opponent.camOn || opponent.micOn) && connState === "connected"
-          && !$("remoteVideo").srcObject && !$("remoteAudio").srcObject
-          && Date.now() - lastCallMeAt > 8000){
-        lastCallMeAt = Date.now();
-        sendData({ type:"call-me" });
+      // Thành viên báo cam/mic bật mà mình chưa có stream: xin gọi lại 1 lần/8s.
+      if ((m.camOn || m.micOn) && connState === "connected" && !incomingCalls[fromId]
+          && Date.now() - m.lastCallMeAt > 8000){
+        m.lastCallMeAt = Date.now();
+        sendData({ type:"call-me", to:fromId });
       }
     }
   }
 
+  function rankedList(now){
+    var list = [{ me:true, name:room.playerName, sec:myStudiedSec(now),
+                  status:myStatus(), finished:!!room.finished }];
+    memberIds().forEach(function(id){
+      var m = members[id];
+      list.push({ me:false, id:id, name:m.name, sec:memberStudiedSec(m, now),
+                  status:m.status, finished:!!m.finished });
+    });
+    list.sort(function(a,b){ return b.sec - a.sec; });
+    return list;
+  }
   function checkVerdict(){
     var box = $("duelVerdict");
-    if (!room || room.spectator || !room.finished || !opponent || !opponent.result){
-      box.hidden = true;
-      return;
-    }
-    var mine = room.finalStudiedSec == null ? myStudiedSec() : room.finalStudiedSec;
-    var theirs = opponent.result.studiedSec;
-    var diff = mine - theirs;
-    box.className = "verdict" + (diff > 0 ? "" : diff < 0 ? " lose" : " draw");
+    if (!room || room.spectator || !room.finished){ box.hidden = true; return; }
+    var anyResult = memberIds().some(function(id){ return !!members[id].result; });
+    if (!anyResult){ box.hidden = true; return; }
+    var now = Date.now();
+    var list = rankedList(now);
+    var myRank = 1;
+    list.forEach(function(it, i){ if (it.me) myRank = i + 1; });
+    var mine = room.finalStudiedSec == null ? myStudiedSec(now) : room.finalStudiedSec;
+    var top = list[0];
+    box.className = "verdict" + (myRank === 1 ? "" : myRank === list.length ? " lose" : " draw");
     box.innerHTML =
-      '<span class="v-big">' + (diff > 0 ? "THẮNG!" : diff < 0 ? "THUA" : "HÒA!") + '</span>' +
-      '<span class="v-sub">Bạn ' + fmtClock(mine) + ' · ' + escapeHtml(opponent.name) + ' ' + fmtClock(theirs) +
-      (diff !== 0 ? ' — chênh ' + fmtClock(Math.abs(diff)) : ' — ngang nhau từng giây') +
-      '. Kết quả đã tự vào bảng xếp hạng, không cần dán mã.</span>';
+      '<span class="v-big">' + (myRank === 1 ? "THẮNG!" : "HẠNG " + myRank + "/" + list.length) + '</span>' +
+      '<span class="v-sub">Bạn ' + fmtClock(mine) +
+      (myRank === 1 ? " — dẫn đầu phòng." : " · Dẫn đầu: " + escapeHtml(top.name) + " " + fmtClock(top.sec) + ".") +
+      ' Kết quả đã tự vào bảng xếp hạng.</span>';
     box.hidden = false;
     if (!room.verdictSynced){
       room.verdictSynced = true;
-      updateSessionResult(room.sbSessionId, diff > 0 ? "win" : diff < 0 ? "lose" : "draw");
+      updateSessionResult(room.sbSessionId, myRank === 1 ? "win" : "lose");
       loadGlobalLeaderboard();
     }
     if (!verdictAnnounced){
       verdictAnnounced = true;
-      if (diff > 0){ beep(784,160); beep(1046,160,170); beep(1568,320,340); buzz([120,60,200]); }
-      else if (diff < 0){ beep(392,260); beep(330,340,260); buzz(250); }
-      else { beep(880,200); buzz(120); }
+      if (myRank === 1){ beep(784,160); beep(1046,160,170); beep(1568,320,340); buzz([120,60,200]); }
+      else { beep(392,260); beep(330,340,260); buzz(250); }
     }
+  }
+
+  function setText(el, cache, key, text){
+    if (cache[key] !== text){ cache[key] = text; el.textContent = text; }
+  }
+  function memberCard(id, isMe){
+    var grid = $("membersGrid");
+    var card = document.createElement("div");
+    card.className = "member-card" + (isMe ? " me" : "");
+    card.innerHTML =
+      '<div class="member-cam"><video autoplay playsinline' + (isMe ? ' muted class="mirror"' : '') + ' hidden></video>' +
+      '<audio autoplay></audio><div class="member-ph"></div>' +
+      '<span class="cam-label"></span></div>' +
+      '<div class="member-info"><div class="member-rank"></div>' +
+      '<div class="member-name"></div><div class="member-sub"></div>' +
+      '<div class="member-clock">00:00</div><span class="status-chip"></span></div>';
+    grid.appendChild(card);
+    return { card:card, video:card.querySelector("video"), audio:card.querySelector("audio"),
+             ph:card.querySelector(".member-ph"), label:card.querySelector(".cam-label"),
+             rank:card.querySelector(".member-rank"), name:card.querySelector(".member-name"),
+             sub:card.querySelector(".member-sub"), clock:card.querySelector(".member-clock"),
+             chip:card.querySelector(".status-chip") };
+  }
+  var meCard = null, meCache = {};
+  function renderMembers(now){
+    var grid = $("membersGrid");
+    if (!meCard || !meCard.card.isConnected){ meCard = memberCard("me", true); meCache = {}; }
+    var list = rankedList(now);
+    var rankOf = {};
+    list.forEach(function(it, i){ rankOf[it.me ? "me" : it.id] = i + 1; });
+    // Tôi
+    meCard.card.classList.toggle("leading", rankOf.me === 1 && memberCount() > 1);
+    setText(meCard.rank, meCache, "rank", "HẠNG " + rankOf.me + " · BẠN");
+    setText(meCard.name, meCache, "name", room.playerName);
+    setText(meCard.sub, meCache, "sub", room.subject);
+    setText(meCard.clock, meCache, "clock", fmtClock(myStudiedSec(now)));
+    setText(meCard.label, meCache, "label", room.playerName + " (bạn)");
+    var ms = myStatus();
+    setText(meCard.chip, meCache, "chip", OPP_STATUS[ms]);
+    if (meCache.chipCls !== ms){ meCache.chipCls = ms; meCard.chip.className = "status-chip " + ms; }
+    setText(meCard.ph, meCache, "ph", camOn ? "" : "Cam của bạn đang tắt");
+    meCard.ph.hidden = camOn;
+    // Thành viên khác
+    memberIds().forEach(function(id){
+      var m = members[id];
+      if (!m.el || !m.el.card.isConnected){ m.el = memberCard(id, false); m.cache = {}; }
+      m.el.card.classList.toggle("leading", rankOf[id] === 1);
+      setText(m.el.rank, m.cache, "rank", "HẠNG " + rankOf[id]);
+      setText(m.el.name, m.cache, "name", m.name);
+      setText(m.el.sub, m.cache, "sub", m.subject || room.subject);
+      setText(m.el.clock, m.cache, "clock", fmtClock(memberStudiedSec(m, now)));
+      setText(m.el.label, m.cache, "label", m.name);
+      setText(m.el.chip, m.cache, "chip", OPP_STATUS[m.status] || "Đang chờ");
+      if (m.cache.chipCls !== m.status){ m.cache.chipCls = m.status; m.el.chip.className = "status-chip " + m.status; }
+      if (!m.camOn){
+        setText(m.el.ph, m.cache, "ph", m.micOn ? m.name + " đang nói qua mic (cam tắt)" : m.name + " chưa bật cam");
+        m.el.ph.hidden = false;
+      }
+    });
+    var rankBox = $("roomRank");
+    if (memberCount() > 1){
+      rankBox.hidden = false;
+      var html = "<b>Xếp hạng trong phòng:</b> " + list.map(function(it, i){
+        return (i+1) + ". " + escapeHtml(it.me ? it.name + " (bạn)" : it.name) + " " + fmtClock(it.sec);
+      }).join(" · ");
+      if (rankBox._html !== html){ rankBox._html = html; rankBox.innerHTML = html; }
+    } else rankBox.hidden = true;
   }
 
   function renderOpponent(now){
     if (!room || room.isSolo || !room.code){ $("oppPanel").hidden = true; return; }
     $("oppPanel").hidden = false;
+    refreshOpponent(now);
     var pill = $("connPill"), pillText = $("connPillText");
+    var n = memberCount();
     var pillMap = {
-      waiting:["busy","Đang chờ đối thủ"],
+      waiting:["busy","Đang chờ bạn vào · " + n + "/" + MAX_MEMBERS],
       connecting:["busy","Đang kết nối…"],
-      connected:["on","Đã kết nối trực tiếp"],
+      connected:["on","Trực tiếp · " + n + "/" + MAX_MEMBERS + " người"],
       closed:["err","Mất kết nối"],
       error:["err","Chưa kết nối được"],
       off:["","Chưa kết nối"]
@@ -2873,113 +3055,131 @@
     var errEl = $("oppError");
     errEl.textContent = errText;
     errEl.hidden = !errText;
-    var doneDuel = room.finished && opponent && opponent.result;
-    $("oppRetryRow").hidden = doneDuel || !(connState === "error" || connState === "closed");
+    $("oppRetryRow").hidden = roomFull || !(connState === "error" || connState === "closed");
 
-    var mine = myStudiedSec(now);
     var note = "";
     if (connState === "waiting"){
-      note = "Đang chờ đối thủ vào bằng <b>mã phòng</b> ở dưới. Đối thủ dán mã vào là hai máy nối trực tiếp, thấy nhau học theo thời gian thật.";
+      note = "Gửi <b>link mời</b> ở dưới cho tối đa 3 người nữa — bấm link là vào thẳng phòng, thấy nhau học theo thời gian thật.";
     } else if (connState === "connecting"){
-      note = "Đang nối trực tiếp tới chủ phòng <b>" + escapeHtml(room.host) + "</b>…";
-    } else if (connState === "connected" && opponent && opponent.result && !room.finished){
-      var target = opponent.result.studiedSec - mine;
-      note = target >= 0
-        ? "Đối thủ đã chốt giờ ở <b>" + fmtClock(opponent.result.studiedSec) + "</b>. Học thêm <b>" + fmtClock(target + 1) + "</b> nữa là bạn vượt lên thắng."
-        : "Bạn đã học hơn đối thủ <b>" + fmtClock(-target) + "</b>. Chốt giờ là thắng trận này.";
+      note = "Đang nối trực tiếp tới phòng của <b>" + escapeHtml(room.host) + "</b>…";
     } else if (connState === "connected"){
-      note = "Đã nối trực tiếp — đồng hồ hai bên chạy song song. Thả reaction, nhắn lời thách, hoặc bật cam để nhìn nhau học.";
+      note = n >= MAX_MEMBERS
+        ? "Phòng đã đủ <b>" + MAX_MEMBERS + " người</b>. Đồng hồ cả phòng chạy song song — ai học lâu nhất lên hạng 1."
+        : "Đã nối trực tiếp (" + n + "/" + MAX_MEMBERS + "). Gửi link mời để thêm người, thả reaction, nhắn cả phòng, hoặc bật cam nhìn nhau học.";
     } else if (connState === "error" || connState === "closed"){
-      note = "Không sao: vẫn học tiếp bằng mã phòng này, học xong hai bên gửi <b>mã kết quả</b> dán vào bảng xếp hạng để so giờ như cũ.";
+      note = roomFull ? "Phòng này đã đủ người rồi."
+        : "Không sao: vẫn học tiếp bằng mã phòng này, học xong gửi <b>mã kết quả</b> dán vào bảng xếp hạng để so giờ như cũ.";
     }
     $("oppNote").innerHTML = note;
 
-    var showDuel = !!opponent && connState !== "error";
-    $("duelBox").hidden = !showDuel;
-    if (showDuel){
-      $("duelMyName").textContent = room.playerName;
-      $("duelMySubject").textContent = room.subject;
-      $("duelMyClock").textContent = fmtClock(mine);
-      var ms = myStatus();
-      var myChip = $("duelMyStatus");
-      myChip.textContent = OPP_STATUS[ms];
-      myChip.className = "status-chip " + ms;
-
-      var theirs = opponentStudiedSec(now);
-      $("duelOppName").textContent = opponent.name;
-      $("duelOppSubject").textContent = opponent.subject || room.subject;
-      $("duelOppClock").textContent = fmtClock(theirs);
-      var oppChip = $("duelOppStatus");
-      oppChip.textContent = OPP_STATUS[opponent.status] || "Đang chờ";
-      oppChip.className = "status-chip " + opponent.status;
-
-      var diff = mine - theirs;
-      $("duelMe").classList.toggle("leading", diff > 0);
-      $("duelOpp").classList.toggle("leading", diff < 0);
-      $("duelDiff").innerHTML = diff === 0 ? "ngang nhau"
-        : "<b>+" + fmtClock(Math.abs(diff)) + "</b>" + (diff > 0 ? "bạn đang dẫn" : "đối thủ đang dẫn");
-      $("remoteCamLabel").textContent = opponent.name;
-      if (!opponent.camOn && $("remoteVideo").hidden)
-        $("remoteCamPlaceholderText").textContent = opponent.micOn
-          ? opponent.name + " đang nói qua mic (cam tắt)"
-          : opponent.name + " chưa bật cam";
-    }
-    $("localCamLabel").textContent = room.playerName + " (bạn)";
-    $("micStatus").textContent = "Mic của bạn: " + (micOn ? "đang bật — đối thủ nghe thấy bạn" : "đang tắt")
-      + " · Mic đối thủ: " + (opponent && opponent.micOn ? "đang bật" : "đang tắt")
-      + (speakerOn ? "" : " · Bạn đang tắt tiếng đối thủ");
+    renderMembers(now);
+    var micNames = memberIds().filter(function(id){ return members[id].micOn; })
+      .map(function(id){ return members[id].name; });
+    $("micStatus").textContent = "Mic của bạn: " + (micOn ? "đang bật — cả phòng nghe thấy bạn" : "đang tắt")
+      + " · Mic đang bật: " + (micNames.length ? micNames.join(", ") : "không ai")
+      + (speakerOn ? "" : " · Bạn đang tắt tiếng phòng");
 
     var canInteract = connState === "connected";
     var btns = $("reactionRow").querySelectorAll(".reaction-btn");
     for (var i=0;i<btns.length;i++) btns[i].disabled = !canInteract;
     $("msgInput").disabled = !canInteract;
     $("msgSendBtn").disabled = !canInteract;
-    $("msgInput").placeholder = canInteract
-      ? "Nhắn lời thách ngắn cho đối thủ…"
-      : "Kết nối trực tiếp xong mới nhắn được";
+    $("msgInput").placeholder = canInteract ? "Nhắn cho cả phòng…" : "Kết nối trực tiếp xong mới nhắn được";
   }
 
-  function clearRemoteVideo(){
-    var v = $("remoteVideo");
-    if (v.srcObject) v.srcObject = null;
-    v.hidden = true;
-    $("remoteCamPlaceholder").hidden = false;
+  function attachRemoteStream(id, stream){
+    var m = ensureMember(id);
+    if (!m) return;
+    if (!m.el || !m.el.card.isConnected) renderMembers(Date.now());
+    var v = m.el.video, a = m.el.audio;
+    v.muted = !speakerOn; a.muted = !speakerOn;
+    if (stream.getVideoTracks().length){
+      a.srcObject = null;
+      v.srcObject = stream; v.hidden = false;
+      m.el.ph.hidden = true;
+      var p = v.play(); if (p && p.catch) p.catch(function(){});
+    } else {
+      clearMemberVideo(id);
+      a.srcObject = stream;
+      var pa = a.play(); if (pa && pa.catch) pa.catch(function(){});
+    }
+    renderOpponent(Date.now());
   }
-  function clearRemoteMedia(){
-    clearRemoteVideo();
-    var a = $("remoteAudio");
-    if (a.srcObject) a.srcObject = null;
+  function clearMemberVideo(id){
+    var m = members[id];
+    if (!m || !m.el) return;
+    if (m.el.video.srcObject) m.el.video.srcObject = null;
+    m.el.video.hidden = true;
+    m.el.ph.hidden = false;
   }
+  function clearMemberMedia(id){
+    var m = members[id];
+    if (!m || !m.el) return;
+    clearMemberVideo(id);
+    if (m.el.audio.srcObject) m.el.audio.srcObject = null;
+  }
+  function clearRemoteMedia(){ memberIds().forEach(clearMemberMedia); }
   function ensureLocalStream(){
     if (!localStream) localStream = new MediaStream();
     return localStream;
   }
-  // Sau khi thêm/bớt track cam hoặc mic: gọi lại để đối thủ nhận stream mới,
-  // hoặc đóng cuộc gọi nếu không còn track nào.
+  // Độ phân giải + bitrate cam theo số người: đông thì nhẹ máy/yếu mạng vẫn chạy.
+  function camConstraints(){
+    var n = memberCount();
+    if (n >= 4) return { width:{ ideal:320 }, height:{ ideal:180 }, frameRate:{ ideal:12, max:15 }, facingMode:"user" };
+    if (n === 3) return { width:{ ideal:480 }, height:{ ideal:270 }, frameRate:{ ideal:15, max:20 }, facingMode:"user" };
+    return { width:{ ideal:640 }, height:{ ideal:360 }, frameRate:{ ideal:24, max:30 }, facingMode:"user" };
+  }
+  function camBitrate(){
+    var n = memberCount();
+    return n >= 4 ? 180000 : n === 3 ? 320000 : 600000;
+  }
+  function applyCamQuality(){
+    if (localStream){
+      var c = camConstraints();
+      localStream.getVideoTracks().forEach(function(t){
+        if (t.applyConstraints) t.applyConstraints(c).catch(function(){});
+      });
+    }
+    Object.keys(outgoingCalls).forEach(function(id){ limitCallBitrate(outgoingCalls[id]); });
+  }
+  function limitCallBitrate(call){
+    try{
+      var pc = call && call.peerConnection;
+      if (!pc || !pc.getSenders) return;
+      pc.getSenders().forEach(function(sender){
+        if (!sender.track || sender.track.kind !== "video" || !sender.getParameters) return;
+        var params = sender.getParameters();
+        if (!params.encodings || !params.encodings.length) params.encodings = [{}];
+        params.encodings[0].maxBitrate = camBitrate();
+        params.encodings[0].maxFramerate = memberCount() >= 3 ? 15 : 24;
+        if (sender.setParameters) sender.setParameters(params).catch(function(){});
+      });
+    }catch(e){}
+  }
   function refreshOutgoingCall(){
     if (connState === "connected" && localStream && localStream.getTracks().length){
-      startOutgoingCall();
-    } else if (outgoingCall){
-      try{ outgoingCall.close(); }catch(e){}
-      outgoingCall = null;
+      startOutgoingCalls();
+    } else {
+      Object.keys(outgoingCalls).forEach(function(id){
+        try{ outgoingCalls[id].close(); }catch(e){} delete outgoingCalls[id];
+      });
     }
   }
-  function startOutgoingCall(){
-    if (!peer || peer.destroyed || !remotePeerId || !localStream) return;
-    if (outgoingCall){ try{ outgoingCall.close(); }catch(e){} outgoingCall = null; }
-    try{
-      outgoingCall = peer.call(remotePeerId, localStream);
-    }catch(e){
-      showToast("Hệ thống", "Không truyền được cam sang đối thủ, nhưng trận vẫn tiếp tục bình thường.");
-      return;
-    }
-    if (!outgoingCall) return;
-    var call = outgoingCall;
-    call.on("error", function(){
-      if (outgoingCall === call) outgoingCall = null;
-      showToast("Hệ thống", "Cam bị ngắt kết nối, trận vẫn tiếp tục bình thường.");
+  function startOutgoingCalls(){
+    if (!peer || peer.destroyed || !localStream) return;
+    var targets = memberIds().slice();
+    if (!room.isHost && hostPeerId && targets.indexOf(hostPeerId) < 0) targets.push(hostPeerId);
+    targets.forEach(function(id){
+      if (outgoingCalls[id]){ try{ outgoingCalls[id].close(); }catch(e){} delete outgoingCalls[id]; }
+      var call;
+      try{ call = peer.call(id, localStream); }catch(e){ return; }
+      if (!call) return;
+      outgoingCalls[id] = call;
+      setTimeout(function(){ limitCallBitrate(call); }, 800);
+      call.on("error", function(){ if (outgoingCalls[id] === call) delete outgoingCalls[id]; });
+      call.on("close", function(){ if (outgoingCalls[id] === call) delete outgoingCalls[id]; });
     });
-    call.on("close", function(){ if (outgoingCall === call) outgoingCall = null; });
   }
   function stopCam(sendNotice){
     camOn = false;
@@ -2991,12 +3191,11 @@
       if (!localStream.getTracks().length) localStream = null;
     }
     refreshOutgoingCall();
-    var v = $("localVideo");
-    v.srcObject = null; v.hidden = true;
-    $("localCamPlaceholder").hidden = false;
+    if (meCard){ meCard.video.srcObject = null; meCard.video.hidden = true; meCard.ph.hidden = false; }
     $("camToggleText").textContent = "Bật cam của tôi";
     $("camToggleBtn").setAttribute("aria-pressed", "false");
     if (sendNotice) sendState(true);
+    renderOpponent(Date.now());
   }
   function stopMic(sendNotice){
     micOn = false;
@@ -3016,36 +3215,32 @@
   $("camToggleBtn").addEventListener("click", function(){
     if (camOn){ stopCam(true); showToast("Hệ thống", "Đã tắt cam của bạn."); return; }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-      camError = "Trình duyệt/thiết bị này không mở được cam trong trang. Không sao — vẫn đấu trực tiếp bằng đồng hồ và reaction.";
+      camError = "Trình duyệt/thiết bị này không mở được cam trong trang. Không sao — vẫn học trực tiếp bằng đồng hồ và reaction.";
       renderOpponent(Date.now());
       return;
     }
     camError = "";
     $("camToggleText").textContent = "Đang xin quyền cam…";
-    navigator.mediaDevices.getUserMedia({
-      video:{ width:{ ideal:640 }, height:{ ideal:400 }, facingMode:"user" },
-      audio:false
-    }).then(function(stream){
+    navigator.mediaDevices.getUserMedia({ video:camConstraints(), audio:false }).then(function(stream){
       var combined = ensureLocalStream();
       stream.getVideoTracks().forEach(function(t){ combined.addTrack(t); });
       camOn = true;
-      var v = $("localVideo");
-      v.srcObject = combined; v.hidden = false;
-      $("localCamPlaceholder").hidden = true;
-      var p = v.play(); if (p && p.catch) p.catch(function(){});
+      renderMembers(Date.now());
+      meCard.video.srcObject = combined; meCard.video.hidden = false; meCard.ph.hidden = true;
+      var p = meCard.video.play(); if (p && p.catch) p.catch(function(){});
       $("camToggleText").textContent = "Tắt cam của tôi";
       $("camToggleBtn").setAttribute("aria-pressed", "true");
       sendState(true);
       if (connState === "connected") refreshOutgoingCall();
-      else showToast("Hệ thống", "Cam đã bật. Đối thủ kết nối vào là thấy bạn ngay.");
+      else showToast("Hệ thống", "Cam đã bật. Bạn bè vào phòng là thấy bạn ngay.");
       renderOpponent(Date.now());
     }).catch(function(err){
       $("camToggleText").textContent = "Bật cam của tôi";
       camError = err && err.name === "NotAllowedError"
-        ? "Bạn đã từ chối quyền cam nên đối thủ không thấy bạn — vẫn đấu bình thường. Muốn bật lại thì bấm “Bật cam của tôi” và cho phép."
+        ? "Bạn đã từ chối quyền cam nên phòng không thấy bạn — vẫn học bình thường. Muốn bật lại thì bấm “Bật cam của tôi” và cho phép."
         : err && err.name === "NotFoundError"
-        ? "Không tìm thấy camera trên thiết bị này. Vẫn đấu trực tiếp bằng đồng hồ và reaction."
-        : "Không mở được cam lúc này. Vẫn đấu trực tiếp bằng đồng hồ và reaction.";
+        ? "Không tìm thấy camera trên thiết bị này. Vẫn học trực tiếp bằng đồng hồ và reaction."
+        : "Không mở được cam lúc này. Vẫn học trực tiếp bằng đồng hồ và reaction.";
       renderOpponent(Date.now());
     });
   });
@@ -3053,15 +3248,14 @@
   $("micToggleBtn").addEventListener("click", function(){
     if (micOn){ stopMic(true); showToast("Hệ thống", "Đã tắt mic của bạn."); return; }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-      micError = "Trình duyệt/thiết bị này không mở được mic trong trang. Không sao — vẫn đấu và nhắn tin bình thường.";
+      micError = "Trình duyệt/thiết bị này không mở được mic trong trang. Không sao — vẫn học và nhắn tin bình thường.";
       renderOpponent(Date.now());
       return;
     }
     micError = "";
     $("micToggleText").textContent = "Đang xin quyền mic…";
     navigator.mediaDevices.getUserMedia({
-      audio:{ echoCancellation:true, noiseSuppression:true },
-      video:false
+      audio:{ echoCancellation:true, noiseSuppression:true }, video:false
     }).then(function(stream){
       var combined = ensureLocalStream();
       stream.getAudioTracks().forEach(function(t){ combined.addTrack(t); });
@@ -3071,44 +3265,41 @@
       sendState(true);
       if (connState === "connected"){
         refreshOutgoingCall();
-        showToast("Hệ thống", "Mic đã bật — nói chuyện với đối thủ thôi!");
+        showToast("Hệ thống", "Mic đã bật — nói chuyện với cả phòng thôi!");
       } else {
-        showToast("Hệ thống", "Mic đã bật. Đối thủ kết nối vào là nghe thấy bạn ngay.");
+        showToast("Hệ thống", "Mic đã bật. Bạn bè vào phòng là nghe thấy bạn ngay.");
       }
       renderOpponent(Date.now());
     }).catch(function(err){
       $("micToggleText").textContent = "Bật mic nói chuyện";
       micError = err && err.name === "NotAllowedError"
-        ? "Bạn đã từ chối quyền mic nên đối thủ không nghe thấy bạn — vẫn đấu bình thường. Muốn nói chuyện thì bấm “Bật mic nói chuyện” và cho phép."
+        ? "Bạn đã từ chối quyền mic nên phòng không nghe thấy bạn — vẫn học bình thường. Muốn nói chuyện thì bấm “Bật mic nói chuyện” và cho phép."
         : err && err.name === "NotFoundError"
-        ? "Không tìm thấy mic trên thiết bị này. Vẫn đấu trực tiếp bằng đồng hồ và nhắn tin."
-        : "Không mở được mic lúc này. Vẫn đấu trực tiếp bằng đồng hồ và nhắn tin.";
+        ? "Không tìm thấy mic trên thiết bị này. Vẫn học trực tiếp bằng đồng hồ và nhắn tin."
+        : "Không mở được mic lúc này. Vẫn học trực tiếp bằng đồng hồ và nhắn tin.";
       renderOpponent(Date.now());
     });
   });
   $("speakerToggleBtn").addEventListener("click", function(){
     speakerOn = !speakerOn;
-    $("remoteVideo").muted = !speakerOn;
-    $("remoteAudio").muted = !speakerOn;
-    $("speakerToggleText").textContent = speakerOn ? "Tắt tiếng đối thủ" : "Bật tiếng đối thủ";
+    memberIds().forEach(function(id){
+      var m = members[id];
+      if (m.el){ m.el.video.muted = !speakerOn; m.el.audio.muted = !speakerOn; }
+    });
+    $("speakerToggleText").textContent = speakerOn ? "Tắt tiếng phòng" : "Bật tiếng phòng";
     $("speakerToggleBtn").setAttribute("aria-pressed", speakerOn ? "false" : "true");
-    if (speakerOn){
-      var a = $("remoteAudio"), v = $("remoteVideo");
-      if (a.srcObject){ var pa = a.play(); if (pa && pa.catch) pa.catch(function(){}); }
-      if (v.srcObject){ var pv = v.play(); if (pv && pv.catch) pv.catch(function(){}); }
-    }
     renderOpponent(Date.now());
   });
 
   function sendReaction(text){
     if (connState !== "connected"){
-      showToast("Hệ thống", "Chưa kết nối trực tiếp với đối thủ nên chưa gửi được.");
+      showToast("Hệ thống", "Chưa kết nối trực tiếp nên chưa gửi được.");
       return false;
     }
     var now = Date.now();
     if (now - lastReactionSentAt < 700) return false;
     lastReactionSentAt = now;
-    if (sendData({ type:"reaction", text:text })){
+    if (sendData({ type:"reaction", text:text, name:room.playerName })){
       addChatMessage("Bạn", text, true);
       showToast("Bạn", text);
       beep(880, 90);
@@ -3128,9 +3319,8 @@
   });
   $("oppRetryBtn").addEventListener("click", function(){
     if (!room) return;
-    camError = "";
+    camError = ""; roomFull = false;
     setupPeerForRoom();
-    if ((camOn || micOn) && connState === "connected") startOutgoingCall();
   });
 
   function teardownPeer(stopCamToo){
@@ -3138,11 +3328,18 @@
     if (connTimeout){ clearTimeout(connTimeout); connTimeout = null; }
     if (retryTimer){ clearTimeout(retryTimer); retryTimer = null; }
     if (toastTimer){ clearTimeout(toastTimer); toastTimer = null; }
-    if (dataConn){ try{ dataConn.close(); }catch(e){} dataConn = null; }
-    if (outgoingCall){ try{ outgoingCall.close(); }catch(e){} outgoingCall = null; }
-    if (incomingCall){ try{ incomingCall.close(); }catch(e){} incomingCall = null; }
+    if (hostConn){ try{ hostConn.close(); }catch(e){} hostConn = null; }
+    memberIds().forEach(function(id){
+      var m = members[id];
+      if (m.conn){ try{ m.conn.close(); }catch(e){} }
+      if (m.el) m.el.card.remove();
+    });
+    members = {}; opponent = null;
+    Object.keys(outgoingCalls).forEach(function(id){ try{ outgoingCalls[id].close(); }catch(e){} });
+    Object.keys(incomingCalls).forEach(function(id){ try{ incomingCalls[id].close(); }catch(e){} });
+    outgoingCalls = {}; incomingCalls = {};
     if (peer){ try{ peer.destroy(); }catch(e){} peer = null; }
-    clearRemoteMedia();
+    myPeerId = null;
     if (stopCamToo){ stopCam(false); stopMic(false); }
     connState = "off";
   }
@@ -3359,9 +3556,10 @@
     $("roomTicket").hidden = !code;
     if (code){
       $("roomCodeText").textContent = code;
+      $("inviteLinkText").textContent = inviteLink(code);
       $("roomTicketNote").textContent = room.spectator
         ? "Trận này đã kết thúc. Gửi mã kết quả của bạn bè vào bảng xếp hạng bên cạnh để xem ai thắng."
-        : "Bạn bè mở link trang này, chọn “Vào phòng” và dán mã trên — vào là hai máy kết nối trực tiếp. Trận bắt đầu lúc " + fmtTimeOfDay(cfg.startAt) + ".";
+        : "Gửi link mời ở trên: bạn bè bấm là vào thẳng phòng, không cần nhập mã. Phòng tối đa 4 người, trận bắt đầu lúc " + fmtTimeOfDay(cfg.startAt) + ". Mã phòng vẫn nhập tay được.";
     }
     $("arenaMeta").innerHTML =
       "<b>" + escapeHtml(cfg.subject) + "</b> · Chủ phòng <b>" + escapeHtml(cfg.host) + "</b>" +
@@ -3376,6 +3574,7 @@
 
   function leaveRoom(){
     clearChatLog(); // thoát session học là xóa đoạn chat, không lưu lại
+    try{ history.replaceState(null, "", location.pathname); }catch(e){}
     clearActiveRoom();
     sendData({ type:"bye" });
     teardownPeer(true);
@@ -3394,14 +3593,7 @@
   });
   $("copyInviteBtn").addEventListener("click", function(){
     if (!room || !room.code) return;
-    var lines = [
-      "[SOLO LEVELING] Thách đấu solo giờ học",
-      "Môn: " + room.subject + (room.durationMin > 0 ? " · Nhiệm vụ " + room.durationMin + " phút (hạng " + questRank(room.durationMin).rank + ")" : " · Đọ giờ tự do"),
-      "Bắt đầu lúc: " + fmtTimeOfDay(room.startAt),
-      "Mã phòng: " + room.code,
-      "Mở link trang Solo Leveling, chọn \u201CVào phòng\u201D và dán mã này vào. Vào là thấy nhau học trực tiếp, bật cam nếu muốn. Ai học lâu hơn, người đó lên hạng!"
-    ];
-    copyText(lines.join("\n"), this);
+    copyText(inviteLink(room.code), this);
   });
   $("copyResultBtn").addEventListener("click", function(){
     copyText($("resultCode").textContent, this);
@@ -3541,34 +3733,31 @@
   }
 
   // Canh kết nối phòng dài: broker rớt, peer chết, kênh treo chưa mở,
-  // hoặc connected mà 90s không nhận state nào (mạng đối thủ sập ngầm).
+  // hoặc một thành viên 300s không gửi state (mạng sập ngầm) thì dọn riêng
+  // người đó, phòng người còn lại vẫn chạy.
   function peerWatchdog(now){
-    if (!room || room.isSolo || !room.code) return;
+    if (!room || room.isSolo || !room.code || roomFull) return;
     if (now - lastWatchdogAt < 5000) return;
     lastWatchdogAt = now;
-    if (connState === "connected"){
-      if (!document.hidden && lastDataAt && now - lastDataAt > 300000 && !(opponent && opponent.result)){
-        if (room.isHost){
-          if (dataConn){ try{ dataConn.close(); }catch(e){} }
-          dataConn = null; opponent = null; remotePeerId = null;
-          clearRemoteMedia(); connState = "waiting"; connError = "";
-          if (!peer || peer.destroyed) setupPeerForRoom(false);
-          else if (peer.disconnected){ try{ peer.reconnect(); }catch(e){} }
-        } else schedulePeerRetry(500);
-      }
-      return;
-    }
-    if (retryTimer) return;
-    if (room.isHost && connState === "waiting"){
-      if (dataConn && !dataConn.open && dataConnSince && now - dataConnSince > 16000){
-        try{ dataConn.close(); }catch(e){}
-        dataConn = null; opponent = null; remotePeerId = null; clearRemoteMedia();
-      }
-      if ((!peer || peer.destroyed) && now - lastPeerSetupAt > 8000) setupPeerForRoom(false);
+    if (room.isHost){
+      Object.keys(members).forEach(function(id){
+        var m = members[id];
+        if (m.conn && !m.conn.open && m.connSince && now - m.connSince > 16000){
+          try{ m.conn.close(); }catch(e){} dropMember(id, true);
+        } else if (m.conn && m.conn.open && !document.hidden && m.lastDataAt &&
+                   now - m.lastDataAt > 300000 && !m.result){
+          try{ m.conn.close(); }catch(e){} dropMember(id, true);
+        }
+      });
+      if ((!peer || peer.destroyed) && now - lastPeerSetupAt > 8000 && !retryTimer) setupPeerForRoom(false);
       else if (peer && peer.disconnected){ try{ peer.reconnect(); }catch(e){} }
-    } else if (!room.isHost && connState === "connecting"){
-      if (peer && peer.disconnected){ try{ peer.reconnect(); }catch(e){} }
-      if ((!peer || peer.destroyed) && now - lastPeerSetupAt > 8000) schedulePeerRetry(500);
+    } else {
+      if (connState === "connected" && !document.hidden && lastDataAt &&
+          now - lastDataAt > 300000 && !room.finished){ schedulePeerRetry(500); return; }
+      if (connState === "connecting" && !retryTimer){
+        if (peer && peer.disconnected){ try{ peer.reconnect(); }catch(e){} }
+        if ((!peer || peer.destroyed) && now - lastPeerSetupAt > 8000) schedulePeerRetry(500);
+      }
     }
   }
 
@@ -3625,7 +3814,7 @@
     }
     sendState(false);
     peerWatchdog(now);
-    var renderKey = Math.floor(now/1000) + "|" + connState + "|" + (room.paused?1:0) + "|" + (room.finished?1:0);
+    var renderKey = Math.floor(now/1000) + "|" + connState + "|" + memberCount() + "|" + (room.paused?1:0) + "|" + (room.finished?1:0);
     if (renderKey !== lastTickRenderKey){
       lastTickRenderKey = renderKey;
       renderArena(now);
@@ -4184,17 +4373,17 @@
     return code;
   }
   function gmailInviteUrl(email, cfg, code){
-    var link = location.origin + location.pathname;
+    var link = inviteLink(code);
     var subject = "[Solo Leveling] " + cfg.name + " thách bạn solo giờ học môn " + cfg.subject;
     var body = [
       "Chào bạn, mình là " + cfg.name + ". Mình thách bạn solo đọ giờ học trên Solo Leveling!",
       "",
       "Môn: " + cfg.subject + (cfg.durationMin > 0 ? " · " + cfg.durationMin + " phút" : " · Đọ giờ tự do"),
       "Bắt đầu lúc: " + fmtTimeOfDay(cfg.startAt) + " hôm nay",
-      "Link vào chơi (không cần đăng ký): " + link,
-      "Mã phòng: " + code,
+      "Bấm link này là vào thẳng phòng (không cần đăng ký, không cần nhập mã): " + link,
+      "Mã phòng (nhập tay nếu cần): " + code,
       "",
-      "Mở link, chọn “Vào phòng”, dán mã phòng vào là hai máy thấy nhau học trực tiếp, bật cam nếu muốn. Ai học lâu hơn, người đó lên hạng!"
+      "Bấm link là vào thẳng phòng học chung tối đa 4 người, bật cam/mic nếu muốn. Ai học lâu hơn, người đó lên hạng!"
     ].join("\n");
     return "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(email) +
       "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
@@ -4334,6 +4523,7 @@
     $("joinName").value = profile.name;
   }
   updateRankPreview();
+  autoJoinFromLink();
   renderResumeCard();
   renderLeaderboard();
   renderProfile();
@@ -4399,7 +4589,7 @@
   if(opp&&chatLog){
     var tg=document.createElement('button');
     tg.type='button'; tg.className='chat-toggle'; tg.id='chatToggleBtn';
-    tg.innerHTML='💬 Chat với đối thủ<span class="dot-new"></span>';
+    tg.innerHTML='💬 Chat cả phòng<span class="dot-new"></span>';
     chatLog.before(tg);
     tg.addEventListener('click',function(){
       opp.classList.toggle('chat-open'); tg.classList.remove('has-new');
@@ -4517,7 +4707,7 @@
     else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
   });
   var chatFab=document.createElement('button'); chatFab.type='button'; chatFab.className='chat-fab'; chatFab.id='chatFabBtn';
-  chatFab.innerHTML='💬<span class="dot-new"></span>'; chatFab.setAttribute('aria-label','Chat với đối thủ'); chatFab.hidden=true;
+  chatFab.innerHTML='💬<span class="dot-new"></span>'; chatFab.setAttribute('aria-label','Chat cả phòng'); chatFab.hidden=true;
   document.body.appendChild(chatFab);
   chatFab.addEventListener('click',function(){
     var t=document.getElementById('chatToggleBtn'); if(t) t.click();
