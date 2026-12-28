@@ -715,6 +715,55 @@
   .inline-form{display:flex;flex-wrap:wrap;gap:9px}
   .inline-form input{flex:1 1 180px;min-height:48px}
   .inline-form .btn{flex:none;min-height:48px}
+
+  /* ===== Layout gọn: tab + panel (29/12) ===== */
+  .wrap{max-width:980px;padding-top:14px}
+  .hero{display:block;padding:2px 0 12px}
+  .hero h1{font-size:clamp(30px,6vw,44px);margin:10px 0 2px}
+  .hero h1 .solo,.hero h1 .leveling{display:inline}
+  .hero h1 .leveling{margin-left:.28em}
+  .tagline{font-size:16px;margin:2px 0 0}
+  .hero p.lead,.hero-actions,.hero-stats{display:none}
+  .main-nav{position:sticky;top:0;z-index:60;display:flex;gap:6px;overflow-x:auto;
+    padding:8px 2px;margin:6px -2px 14px;background:rgba(5,7,15,.88);backdrop-filter:blur(10px);
+    scrollbar-width:none}
+  .main-nav::-webkit-scrollbar{display:none}
+  .main-nav button{flex:none;border:1px solid var(--line);background:rgba(12,18,38,.85);
+    color:var(--muted);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px}
+  .main-nav button[aria-selected="true"]{color:#04121f;background:linear-gradient(92deg,var(--cyan),var(--blue));border-color:transparent}
+  .tab-panel{display:grid;gap:16px}
+  .tab-panel .card{margin-top:0 !important}
+  .grid{grid-template-columns:1fr}
+  .col-side{display:none}
+  /* Arena gọn */
+  .opp-actions{gap:8px}
+  .opp-actions .btn{flex:1;min-height:44px;font-size:13.5px;padding:8px 6px}
+  .reaction-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .reaction-row::-webkit-scrollbar{display:none}
+  .reaction-row>*{flex:none}
+  #oppPanel:not(.chat-open) .chat-log,#oppPanel:not(.chat-open) .msg-row{display:none}
+  .chat-toggle{width:100%;margin-top:10px;border:1px solid var(--line);background:rgba(234,241,255,.04);
+    color:var(--ink);border-radius:10px;padding:10px;font-weight:700;font-size:14px;position:relative}
+  .chat-toggle .dot-new{display:none;width:9px;height:9px;border-radius:50%;background:var(--danger);
+    position:absolute;top:8px;right:12px}
+  .chat-toggle.has-new .dot-new{display:block}
+  #roomTicketNote{display:none}
+  details.more-opts{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:4px 0 14px}
+  details.more-opts summary{cursor:pointer;font-weight:700;color:var(--muted);font-size:14px}
+  /* Nhạc */
+  .music-presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .music-presets button{border:1px solid var(--line);background:rgba(56,225,255,.06);color:var(--ink);
+    border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px}
+  .music-presets button[aria-pressed="true"]{background:linear-gradient(92deg,var(--cyan),var(--blue));color:#04121f;border-color:transparent}
+  .music-row{display:flex;gap:8px;flex-wrap:wrap}
+  .music-row input{flex:1 1 240px;min-height:48px}
+  .music-frame{aspect-ratio:16/9;width:100%;border:0;border-radius:12px;background:#000;margin-top:14px}
+  .music-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .music-chip{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;
+    display:flex;gap:8px;align-items:center;background:rgba(12,18,38,.94);border:1px solid rgba(56,225,255,.5);
+    border-radius:999px;padding:8px 8px 8px 16px;font-size:13.5px;font-weight:700;box-shadow:var(--shadow)}
+  .music-chip button{border:0;border-radius:999px;padding:7px 12px;font-weight:800;background:var(--cyan);color:#04121f}
+  .music-chip button.ghost{background:transparent;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -755,6 +804,45 @@
       <p class="rp-note">Mỗi phút học thật nhận <b>10 XP</b>. Chốt giờ cuối trận, Hệ thống xếp hạng của bạn ngay trên bảng xếp hạng.</p>
     </aside>
   </header>
+
+
+  <nav class="main-nav" id="mainNav" aria-label="Khu vực chính">
+    <button type="button" data-tab="hoc" aria-selected="true">⚔ Học</button>
+    <button type="button" data-tab="nhac" aria-selected="false">♪ Nhạc</button>
+    <button type="button" data-tab="xephang" aria-selected="false">🏆 Xếp hạng</button>
+    <button type="button" data-tab="hoso" aria-selected="false">Hồ sơ</button>
+    <button type="button" data-tab="banbe" aria-selected="false">Bạn bè</button>
+    <button type="button" data-tab="huongdan" aria-selected="false">Hướng dẫn</button>
+  </nav>
+  <div class="tab-panel" id="panel-nhac" hidden>
+    <section class="card" aria-label="Nhạc học">
+      <h2>Nhạc nền học</h2>
+      <p class="sub">Bật nhạc rồi quay lại tab Học — nhạc vẫn phát. Dán link YouTube bất kỳ (video, playlist, live) của bạn.</p>
+      <div class="music-presets" id="musicPresets">
+        <button type="button" data-yt="jfKfPfyJRdk" aria-pressed="false">🎧 Lofi học bài</button>
+        <button type="button" data-yt="S_MOd40zlYU" aria-pressed="false">🎹 Piano nhẹ</button>
+        <button type="button" data-yt="q76bMs-NwRk" aria-pressed="false">🌧 Mưa đêm</button>
+        <button type="button" data-yt="4xDzrJKXOOY" aria-pressed="false">🌆 Synthwave</button>
+      </div>
+      <div class="music-row">
+        <input type="url" id="musicUrl" placeholder="Dán link YouTube… (watch / youtu.be / playlist)" autocomplete="off" />
+        <button type="button" class="btn btn-primary btn-sm" id="musicPlayBtn" style="width:auto">Phát</button>
+      </div>
+      <p class="msg" id="musicMsg" role="status"></p>
+      <div id="musicPlayerWrap" hidden>
+        <iframe class="music-frame" id="musicFrame" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="music-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="musicHideBtn">Ẩn hình, nghe tiếp</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="musicStopBtn">Tắt nhạc</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="tab-panel" id="panel-xephang" hidden></div>
+  <div class="tab-panel" id="panel-hoso" hidden></div>
+  <div class="tab-panel" id="panel-banbe" hidden></div>
+  <div class="tab-panel" id="panel-huongdan" hidden></div>
+  <div class="music-chip" id="musicChip" hidden><span>♪ Đang phát nhạc</span><button type="button" id="musicChipOpen">Mở</button><button type="button" class="ghost" id="musicChipStop">Tắt</button></div>
 
   <div class="grid">
     <div class="col-main">
@@ -4123,6 +4211,123 @@
   myFriendCode = localFriendCode();
   renderFriends();
   initSupabase();
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  /* ===== Chia tab: dời khối phụ vào panel, màn Học chỉ còn phòng + đấu ===== */
+  var grid=document.querySelector('.grid');
+  function move(el,panel){ if(el&&panel) panel.appendChild(el); }
+  var side=document.querySelector('.col-side');
+  var xephang=document.getElementById('panel-xephang');
+  var huongdan=document.getElementById('panel-huongdan');
+  if(side){
+    var secs=side.querySelectorAll(':scope > section');
+    if(secs[0]) move(secs[0],xephang);
+    if(secs[1]) move(secs[1],xephang);
+    if(secs[2]) move(secs[2],huongdan);
+  }
+  move(document.getElementById('profileCard'),document.getElementById('panel-hoso'));
+  move(document.getElementById('friendsCard'),document.getElementById('panel-banbe'));
+  document.querySelectorAll('section[aria-label="Cách solo với bạn bè"]').forEach(function(el){move(el,huongdan);});
+  move(document.querySelector('.rank-panel'),huongdan);
+  ['panel-nhac','panel-xephang','panel-hoso','panel-banbe','panel-huongdan'].forEach(function(id){
+    var p=document.getElementById(id); if(p&&grid) grid.after(p);
+  });
+  var nav=document.getElementById('mainNav');
+  function showTab(name){
+    nav.querySelectorAll('button[data-tab]').forEach(function(b){
+      b.setAttribute('aria-selected', b.dataset.tab===name ? 'true':'false');
+    });
+    if(grid) grid.hidden = name!=='hoc';
+    ['nhac','xephang','hoso','banbe','huongdan'].forEach(function(n){
+      var p=document.getElementById('panel-'+n); if(p) p.hidden = n!==name;
+    });
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  nav.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-tab]'); if(b) showTab(b.dataset.tab);
+  });
+  document.querySelectorAll('a[href="#profileCard"]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();showTab('hoso');});
+  });
+
+  /* Tuỳ chọn phụ trong form tạo phòng -> gấp lại */
+  var delay=document.getElementById('delayChips');
+  var anti=document.getElementById('antiIdleToggle');
+  if(delay&&anti){
+    var d=document.createElement('details'); d.className='more-opts';
+    d.innerHTML='<summary>Tuỳ chọn thêm (giờ bắt đầu, chống treo máy)</summary>';
+    var f1=delay.closest('.field'), f2=anti.closest('.field');
+    f1.before(d); d.appendChild(f1); d.appendChild(f2);
+  }
+
+  /* Chat gấp mặc định, có chấm đỏ khi có tin mới */
+  var opp=document.getElementById('oppPanel'), chatLog=document.getElementById('chatLog');
+  if(opp&&chatLog){
+    var tg=document.createElement('button');
+    tg.type='button'; tg.className='chat-toggle'; tg.id='chatToggleBtn';
+    tg.innerHTML='💬 Chat với đối thủ<span class="dot-new"></span>';
+    chatLog.before(tg);
+    tg.addEventListener('click',function(){
+      opp.classList.toggle('chat-open'); tg.classList.remove('has-new');
+    });
+    new MutationObserver(function(){
+      if(!opp.classList.contains('chat-open')) tg.classList.add('has-new');
+    }).observe(chatLog,{childList:true});
+  }
+
+  /* ===== Nhạc YouTube ===== */
+  var frame=document.getElementById('musicFrame'), wrap=document.getElementById('musicPlayerWrap'),
+      urlIn=document.getElementById('musicUrl'), msg=document.getElementById('musicMsg'),
+      chip=document.getElementById('musicChip'), presets=document.getElementById('musicPresets');
+  function ytEmbed(raw){
+    var s=String(raw||'').trim(); if(!s) return null;
+    if(/^[A-Za-z0-9_-]{11}$/.test(s)) return 'https://www.youtube-nocookie.com/embed/'+s;
+    var list=s.match(/[?&]list=([A-Za-z0-9_-]+)/);
+    var vid=s.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|live\/|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    if(vid) return 'https://www.youtube-nocookie.com/embed/'+vid[1]+(list?'?list='+list[1]:'');
+    if(list) return 'https://www.youtube-nocookie.com/embed/videoseries?list='+list[1];
+    return null;
+  }
+  function play(src,label){
+    frame.src=src+(src.indexOf('?')>-1?'&':'?')+'autoplay=1&rel=0';
+    wrap.hidden=false; frame.style.display='';
+    document.getElementById('musicHideBtn').textContent='Ẩn hình, nghe tiếp';
+    chip.hidden=false; msg.textContent=label?('Đang phát: '+label):'';
+  }
+  function stop(){
+    frame.removeAttribute('src'); wrap.hidden=true; chip.hidden=true; msg.textContent='';
+    presets.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed','false');});
+  }
+  presets.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-yt]'); if(!b) return;
+    presets.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    play('https://www.youtube-nocookie.com/embed/'+b.dataset.yt,b.textContent.trim());
+    try{localStorage.setItem('soloMusic','yt:'+b.dataset.yt);}catch(_){}
+  });
+  document.getElementById('musicPlayBtn').addEventListener('click',function(){
+    var src=ytEmbed(urlIn.value);
+    if(!src){ msg.textContent='Link chưa đúng dạng YouTube, dán lại giúp mình nhé.'; return; }
+    presets.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed','false');});
+    play(src,'link của bạn');
+    try{localStorage.setItem('soloMusic',urlIn.value.trim());}catch(_){}
+  });
+  urlIn.addEventListener('keydown',function(e){ if(e.key==='Enter'){e.preventDefault();document.getElementById('musicPlayBtn').click();} });
+  document.getElementById('musicHideBtn').addEventListener('click',function(){
+    var hidden=frame.style.display==='none';
+    frame.style.display=hidden?'':'none';
+    this.textContent=hidden?'Ẩn hình, nghe tiếp':'Hiện hình';
+  });
+  document.getElementById('musicStopBtn').addEventListener('click',stop);
+  document.getElementById('musicChipStop').addEventListener('click',stop);
+  document.getElementById('musicChipOpen').addEventListener('click',function(){showTab('nhac');});
+  try{
+    var saved=localStorage.getItem('soloMusic');
+    if(saved&&saved.indexOf('yt:')!==0) urlIn.value=saved;
+  }catch(_){}
 })();
 </script>
 </body>
