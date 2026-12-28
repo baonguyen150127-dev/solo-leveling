@@ -2229,6 +2229,35 @@
   var localStream = null, camOn = false, micOn = false, speakerOn = true, outgoingCall = null, incomingCall = null;
   var lastStateSentAt = 0, lastReactionSentAt = 0, toastTimer = null;
   var peerGeneration = 0, connTimeout = null, verdictAnnounced = false;
+  var connectAttempts = 0, retryTimer = null, dataConnSince = 0, lastDataAt = 0;
+  var lastPeerSetupAt = 0, lastWatchdogAt = 0, lastCallMeAt = 0;
+  // ICE rõ ràng: STUN + TURN dự phòng. Thiếu TURN thì hai máy khác mạng/NAT
+  // chặt thấy nhau qua broker (hiện tên đối thủ) nhưng data channel/cam
+  // không bao giờ mở — đúng lỗi vào phòng muộn 28/12.
+  var ICE_SERVERS = [
+    { urls:"stun:stun.l.google.com:19302" },
+    { urls:"stun:stun1.l.google.com:19302" },
+    { urls:"stun:stun.cloudflare.com:3478" },
+    { urls:"turn:0.peerjs.com:3478", username:"peerjs", credential:"peerjsp" },
+    { urls:"turn:openrelay.metered.ca:80", username:"openrelayproject", credential:"openrelayproject" },
+    { urls:"turn:openrelay.metered.ca:443", username:"openrelayproject", credential:"openrelayproject" },
+    { urls:"turn:openrelay.metered.ca:443?transport=tcp", username:"openrelayproject", credential:"openrelayproject" }
+  ];
+  function peerOptions(){ return { debug:0, config:{ iceServers:ICE_SERVERS, iceCandidatePoolSize:4 } }; }
+  // Tự nối lại có giới hạn: khách vào sau/chủ vào lại không phải bấm tay.
+  function schedulePeerRetry(delayMs){
+    if (connectAttempts >= 12 || !room || room.isSolo || !room.code) return false;
+    if (retryTimer) return true;
+    connState = room.isHost ? "waiting" : "connecting"; connError = "";
+    renderOpponent(Date.now());
+    retryTimer = setTimeout(function(){
+      retryTimer = null;
+      if (!room || room.isSolo || !room.code) return;
+      connectAttempts++;
+      setupPeerForRoom(false);
+    }, delayMs || 3000);
+    return true;
+  }
   var chatMessages = []; // chỉ trong bộ nhớ session học này; thoát phòng là xóa
 
   var OPP_STATUS = {
@@ -2306,7 +2335,9 @@
     toastTimer = setTimeout(function(){ el.hidden = true; }, 5500);
   }
 
-  function setupPeerForRoom(){
+  function setupPeerForRoom(resetAttempts){
+    if (resetAttempts !== false) connectAttempts = 0;
+    lastPeerSetupAt = Date.now();
     teardownPeer(false);
     opponent = null; verdictAnnounced = false; camError = ""; micError = ""; connError = "";
     $("duelVerdict").hidden = true;
@@ -2330,7 +2361,7 @@
     connState = room.isHost ? "waiting" : "connecting";
     renderOpponent(Date.now());
     try{
-      peer = room.isHost ? new Peer(hostPeerId, { debug:0 }) : new Peer({ debug:0 });
+      peer = room.isHost ? new Peer(hostPeerId, peerOptions()) : new Peer(peerOptions());
     }catch(e){
       connState = "error";
       connError = "Trình duyệt không mở được kết nối trực tiếp. Vẫn học và so kết quả bằng mã như cũ.";
@@ -2351,6 +2382,7 @@
         });
         return;
       }
+      if (dataConn && !dataConn.open){ try{ dataConn.close(); }catch(e){} }
       remotePeerId = conn.peer;
       var metaName = conn.metadata && conn.metadata.name ? String(conn.metadata.name).slice(0,24) : "Đối thủ";
       opponent = { name:metaName, subject:room ? room.subject : "", status:"waiting",
@@ -2361,7 +2393,7 @@
       if (gen !== peerGeneration){ try{ call.close(); }catch(e){} return; }
       if (incomingCall && incomingCall !== call){ try{ incomingCall.close(); }catch(e){} }
       incomingCall = call;
-      try{ call.answer(); }catch(e){} // cam/mic của mình đi bằng cuộc gọi riêng chiều ngược lại
+      try{ call.answer(new MediaStream()); }catch(e){ try{ call.answer(); }catch(e2){} } // cam/mic của mình đi bằng cuộc gọi riêng chiều ngược lại
       call.on("stream", function(stream){
         if (incomingCall !== call) return;
         var v = $("remoteVideo"), a = $("remoteAudio");
@@ -2389,6 +2421,11 @@
         renderOpponent(Date.now());
       }
       try{ peer.reconnect(); }catch(e){}
+      // Broker rớt lâu (phòng học dài) mà reconnect không lên: dựng peer mới.
+      setTimeout(function(){
+        if (gen === peerGeneration && peer && (peer.disconnected || peer.destroyed) && connState !== "connected")
+          schedulePeerRetry(500);
+      }, 6000);
     });
     peer.on("error", function(err){
       if (gen !== peerGeneration) return;
@@ -2415,19 +2452,36 @@
     if (connTimeout) clearTimeout(connTimeout);
     connTimeout = setTimeout(function(){
       if (gen === peerGeneration && connState === "connecting"){
-        connState = "error";
-        connError = "Không thấy chủ phòng trực tuyến. Kiểm tra lại mã, nhờ chủ phòng giữ trang phòng đang mở, rồi bấm Kết nối lại — hoặc học bằng mã phòng và so mã kết quả như cũ.";
-        renderOpponent(Date.now());
+        // ICE có thể treo ở lần thử đầu (NAT/TURN chậm): tự thử lại peer mới
+        // thay vì báo lỗi ngay. Chỉ báo lỗi khi đã hết lượt tự nối.
+        if (!schedulePeerRetry(1000)){
+          connState = "error";
+          connError = "Không thấy chủ phòng trực tuyến. Kiểm tra lại mã, nhờ chủ phòng giữ trang phòng đang mở, rồi bấm Kết nối lại — hoặc học bằng mã phòng và so mã kết quả như cũ.";
+          renderOpponent(Date.now());
+        }
       }
     }, 14000);
   }
 
   function setupDataConn(conn, gen){
-    dataConn = conn;
+    dataConn = conn; dataConnSince = Date.now();
+    // ICE failed/disconnected kéo dài = kênh chết dù chưa có close:
+    // khách tự nối lại, chủ dọn kênh treo để nhận lần vào sau.
+    setTimeout(function(){
+      if (gen !== peerGeneration || dataConn !== conn || !conn.peerConnection) return;
+      conn.peerConnection.addEventListener("iceconnectionstatechange", function(){
+        var st = conn.peerConnection && conn.peerConnection.iceConnectionState;
+        if (gen !== peerGeneration || dataConn !== conn) return;
+        if (st === "failed"){
+          if (room && !room.isHost) schedulePeerRetry(1000);
+          else { try{ conn.close(); }catch(e){} }
+        }
+      });
+    }, 0);
     conn.on("open", function(){
       if (gen !== peerGeneration) return;
       if (connTimeout) clearTimeout(connTimeout);
-      connState = "connected"; connError = "";
+      connState = "connected"; connError = ""; connectAttempts = 0; lastDataAt = Date.now();
       sendState(true);
       if (camOn || micOn) startOutgoingCall();
       showToast("Hệ thống", "Đã kết nối trực tiếp với đối thủ. Quyết chiến thôi!");
@@ -2456,9 +2510,11 @@
     conn.on("error", function(){
       if (gen !== peerGeneration || dataConn !== conn) return;
       if (connState !== "connected"){
-        connState = "error";
-        connError = "Kết nối trực tiếp bị lỗi. Bấm Kết nối lại, hoặc học bằng mã phòng và so mã kết quả như cũ.";
-        renderOpponent(Date.now());
+        if (!(room && !room.isHost && schedulePeerRetry(1500))){
+          connState = "error";
+          connError = "Kết nối trực tiếp bị lỗi. Bấm Kết nối lại, hoặc học bằng mã phòng và so mã kết quả như cũ.";
+          renderOpponent(Date.now());
+        }
       }
     });
   }
@@ -2466,9 +2522,14 @@
   function handlePeerError(err){
     var type = err && err.type ? err.type : "";
     if (type === "peer-unavailable"){
+      // Chủ phòng có thể đang đăng ký lại sau khi rớt broker/vào lại:
+      // khách chờ và tự thử lại thay vì chết ngay ở lần đầu.
+      if (room && !room.isHost && connState !== "connected" && schedulePeerRetry(3500)) return;
       connState = "error";
       connError = "Không thấy chủ phòng trực tuyến (mã đúng nhưng chủ phòng chưa mở phòng, đã đóng trang, hoặc mất mạng). Nhờ chủ phòng mở lại phòng rồi bấm Kết nối lại — hoặc học bằng mã phòng và so mã kết quả như cũ.";
     } else if (type === "unavailable-id"){
+      // Chủ thoát/vào lại: broker còn giữ ID cũ một lúc. Tự giành lại.
+      if (room && room.isHost && schedulePeerRetry(4000)) return;
       connState = "error";
       connError = "Mã phòng này đang được một máy/tab khác giữ kết nối trực tiếp. Đóng tab phòng cũ rồi bấm Kết nối lại, hoặc tạo phòng mới. Luồng mã kết quả vẫn dùng được.";
     } else if (type === "browser-incompatible"){
@@ -2476,6 +2537,7 @@
       connError = "Trình duyệt này không hỗ trợ kết nối trực tiếp WebRTC. Vẫn học và so kết quả bằng mã như cũ.";
     } else if (type === "network" || type === "server-error" || type === "socket-error" || type === "socket-closed"){
       if (connState === "connected") return; // data channel có thể vẫn sống
+      if (schedulePeerRetry(3500)) return;
       connState = "error";
       connError = "Mất kết nối tới máy chủ ghép nối. Kiểm tra mạng rồi bấm Kết nối lại — hoặc học bằng mã phòng và so mã kết quả như cũ.";
     } else {
@@ -2488,6 +2550,11 @@
 
   function handlePeerData(data){
     if (!data || typeof data !== "object" || !room) return;
+    lastDataAt = Date.now();
+    if (data.type === "call-me"){
+      if ((camOn || micOn) && connState === "connected") startOutgoingCall();
+      return;
+    }
     if (data.type === "room-full"){
       connState = "error";
       connError = "Phòng đã có đủ 2 người đang đấu trực tiếp. Bạn vẫn học được bằng mã phòng này và so kết quả bằng mã kết quả.";
@@ -2538,6 +2605,14 @@
         checkVerdict();
       }
       renderOpponent(Date.now());
+      // Đối thủ báo cam/mic đang bật mà mình chưa có stream (vào sau,
+      // cuộc gọi đầu bị lỡ): xin gọi lại, tối đa 1 lần/8 giây.
+      if ((opponent.camOn || opponent.micOn) && connState === "connected"
+          && !$("remoteVideo").srcObject && !$("remoteAudio").srcObject
+          && Date.now() - lastCallMeAt > 8000){
+        lastCallMeAt = Date.now();
+        sendData({ type:"call-me" });
+      }
     }
   }
 
@@ -2854,6 +2929,7 @@
   function teardownPeer(stopCamToo){
     peerGeneration++;
     if (connTimeout){ clearTimeout(connTimeout); connTimeout = null; }
+    if (retryTimer){ clearTimeout(retryTimer); retryTimer = null; }
     if (dataConn){ try{ dataConn.close(); }catch(e){} dataConn = null; }
     if (outgoingCall){ try{ outgoingCall.close(); }catch(e){} outgoingCall = null; }
     if (incomingCall){ try{ incomingCall.close(); }catch(e){} incomingCall = null; }
@@ -3256,6 +3332,38 @@
     renderOpponent(now);
   }
 
+  // Canh kết nối phòng dài: broker rớt, peer chết, kênh treo chưa mở,
+  // hoặc connected mà 90s không nhận state nào (mạng đối thủ sập ngầm).
+  function peerWatchdog(now){
+    if (!room || room.isSolo || !room.code) return;
+    if (now - lastWatchdogAt < 5000) return;
+    lastWatchdogAt = now;
+    if (connState === "connected"){
+      if (!document.hidden && lastDataAt && now - lastDataAt > 90000 && !(opponent && opponent.result)){
+        if (room.isHost){
+          if (dataConn){ try{ dataConn.close(); }catch(e){} }
+          dataConn = null; opponent = null; remotePeerId = null;
+          clearRemoteMedia(); connState = "waiting"; connError = "";
+          if (!peer || peer.destroyed) setupPeerForRoom(false);
+          else if (peer.disconnected){ try{ peer.reconnect(); }catch(e){} }
+        } else schedulePeerRetry(500);
+      }
+      return;
+    }
+    if (retryTimer) return;
+    if (room.isHost && connState === "waiting"){
+      if (dataConn && !dataConn.open && dataConnSince && now - dataConnSince > 16000){
+        try{ dataConn.close(); }catch(e){}
+        dataConn = null; opponent = null; remotePeerId = null; clearRemoteMedia();
+      }
+      if ((!peer || peer.destroyed) && now - lastPeerSetupAt > 8000) setupPeerForRoom(false);
+      else if (peer && peer.disconnected){ try{ peer.reconnect(); }catch(e){} }
+    } else if (!room.isHost && connState === "connecting"){
+      if (peer && peer.disconnected){ try{ peer.reconnect(); }catch(e){} }
+      if ((!peer || peer.destroyed) && now - lastPeerSetupAt > 8000) schedulePeerRetry(500);
+    }
+  }
+
   /* ================= Vòng lặp đồng hồ ================= */
   function tick(){
     if (!room){
@@ -3305,6 +3413,7 @@
     }
     renderArena(now);
     sendState(false);
+    peerWatchdog(now);
     renderOpponent(now);
   }
   setInterval(tick, 250);
