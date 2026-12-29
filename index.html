@@ -486,6 +486,13 @@
   .room-rank b{color:var(--gold)}
   .invite-link{display:block;margin-top:8px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--cyan);word-break:break-all}
   @media (max-width:640px){.members-grid{grid-template-columns:1fr}}
+  /* ---------- Chia sẻ màn hình ---------- */
+  .screen-stage{display:grid;grid-template-columns:1fr;gap:11px;margin-top:14px}
+  .screen-stage[hidden]{display:none}
+  .screen-tile{position:relative;aspect-ratio:16/9;background:#000;border:1px solid rgba(56,225,255,.55);border-radius:10px;overflow:hidden;box-shadow:0 0 18px rgba(56,225,255,.16)}
+  .screen-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;cursor:pointer}
+  .screen-label{position:absolute;left:10px;bottom:10px;z-index:2;background:rgba(4,8,20,.82);border:1px solid rgba(56,225,255,.45);color:#dff6ff;border-radius:6px;padding:4px 9px;font-size:12.5px;font-weight:800;pointer-events:none}
+  .screen-hint{position:absolute;right:10px;bottom:10px;z-index:2;color:rgba(223,246,255,.75);font-size:11.5px;font-weight:700;pointer-events:none;text-shadow:0 1px 4px #000}
   /* ---------- Hunter profile ---------- */
   .profile-card{margin-bottom:16px}
   .profile-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between}
@@ -1127,6 +1134,7 @@
             </button>
           </div>
 
+          <div class="screen-stage" id="screenStage" hidden aria-label="Màn hình đang chia sẻ"></div>
           <div class="members-grid" id="membersGrid" aria-label="Thành viên trong phòng"></div>
           <div class="room-rank" id="roomRank" hidden></div>
           <div class="verdict" id="duelVerdict" hidden></div>
@@ -1140,13 +1148,17 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
               <span id="micToggleText">Bật mic nói chuyện</span>
             </button>
+            <button type="button" class="btn btn-arena-ghost btn-sm" id="screenToggleBtn" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 21v-4M12 17l-3-3M12 17l3-3"/></svg>
+              <span id="screenToggleText">Chia sẻ màn hình</span>
+            </button>
             <button type="button" class="btn btn-arena-ghost btn-sm" id="speakerToggleBtn" aria-pressed="false">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
               <span id="speakerToggleText">Tắt tiếng phòng</span>
             </button>
           </div>
           <p class="opp-note" id="micStatus" style="margin-top:9px;font-size:12.5px">Mic của bạn: đang tắt</p>
-          <p class="opp-note" style="margin-top:9px;font-size:12.5px">Cam và mic hoàn toàn tùy chọn, mặc định tắt, chỉ truyền trực tiếp giữa các máy trong phòng khi bạn bấm bật. Đông người thì cam tự hạ độ phân giải cho nhẹ máy.</p>
+          <p class="opp-note" style="margin-top:9px;font-size:12.5px">Cam, mic và chia sẻ màn hình hoàn toàn tùy chọn, mặc định tắt, chỉ truyền trực tiếp giữa các máy trong phòng khi bạn bấm bật. Đông người thì cam/màn hình tự hạ độ phân giải cho nhẹ máy. Bấm vào màn hình đang chia sẻ để xem toàn màn hình.</p>
 
           <div class="reaction-row" id="reactionRow" role="group" aria-label="Thả reaction và lời thách">
             <button type="button" class="reaction-btn" data-reaction="Cố lên, sắp thắng rồi!">Cố lên!</button>
@@ -1274,7 +1286,7 @@
           <li><b>Dừng sớm</b> vẫn có mã kết quả, xếp hạng theo tổng giờ học thật.</li>
           <li><b>Chống treo máy</b> (nếu chủ phòng bật): mỗi 15 phút phải xác nhận còn học.</li>
           <li><b>Phòng trực tiếp tối đa 4 người:</b> bấm link mời là vào thẳng phòng — thấy trạng thái, đồng hồ từng người, xếp hạng trong phòng, chat/reaction cả phòng.</li>
-          <li><b>Cam tùy chọn:</b> chỉ bật khi bạn bấm, truyền trực tiếp giữa các máy trong phòng, không lưu lại, tắt bất cứ lúc nào. Không cam vẫn đấu bình thường.</li>
+          <li><b>Cam/màn hình tùy chọn:</b> chỉ bật khi bạn bấm, truyền trực tiếp giữa các máy trong phòng, không lưu lại, tắt bất cứ lúc nào. Chia sẻ màn hình hợp nhất trên máy tính Chrome/Edge; iPhone Safari thường chỉ xem được màn hình người khác. Không cam vẫn đấu bình thường.</li>
           <li><b>Mất kết nối</b> không mất giờ: học tiếp bằng mã phòng, xong so nhau bằng mã kết quả.</li>
         </ul>
       </section>
@@ -2412,9 +2424,11 @@
   var members = {};                 // peerId -> thành viên khác
   var myPeerId = null, hostPeerId = null, hostConn = null;
   var connState = "off"; // off | waiting | connecting | connected | closed | error
-  var connError = "", camError = "", micError = "", roomFull = false;
+  var connError = "", camError = "", micError = "", screenError = "", roomFull = false;
   var localStream = null, camOn = false, micOn = false, speakerOn = true;
+  var screenStream = null, screenOn = false;
   var outgoingCalls = {}, incomingCalls = {};
+  var outgoingScreenCalls = {}, incomingScreenCalls = {};
   var lastStateSentAt = 0, lastReactionSentAt = 0, toastTimer = null;
   var stateSeq = 0, bootId = Math.random().toString(36).slice(2,10);
   var peerGeneration = 0, connTimeout = null, verdictAnnounced = false;
@@ -2548,7 +2562,7 @@
       status:myStatus(), studiedMs:Math.round(studiedMs(room, now)),
       finished:!!room.finished && !room.spectator,
       resultStatus:(room.resultStatus == null ? null : room.resultStatus),
-      camOn:camOn, micOn:micOn
+      camOn:camOn, micOn:micOn, screenOn:screenOn
     };
     if (force){ obj.name = room.playerName; obj.subject = room.subject; } // gói thường bỏ tên/môn cho gọn
     sendData(obj);
@@ -2587,9 +2601,9 @@
     if (!members[id]){
       members[id] = { id:id, name:name || "Thợ săn", subject:room ? room.subject : "",
         status:"waiting", studiedSec:0, receivedAt:Date.now(), lastDataAt:Date.now(),
-        finished:false, result:null, camOn:false, micOn:false, conn:null, connSince:0,
-        lastCallMeAt:0, el:null, cache:{} };
-      applyCamQuality();
+        finished:false, result:null, camOn:false, micOn:false, screenOn:false, conn:null, connSince:0,
+        lastCallMeAt:0, lastScreenCallMeAt:0, el:null, cache:{}, screenEl:null };
+      applyCamQuality(); applyScreenQuality();
     } else if (name) members[id].name = String(name).slice(0,24);
     return members[id];
   }
@@ -2598,10 +2612,13 @@
     if (!m) return;
     if (outgoingCalls[id]){ try{ outgoingCalls[id].close(); }catch(e){} delete outgoingCalls[id]; }
     if (incomingCalls[id]){ try{ incomingCalls[id].close(); }catch(e){} delete incomingCalls[id]; }
+    if (outgoingScreenCalls[id]){ try{ outgoingScreenCalls[id].close(); }catch(e){} delete outgoingScreenCalls[id]; }
+    if (incomingScreenCalls[id]){ try{ incomingScreenCalls[id].close(); }catch(e){} delete incomingScreenCalls[id]; }
+    removeScreenTile(id);
     if (m.el){ m.el.card.remove(); }
     delete members[id];
     refreshOpponent(Date.now());
-    applyCamQuality();
+    applyCamQuality(); applyScreenQuality();
     if (room && room.isHost){
       sendRoster();
       connState = memberIds().length ? "connected" : "waiting";
@@ -2620,7 +2637,7 @@
     if (resetAttempts !== false) connectAttempts = 0;
     lastPeerSetupAt = Date.now();
     teardownPeer(false);
-    opponent = null; verdictAnnounced = false; camError = ""; micError = ""; connError = "";
+    opponent = null; verdictAnnounced = false; camError = ""; micError = ""; screenError = ""; connError = "";
     roomFull = false;
     $("duelVerdict").hidden = true;
     $("reactionToast").hidden = true;
@@ -2674,12 +2691,26 @@
     peer.on("call", function(call){
       if (gen !== peerGeneration){ try{ call.close(); }catch(e){} return; }
       var fromId = call.peer;
+      var isScreen = !!(call.metadata && call.metadata.kind === "screen");
+      ensureMember(fromId);
+      try{ call.answer(new MediaStream()); }catch(e){ try{ call.answer(); }catch(e2){} }
+      if (isScreen){
+        if (incomingScreenCalls[fromId] && incomingScreenCalls[fromId] !== call){
+          try{ incomingScreenCalls[fromId].close(); }catch(e){}
+        }
+        incomingScreenCalls[fromId] = call;
+        call.on("stream", function(stream){
+          if (incomingScreenCalls[fromId] !== call) return;
+          attachRemoteScreen(fromId, stream);
+        });
+        call.on("close", function(){ if (incomingScreenCalls[fromId] === call){ delete incomingScreenCalls[fromId]; removeScreenTile(fromId); renderOpponent(Date.now()); } });
+        call.on("error", function(){ if (incomingScreenCalls[fromId] === call){ delete incomingScreenCalls[fromId]; removeScreenTile(fromId); renderOpponent(Date.now()); } });
+        return;
+      }
       if (incomingCalls[fromId] && incomingCalls[fromId] !== call){
         try{ incomingCalls[fromId].close(); }catch(e){}
       }
       incomingCalls[fromId] = call;
-      ensureMember(fromId);
-      try{ call.answer(new MediaStream()); }catch(e){ try{ call.answer(); }catch(e2){} }
       call.on("stream", function(stream){
         if (incomingCalls[fromId] !== call) return;
         attachRemoteStream(fromId, stream);
@@ -2758,6 +2789,7 @@
         showToast("Hệ thống", "Đã vào phòng trực tiếp. Quyết chiến thôi!");
       }
       if (camOn || micOn) startOutgoingCalls();
+      if (screenOn) startOutgoingScreenCalls();
       beep(880, 140); beep(1174, 200, 150);
       renderOpponent(Date.now());
     });
@@ -2842,6 +2874,7 @@
       });
       memberIds().forEach(function(id){ if (!seen[id]) dropMember(id, false); });
       if (camOn || micOn) startOutgoingCalls();
+      if (screenOn) startOutgoingScreenCalls();
       renderOpponent(Date.now());
       return;
     }
@@ -2858,12 +2891,14 @@
       if (room.isHost && data.to && data.to !== myPeerId){
         var target = members[data.to];
         if (target && target.conn && target.conn.open){
-          try{ target.conn.send({ type:"call-me", to:data.to }); }catch(e){}
+          try{ target.conn.send({ type:"call-me", to:data.to, kind:data.kind || "media" }); }catch(e){}
         }
         return;
       }
       if (data.to && data.to !== myPeerId) return;
-      if ((camOn || micOn) && connState === "connected") startOutgoingCalls();
+      if (connState !== "connected") return;
+      if (data.kind === "screen"){ if (screenOn) startOutgoingScreenCalls(); }
+      else if (camOn || micOn) startOutgoingCalls();
       return;
     }
     if (data.type === "reaction"){
@@ -2878,7 +2913,7 @@
     }
     if (data.type === "bye"){
       if (room.isHost) dropMember(fromId, true);
-      else if (sender){ sender.status = "offline"; clearMemberMedia(fromId); renderOpponent(Date.now()); }
+      else if (sender){ sender.status = "offline"; sender.screenOn = false; clearMemberMedia(fromId); removeScreenTile(fromId); renderOpponent(Date.now()); }
       return;
     }
     if (data.type === "state" || data.type === "hello" || data.type === "result"){
@@ -2900,6 +2935,10 @@
         if (!data.camOn) clearMemberVideo(fromId);
       }
       if (typeof data.micOn === "boolean") m.micOn = data.micOn;
+      if (typeof data.screenOn === "boolean"){
+        m.screenOn = data.screenOn;
+        if (!data.screenOn) removeScreenTile(fromId);
+      }
       if ((data.finished || data.type === "result") && !m.result){
         m.finished = true;
         m.status = "finished";
@@ -2919,7 +2958,12 @@
       if ((m.camOn || m.micOn) && connState === "connected" && !incomingCalls[fromId]
           && Date.now() - m.lastCallMeAt > 8000){
         m.lastCallMeAt = Date.now();
-        sendData({ type:"call-me", to:fromId });
+        sendData({ type:"call-me", to:fromId, kind:"media" });
+      }
+      if (m.screenOn && connState === "connected" && !incomingScreenCalls[fromId]
+          && Date.now() - m.lastScreenCallMeAt > 8000){
+        m.lastScreenCallMeAt = Date.now();
+        sendData({ type:"call-me", to:fromId, kind:"screen" });
       }
     }
   }
@@ -3003,7 +3047,7 @@
     var ms = myStatus();
     setText(meCard.chip, meCache, "chip", OPP_STATUS[ms]);
     if (meCache.chipCls !== ms){ meCache.chipCls = ms; meCard.chip.className = "status-chip " + ms; }
-    setText(meCard.ph, meCache, "ph", camOn ? "" : "Cam của bạn đang tắt");
+    setText(meCard.ph, meCache, "ph", camOn ? "" : screenOn ? "Bạn đang chia sẻ màn hình (cam tắt)" : "Cam của bạn đang tắt");
     meCard.ph.hidden = camOn;
     // Thành viên khác
     memberIds().forEach(function(id){
@@ -3018,7 +3062,7 @@
       setText(m.el.chip, m.cache, "chip", OPP_STATUS[m.status] || "Đang chờ");
       if (m.cache.chipCls !== m.status){ m.cache.chipCls = m.status; m.el.chip.className = "status-chip " + m.status; }
       if (!m.camOn){
-        setText(m.el.ph, m.cache, "ph", m.micOn ? m.name + " đang nói qua mic (cam tắt)" : m.name + " chưa bật cam");
+        setText(m.el.ph, m.cache, "ph", m.screenOn ? m.name + " đang chia sẻ màn hình (cam tắt)" : m.micOn ? m.name + " đang nói qua mic (cam tắt)" : m.name + " chưa bật cam");
         m.el.ph.hidden = false;
       }
     });
@@ -3050,7 +3094,7 @@
     pill.className = "conn-pill" + (pm[0] ? " " + pm[0] : "");
     pillText.textContent = pm[1];
 
-    var errText = [camError, micError, (connState === "error" || connState === "closed") ? connError : ""]
+    var errText = [camError, micError, screenError, (connState === "error" || connState === "closed") ? connError : ""]
       .filter(Boolean).join(" ");
     var errEl = $("oppError");
     errEl.textContent = errText;
@@ -3077,6 +3121,7 @@
       .map(function(id){ return members[id].name; });
     $("micStatus").textContent = "Mic của bạn: " + (micOn ? "đang bật — cả phòng nghe thấy bạn" : "đang tắt")
       + " · Mic đang bật: " + (micNames.length ? micNames.join(", ") : "không ai")
+      + (screenOn ? " · Bạn đang chia sẻ màn hình" : "")
       + (speakerOn ? "" : " · Bạn đang tắt tiếng phòng");
 
     var canInteract = connState === "connected";
@@ -3119,6 +3164,113 @@
     if (m.el.audio.srcObject) m.el.audio.srcObject = null;
   }
   function clearRemoteMedia(){ memberIds().forEach(clearMemberMedia); }
+  /* ===== Chia sẻ màn hình: call PeerJS riêng (metadata kind=screen),
+     tách khỏi cam/mic nên tắt/bật màn hình không đụng cam. ===== */
+  var localScreenEl = null;
+  function updateScreenStage(){
+    var stage = $("screenStage");
+    if (stage) stage.hidden = !stage.children.length;
+  }
+  function makeScreenTile(labelText){
+    var tile = document.createElement("div");
+    tile.className = "screen-tile";
+    tile.innerHTML = '<video autoplay playsinline muted title="Bấm để xem toàn màn hình"></video>' +
+      '<span class="screen-label"></span><span class="screen-hint">Bấm để phóng to</span>';
+    tile.querySelector(".screen-label").textContent = labelText;
+    var v = tile.querySelector("video");
+    v.addEventListener("click", function(){
+      try{
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (tile.requestFullscreen) tile.requestFullscreen();
+      }catch(e){}
+    });
+    $("screenStage").appendChild(tile);
+    updateScreenStage();
+    return { tile:tile, video:v, label:tile.querySelector(".screen-label") };
+  }
+  function removeScreenTile(id){
+    if (id === "me"){
+      if (localScreenEl){ localScreenEl.video.srcObject = null; localScreenEl.tile.remove(); localScreenEl = null; }
+    } else {
+      var m = members[id];
+      if (m && m.screenEl){ m.screenEl.video.srcObject = null; m.screenEl.tile.remove(); m.screenEl = null; }
+    }
+    updateScreenStage();
+  }
+  function attachRemoteScreen(id, stream){
+    var m = ensureMember(id);
+    if (!m || !stream.getVideoTracks().length) return;
+    m.screenOn = true;
+    if (!m.screenEl || !m.screenEl.tile.isConnected) m.screenEl = makeScreenTile("");
+    m.screenEl.label.textContent = "Màn hình của " + m.name;
+    m.screenEl.video.srcObject = stream;
+    var p = m.screenEl.video.play(); if (p && p.catch) p.catch(function(){});
+    renderOpponent(Date.now());
+  }
+  function screenConstraints(){
+    var n = memberCount();
+    if (n >= 4) return { width:{ ideal:960, max:1280 }, height:{ ideal:540, max:720 }, frameRate:{ ideal:12, max:15 } };
+    if (n === 3) return { width:{ ideal:1280, max:1600 }, height:{ ideal:720, max:900 }, frameRate:{ ideal:15, max:20 } };
+    return { width:{ ideal:1600, max:1920 }, height:{ ideal:900, max:1080 }, frameRate:{ ideal:15, max:20 } };
+  }
+  function screenBitrate(){
+    var n = memberCount();
+    return n >= 4 ? 650000 : n === 3 ? 900000 : 1200000;
+  }
+  function limitScreenBitrate(call){
+    try{
+      var pc = call && call.peerConnection;
+      if (!pc || !pc.getSenders) return;
+      pc.getSenders().forEach(function(sender){
+        if (!sender.track || sender.track.kind !== "video" || !sender.getParameters) return;
+        var params = sender.getParameters();
+        if (!params.encodings || !params.encodings.length) params.encodings = [{}];
+        params.encodings[0].maxBitrate = screenBitrate();
+        params.encodings[0].maxFramerate = memberCount() >= 4 ? 12 : 15;
+        if (sender.setParameters) sender.setParameters(params).catch(function(){});
+      });
+    }catch(e){}
+  }
+  function applyScreenQuality(){
+    if (screenStream){
+      var c = screenConstraints();
+      screenStream.getVideoTracks().forEach(function(t){
+        if (t.applyConstraints) t.applyConstraints(c).catch(function(){});
+      });
+    }
+    Object.keys(outgoingScreenCalls).forEach(function(id){ limitScreenBitrate(outgoingScreenCalls[id]); });
+  }
+  function startOutgoingScreenCalls(){
+    if (!peer || peer.destroyed || !screenStream || !screenOn) return;
+    var targets = memberIds().slice();
+    if (room && !room.isHost && hostPeerId && targets.indexOf(hostPeerId) < 0) targets.push(hostPeerId);
+    targets.forEach(function(id){
+      if (outgoingScreenCalls[id]){ try{ outgoingScreenCalls[id].close(); }catch(e){} delete outgoingScreenCalls[id]; }
+      var call;
+      try{ call = peer.call(id, screenStream, { metadata:{ kind:"screen" } }); }catch(e){ return; }
+      if (!call) return;
+      outgoingScreenCalls[id] = call;
+      setTimeout(function(){ limitScreenBitrate(call); }, 800);
+      call.on("error", function(){ if (outgoingScreenCalls[id] === call) delete outgoingScreenCalls[id]; });
+      call.on("close", function(){ if (outgoingScreenCalls[id] === call) delete outgoingScreenCalls[id]; });
+    });
+  }
+  function stopScreen(sendNotice){
+    var wasOn = screenOn;
+    screenOn = false;
+    if (screenStream){
+      screenStream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} });
+      screenStream = null;
+    }
+    Object.keys(outgoingScreenCalls).forEach(function(id){
+      try{ outgoingScreenCalls[id].close(); }catch(e){} delete outgoingScreenCalls[id];
+    });
+    removeScreenTile("me");
+    $("screenToggleText").textContent = "Chia sẻ màn hình";
+    $("screenToggleBtn").setAttribute("aria-pressed", "false");
+    if (sendNotice && wasOn) sendState(true);
+    renderOpponent(Date.now());
+  }
   function ensureLocalStream(){
     if (!localStream) localStream = new MediaStream();
     return localStream;
@@ -3280,6 +3432,46 @@
       renderOpponent(Date.now());
     });
   });
+  $("screenToggleBtn").addEventListener("click", function(){
+    if (screenOn){ stopScreen(true); showToast("Hệ thống", "Đã dừng chia sẻ màn hình."); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia){
+      screenError = "Thiết bị/trình duyệt này không hỗ trợ chia sẻ màn hình trong trang (iPhone/iPad Safari thường không cho share màn hình từ web). Bạn vẫn xem được màn hình người khác chia sẻ, học và bật cam/mic bình thường. Muốn share thì dùng máy tính Chrome/Edge hoặc Android Chrome.";
+      renderOpponent(Date.now());
+      return;
+    }
+    screenError = "";
+    $("screenToggleText").textContent = "Đang chọn màn hình…";
+    navigator.mediaDevices.getDisplayMedia({ video:screenConstraints(), audio:false }).then(function(stream){
+      screenStream = stream;
+      screenOn = true;
+      var track = stream.getVideoTracks()[0];
+      if (track){
+        try{ track.contentHint = "detail"; }catch(e){}
+        track.addEventListener("ended", function(){
+          if (screenOn){ stopScreen(true); showToast("Hệ thống", "Đã dừng chia sẻ màn hình."); }
+        });
+      }
+      if (!localScreenEl || !localScreenEl.tile.isConnected) localScreenEl = makeScreenTile("Màn hình của bạn (bạn)");
+      localScreenEl.video.srcObject = stream;
+      var p = localScreenEl.video.play(); if (p && p.catch) p.catch(function(){});
+      $("screenToggleText").textContent = "Dừng chia sẻ màn hình";
+      $("screenToggleBtn").setAttribute("aria-pressed", "true");
+      sendState(true);
+      if (connState === "connected"){
+        startOutgoingScreenCalls();
+        showToast("Hệ thống", "Đang chia sẻ màn hình cho cả phòng.");
+      } else {
+        showToast("Hệ thống", "Màn hình đã sẵn sàng. Bạn bè vào phòng là thấy ngay.");
+      }
+      renderOpponent(Date.now());
+    }).catch(function(err){
+      $("screenToggleText").textContent = "Chia sẻ màn hình";
+      screenError = err && err.name === "NotAllowedError"
+        ? "Bạn đã hủy/từ chối chia sẻ màn hình nên phòng chưa thấy gì — vẫn học bình thường. Muốn share thì bấm “Chia sẻ màn hình” và chọn cửa sổ/màn hình."
+        : "Không mở được chia sẻ màn hình lúc này. Thử lại bằng Chrome/Edge trên máy tính, hoặc vẫn học và bật cam/mic bình thường.";
+      renderOpponent(Date.now());
+    });
+  });
   $("speakerToggleBtn").addEventListener("click", function(){
     speakerOn = !speakerOn;
     memberIds().forEach(function(id){
@@ -3319,7 +3511,7 @@
   });
   $("oppRetryBtn").addEventListener("click", function(){
     if (!room) return;
-    camError = ""; roomFull = false;
+    camError = ""; screenError = ""; roomFull = false;
     setupPeerForRoom();
   });
 
@@ -3337,10 +3529,20 @@
     members = {}; opponent = null;
     Object.keys(outgoingCalls).forEach(function(id){ try{ outgoingCalls[id].close(); }catch(e){} });
     Object.keys(incomingCalls).forEach(function(id){ try{ incomingCalls[id].close(); }catch(e){} });
+    Object.keys(outgoingScreenCalls).forEach(function(id){ try{ outgoingScreenCalls[id].close(); }catch(e){} });
+    Object.keys(incomingScreenCalls).forEach(function(id){ try{ incomingScreenCalls[id].close(); }catch(e){} });
     outgoingCalls = {}; incomingCalls = {};
+    outgoingScreenCalls = {}; incomingScreenCalls = {};
+    var stage = $("screenStage");
+    if (stage){
+      Array.prototype.slice.call(stage.children).forEach(function(tile){
+        if (!localScreenEl || tile !== localScreenEl.tile) tile.remove();
+      });
+      updateScreenStage();
+    }
     if (peer){ try{ peer.destroy(); }catch(e){} peer = null; }
     myPeerId = null;
-    if (stopCamToo){ stopCam(false); stopMic(false); }
+    if (stopCamToo){ stopScreen(false); stopCam(false); stopMic(false); }
     connState = "off";
   }
 
@@ -3726,7 +3928,7 @@
     renderArena(now);
     sendData({ type:"result", seq:++stateSeq, boot:bootId, sentAt:now, name:room.playerName, subject:room.subject,
       status:"finished", studiedSec:studiedSec, finished:true,
-      resultStatus:status, camOn:camOn, micOn:micOn });
+      resultStatus:status, camOn:camOn, micOn:micOn, screenOn:screenOn });
     sendState(true);
     checkVerdict();
     renderOpponent(now);
@@ -4680,15 +4882,18 @@
   }
   var dCam=proxy('📷','Cam','camToggleBtn'),
       dMic=proxy('🎙','Mic','micToggleBtn'),
+      dScreen=proxy('🖥','Màn','screenToggleBtn'),
       dSpk=proxy('🔊','Tiếng','speakerToggleBtn'),
       dChat=proxy('💬','Chat','chatToggleBtn'),
       dLeave=proxy('🚪','Rời','leaveBtn','dock-leave');
   setInterval(function(){
     var inRoom=arenaEl&&!arenaEl.hidden;
-    [dCam,dMic,dSpk,dChat,dLeave].forEach(function(b){b.hidden=!inRoom;});
+    [dCam,dMic,dScreen,dSpk,dChat,dLeave].forEach(function(b){b.hidden=!inRoom;});
     var ct=document.getElementById('camToggleBtn'), mt=document.getElementById('micToggleBtn');
     if(ct) dCam.classList.toggle('on',ct.getAttribute('aria-pressed')==='true');
     if(mt) dMic.classList.toggle('on',mt.getAttribute('aria-pressed')==='true');
+    var st=document.getElementById('screenToggleBtn');
+    if(st) dScreen.classList.toggle('on',st.getAttribute('aria-pressed')==='true');
   },600);
 
   /* ===== HUD chu vi kiểu LifeAt: trái cấp/hạng/XP/streak, phải phòng/mời/fullscreen ===== */
